@@ -1,0 +1,10 @@
+/.lake/
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.olean*
+*.ilean
+*.ir
+*.trace

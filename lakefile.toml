@@ -1,0 +1,14 @@
+name = "dulac_ominimality"
+version = "1.0.0"
+defaultTargets = ["DulacOmin"]
+
+[[require]]
+name = "hilbert16"
+git = "https://github.com/agerko1729/hilbert-16-uniform.git"
+rev = "b415e7ba0ec3fc30b65fb2a4bc1564c7a0f9f2b2"
+
+[[lean_lib]]
+name = "Wilkie"
+
+[[lean_lib]]
+name = "DulacOmin"
