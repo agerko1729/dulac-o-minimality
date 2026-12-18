@@ -1,13 +1,41 @@
 # Review of the period manuscript
 
-The fourth internal round on 18 December 2026 used four fresh AI readers. They assessed the same manuscript independently. Three returned to check specific revisions. The claims in the paper remain proposed results. No external referee or proof assistant has verified the proof, and the literature search cannot establish priority.
+This record covers the fourth internal review and the subsequent review of Lemma 4.5. The claims in the paper remain proposed results. No external referee or proof assistant has verified the proof, and the literature search cannot establish priority.
 
-## What changed
+## Fixed index in Lemma 4.5
+
+For the construction specified in the paper the estimate is
+
+$$
+A_T=N+2+s(T)\le L_{24}(2^{20}+N)\le L_{64}(2^{20}+N)=K(N).
+$$
+
+The quantity bounded is the size of finite descriptions and graph costs, including integer magnitudes. The estimate gives no running time for computing a period. The index 24 is an upper bound. No minimality is claimed. The public formula at 64 and the degree bound in §4.7 are unchanged.
+
+Three AI readers examined the elementary estimates, the geometric construction of integral graphs and the construction of chains. Each returned to examine the corresponding parts of the first revision. Their common concern was how much work a single writing call concealed. Section 2.4 now bounds a stage that can scan an entire newly prepared list. Appendix B identifies the items in every writing call. Brackets in §4.6 always use the length at entry to the bracket. A fourth AI reader checked the revision with Appendix B. The final text specifies when to charge a computed exponent and prohibits a new blowup in the last round of ramification.
+
+| Procedure | Index |
+| --- | ---: |
+| Triangulation | 12 |
+| Local alterations | 14 |
+| Solution graph | 16 |
+| Integral template | 19 |
+| Assembly and addition of costs | 21 |
+| Diagram chains | 23 |
+| Complete template | 24 |
+
+On one longest path, 13 compositions and 9 iterations add to the starting index 2. The diagram reduction uses previously built tables and preserves the connecting image from degree $k+1$ even where the top degree-$k$ chain is zero. The polar-coordinate estimate uses the norm of the collected polynomial coefficients. Free constants of a solution or branch do not enter real elimination.
+
+The [index checker](checks/check_index.py) reads §§2.4, 4.6 and Appendix B directly from the TeX. It checks the dependency order, all 54 indices, 47 bracketed calls, 139 writing calls with 360 listed items and the top bound. Its negative tests reject malformed schedules. The program cannot determine whether a listed procedure implements the mathematical construction, whether a geometric hypothesis holds, or whether the primitive bounds are valid. These remain proof obligations in the manuscript.
+
+## Earlier review and revisions
+
+Four AI readers independently assessed the same source in the fourth round. Three returned to check specific revisions.
 
 | Issue raised | Response in the draft |
 | --- | --- |
 | A section of a Gauss–Manin bundle may have no global differential form representative, even for a smooth projective fiber. | Theorem 1.1 separates the existence of the sharp filtration from the estimate for a specified presentation. Section 1.1 illustrates this on the projective line. Covers, diagrams, cocycles and branch cuts are charged. |
-| The estimate using 16 preparatory operations and 4,096 batches depended on informal fixed counts. | Section 4.6 replaces them with a composition inequality, a schedule for lists and higher allowances for the intermediate procedures. It also proves primitive recursiveness separately by a bounded maximum. |
+| The estimate using 16 preparatory operations and 4,096 batches depended on informal fixed counts. | The earlier revision gave a bounded maximum and estimates for groups of operations. The current §§2.4 and 4.6 and Appendix B give a direct size bound throughout. |
 | A raw count of polynomials can conceal many quantified variables. | Section 4.7 charges the largest number of quantified real coordinates in a prenex formula. This can increase the final format and the exponent of the zero bound. |
 | The treatment of annuli, rank and subsequences left a few conventions implicit. | Section 7 illustrates the two cuts and explains the infinite tail. Section 8 specifies the tangent spaces on which ranks are computed. Section 10 fixes which bases are open along the subsequence. |
 | The introduction gave too little credit for earlier results and did not distinguish several notions of degree. | Section 1.2 compares the main claims with those results. Citations also appear at the relevant reductions and estimates. |
@@ -19,13 +47,13 @@ The fourth internal round on 18 December 2026 used four fresh AI readers. They a
 - **Theorem 8.1.** Interior component bounds alone do not control projections of arbitrary differences of sets. Sections 9–10 project individual cells and pass to compact limits. Sharp cylindrical decomposition inside the reduct uses a separate [theorem of Binyamini, Novikov and Zak](https://arxiv.org/pdf/2209.10972v2#page=12).
 - **Literature and scope.** The ambient proposition would imply the restricted Noetherian assertion in [Binyamini and Novikov, Conjecture 29](https://ems.press/content/book-chapter-files/33165#page=15). The paper treats the global connection case of their Q-function question. It leaves open the full [log-Noetherian Pfaffian conjecture](https://arxiv.org/pdf/2405.16963v1#page=8). A [December 2026 planar preprint](https://arxiv.org/abs/2612.22725v1) claims polynomial dependence on the degrees of the Hamiltonian and the differential form. The polynomial dependence in (1.3) is in the parameter and test degrees for fixed presentation size.
 
-The readers found no counterexample within the stated scope. Their most persistent reservation concerns the numerical accounting below the fixed index. The checks below do not certify it.
+The readers found no counterexample within the stated scope. The earlier reservation about the fixed index motivated the separate review above.
 
 The review also compared the shared arguments with the [companion manuscript](https://github.com/agerko1729/o-minimality/tree/ade139c338ec91cee69dcf8412bd0aa5afc3d408/papers/sharp-ln). Section 1.2 now identifies the common methods, including the oriented incidence count and its use on Noetherian chains. The period proof does not require the companion's claims on variable annuli or Pfaffian extensions.
 
 ## Computations
 
-The [scripts](checks/) use integer or rational arithmetic. The first verifies seven inequalities in the proof of Theorem 7.1 and the induction height and final count. Another compares the seven Gauss–Manin derivative rows of a curve under two lifts of the parameter derivative at both cutoffs. It also checks 56 triangular examples attaining the rank-minus-one bound, the rescaling arithmetic and the symbolic formulas.
+The [scripts](checks/) use integer or rational arithmetic. The zero-count script verifies seven inequalities in the proof of Theorem 7.1 and the induction height and final count. Another compares the seven Gauss–Manin derivative rows of a curve under two lifts of the parameter derivative at both cutoffs. It also checks 56 triangular examples attaining the rank-minus-one bound, the rescaling arithmetic and the symbolic formulas.
 
 ### Surface test for the character quotient (4.3)
 
@@ -45,4 +73,3 @@ $$
 The resulting vector is tangent to both branch curves and determines the two quotients $c_i$. Dividing the displayed identity by $y_0y_1$ on the cover gives the exact form $d(r y_0y_1)$. The map from $r$ is injective since $r^2G$ is nonconstant for every nonzero $r$. This yields the matching upper bound. The monomials through degree 51 added to the $D$ block span the quotient at both cutoffs, so the inclusion gives an isomorphism.
 
 There is an independent check. The two projective curves are smooth and meet transversely at 16 points, all affine. Their respective affine Euler characteristics are $0$ and $-48$. The character taking both flips to $-1$ has rank one over the complement and zero stalks on the branch curves. Its compactly supported Euler characteristic is therefore $1-0-(-48)+16=65$. Duality gives the same ordinary Euler characteristic. The splitting of the direct image of the structure sheaf into the trivial bundle and negative twists gives connectedness of both the projective surface and its divisor at infinity, and vanishing of the first structure-sheaf cohomology of the surface. By Hodge decomposition and Gysin the character has no first cohomology on the affine surface. Connectedness excludes degree zero and affineness excludes degrees above two. Thus the degree-two character space has dimension 65.
-

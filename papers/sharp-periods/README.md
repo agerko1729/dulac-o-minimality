@@ -10,8 +10,8 @@ The [companion log-Noetherian manuscript](https://github.com/agerko1729/o-minima
 
 - **Theorem 1.1 and §1.1** specify the data, including a de Rham representative, the coefficient map and all branch cuts. Singular pairs require a smooth diagram realizing the pairing and its transport.
 - **§1.2** compares earlier results, including the different degrees in planar Abelian-integral bounds. **Proposition 2.3** gives a small direct estimate for a Legendre period.
-- **§§3–4** derive graph costs from the input. The general format bound uses a fixed primitive recursive function. Section 4.7 gives the degree before and after rescaling and treats quantified branch domains.
-- **Theorems 7.1 and 8.1** give the analytic zero estimate and the passage to arbitrary formulas. The proof of Theorem 8.1 ends in §10. The appendix handles finite diagrams.
+- **§§3–4** derive graph costs from the input. The general format bound uses a fixed primitive recursive function. Lemma 4.5 gives $A_T \le L_{24}(2^{20}+N)$, so the stated $K(N)=L_{64}(2^{20}+N)$ suffices. The operation tables are in §§2.4 and 4.6. Appendix B lists what each writing call produces. Section 4.7 gives the degree before and after rescaling and treats quantified branch domains.
+- **Theorems 7.1 and 8.1** give the analytic zero estimate and the passage to arbitrary formulas. The proof of Theorem 8.1 ends in §10. Appendix A handles finite diagrams.
 
 ## Rebuild and check
 
@@ -24,6 +24,7 @@ pdflatex -no-shell-escape -halt-on-error paper.tex
 The checks use Python 3.8+ and Node.js 18+ with no external packages.
 
 ```sh
+python checks/check_index.py --all
 python checks/check_constants.py
 python checks/check_new.py
 node checks/check_surface.js
@@ -32,6 +33,8 @@ python checks/period_bounds.py affine 1 2 3 1 1 20 2 7
 python checks/period_bounds.py quantified 8 4 2 3 3
 ```
 
+`check_index.py` reads `paper.tex` and recomputes the indices, a longest dependency path and the writing-list counts. Its scope is the arithmetic in the displayed schedules. Coverage of the geometric procedures and the size bounds on the elementary operations require the mathematical argument.
+
 ## Calculate a bound
 
 Use `python checks/period_bounds.py template N D a b` for the size and sign budget in §1.1, with `a` real coefficient slots and `b` real parameter coordinates. For a prenex semialgebraic description, use `quantified N D0 a b r`. Count distinct polynomials after the renaming in §4.7. Use the largest number of bound variables in any one prefix for `r`.
@@ -39,4 +42,3 @@ Use `python checks/period_bounds.py template N D a b` for the size and sign budg
 For a rational coefficient map, use `affine h L dx b k skeleton dt domain`. Here `h` includes all real fiber and auxiliary graph coordinates, `L` counts real polynomial occurrences of degree at most `dx`, `k` is the form degree and `skeleton` is the placeholder size. These occurrences must supply all slots. The slot numerators and denominators have degrees at most `dt`. The sum of one plus the degree over distinct domain and subdivision tests is `domain`.
 
 The calculator prints the general bound symbolically. It does not evaluate periods, compute the zero-count exponent or carry out the geometric construction. For `elliptic 5` the direct bound on format and degree is `(259, 50)`.
-

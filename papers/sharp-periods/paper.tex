@@ -13,6 +13,13 @@
 \definecolor{mute}{HTML}{506173}
 \hypersetup{pdftitle={Effective sharp o-minimality of algebraic period functions},
   pdfsubject={Primitive recursive bounds on the format and degree of period graphs},colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent}
+\newenvironment{operations}{%
+  \par\nobreak\medskip\begingroup\centering\small
+  \renewcommand{\arraystretch}{1.14}%
+  \begin{tabular}{@{}llr@{}}\hline
+  \textbf{Operation}&\textbf{Calls in order}&\textbf{Index}\\\hline
+}{\hline\end{tabular}\par\endgroup\medskip}
+\newcommand{\scrow}[3]{\textsf{#1}&\texttt{#2}&$#3$\\}
 \makeatletter
 \renewcommand{\section}{\@startsection{section}{1}{0pt}
   {-3.1ex plus -0.6ex minus -0.2ex}{1.45ex plus 0.2ex}
@@ -119,7 +126,8 @@ $L_i$. One choice, uniform even in the dimensions, is
  \qquad \boxed{\,K(N)=L_{64}(2^{20}+N)\,}.
 \end{equation}
 This deliberately large bound avoids any search for algebraic
-witnesses. Its fixed index $64$ matters for primitive recursion.
+witnesses. Lemma~\ref{lem:major} gives the intermediate index $24$.
+Only the independence of the index from the input is needed here.
 The smaller, template-specific budget $A_T$ in \eqref{eq:K}
 can replace $K(N)$ in both places in \eqref{eq:budget}.
 For a much smaller bound for an elliptic period see
@@ -214,7 +222,8 @@ operations and finite lists. Quotients abbreviate a numerator,
 a denominator and a nonvanishing test. Encode an integer constant
 using its sign and digits in base two. Take $N\ge2$ to bound
 $b+a+2$, every arity, index, exponent and form degree, and the
-total number of nodes and digits in the trees. Identifiers come
+total number of nodes and digits in the trees, including list
+headers, declarations and both integers of any rational weight. Identifiers come
 from finite indexed lists. The order of the nodes is part
 of the description. For real integrals the
 template describes a semialgebraic fiber and the graph of its
@@ -295,6 +304,7 @@ for \eqref{eq:budget}. Sections~\ref{sec:fibers}--\ref{sec:log}
 prove the zero estimate. Sections~\ref{sec:geometric}--\ref{sec:geometric4}
 prove the passage to quantified sets. Appendix~\ref{sec:diagrams}
 explains the extension to finite systems of varieties and face maps.
+Appendix~\ref{sec:writes} lists the operations counted in Lemma~\ref{lem:major}.
 Theorem~\ref{thm:regular} is used twice, for the ordinary case
 of Theorem~\ref{thm:log} and for the local order estimate in
 \S\ref{sec:geometric2}. Lemma~\ref{lem:reduct} supplies sharp
@@ -588,121 +598,284 @@ $2(d+\max(13,d+2)+2)\le4d+30$ in degree. The restriction
 of $\Psi$ is retained in \S\ref{sec:format}.
 \end{proof}
 
-\subsection{Integer bounds used in the construction}\label{sec:prtools}
+\subsection{Bounds for finite descriptions}\label{sec:prtools}
 
-For \eqref{eq:rawK} we bound \emph{sizes of finite data}.
-For $t\ge 2^{20}$ use
+We give size bounds for a particular way of writing down the
+construction. They apply to all the data kept for later use,
+including formula costs. No bound on the running time of a
+decision oracle, or on the values of the free real constants
+in an analytic solution, will be used. For $t\ge 2^{20}$ put
 \begin{equation}\label{eq:levels}
- L_0(t)=2^{(t+1)^4},\qquad
- L_{i+1}(t)=L_i^{\circ t}(t) ,
+ L_0(t)=2^{(t+1)^4},\qquad L_{i+1}(t)=L_i^{\circ t}(t).
 \end{equation}
-where the superscript denotes iteration. Each \emph{fixed}
-index gives a primitive recursive function. The largest
-index used below is $64$, independent of all dimensions.
+Each function of fixed index is primitive recursive. By induction
+they are increasing in $t$, exceed $t$ and are nondecreasing
+in $i$.
 
-In the integer calculations count one per symbol, node or
-array entry, plus the absolute values of integer entries,
-including indices, exponents, numerators and denominators.
-Count all stored lists and their dimensions. Use coefficient
-lists with monomial indices for polynomials, pairs for
-rational functions, and integer sign formulas defining
-singletons for real algebraic constants. Substitute such
-constants by quantifying their unique real values. Store
-a numerical bound such as a grid size as an integer.
-Take $t$ at least the total count and $2^{20}$. This
-convention on intermediate integers does not apply to free
-real coefficients of the input map, the cycle, or a
-fundamental solution.
+\paragraph{Records and iteration.}
+Charge one per symbol, list position and node, and in addition
+$|m|$ for each integer $m$, including every address, dimension,
+exponent, numerator and denominator. Store polynomials with
+monomial indices and rational functions as pairs. A real
+algebraic sample is stored as an integer sign formula defining
+a singleton. A free scalar in a graph formula is a symbol
+with an index, never an integer approximation to that scalar.
+Take the size to be the sum of all charges plus $2^{20}$.
+One can append records, leaving all earlier positions unchanged.
 
-Call a step of index $i$ one whose output together with
-data retained for later steps has size at most $L_i(t)$.
-At most $t$ successive steps of index $i$ have index $i+1$.
-The same bound suffices to apply a step separately to the
-members of a stored list, retaining all results. If the
-length of a loop is computed first, store it, then apply
-the iteration rule with the enlarged input size. These
-rules concern sizes. They allow us to evaluate a bound
-without running the geometric constructions. We collect
-their costs in \S\ref{sec:ledger}.
+An operation has \emph{index} $i$ if, at every entering size
+at most $t$, the new size including the retained data is at
+most $L_i(t)$. The tables below and in \S\ref{sec:ledger}
+use two rules.
+\begin{itemize}
+\item A row lists successive calls. Charge one plus their
+largest index. Indeed there are fewer than $2^{20}\le t$
+calls in any displayed row.
+\item Brackets mean iteration over an integer or a list
+\emph{stored when the bracket is entered}. Charge one plus
+the index of its body. The number of iterations is at most
+the size at bracket entry, even if the records change at
+every iteration.
+\end{itemize}
+Both rules follow from \eqref{eq:levels} by induction over
+the calls. A call includes an input position already in the
+record, or uses a cursor in a list whose positions have been
+numbered in preparation for the call. Reserve the cursor
+with the maximum index as its charge. Unused calls may be
+skipped. In particular a list of length determined by an
+earlier output may be much longer than the size at row
+entry. Its preparation and its traversal are distinct
+entries in the row.
 
-For a loop with preparation of index $h$ that stores the loop
-length, and body of index $i$, use $\max(h,i+1)+1$, since
-the bound is at most $L_{i+1}(L_h(t))$. Independent calls
-on a prepared list have a cheaper bound. With a selector
-costing at most $t$, merging all results and retaining the
-input costs at most $u=2t+2t L_i(2t)$ before renumbering
-addresses. Renumbering globally costs at most
-$u+u^2\le L_i^{\circ4}(t)$, since there are at most
-$u$ addresses, each receiving an index at most $u$.
-This permits parallel tests on all pairs of entries after
-forming the list of pairs.
+\paragraph{Writing lists and formulas.}
+Here are detailed limits on the one operation common to all the
+tables. In a single writing step with entering size $t$, put
+$u=L_0(t)$. Allow one output symbol or circuit gate per word
+of length at most $u$ on $\{0,\ldots,u\}$, with literals of
+magnitude at most $u$ and at most two links per gate.
+Index also the headers and any longer lists of links.
+Assign new addresses, lengths, fresh variable indices
+and cursor bounds after enumeration. These ordinals
+are at most the old size plus the number of new positions. With $q=(u+1)^{u+1}$ the number of words
+is at most $q$, and the cost, including the input and new
+addresses, is at most $32(t+q+1)^3\le L_0(u)$.
+For the last inequality use $\log_2(u+1)\le u$.
+Words are an upper bound on the positions needed. It suffices
+to write only the positions used.
 
-\paragraph{Making the lists.}
-In one round one may list words of length at most $t^2$
-on at most $t^2$ labels, keep or reorder them by previously
-recorded tests, and make each output from at most $t^2$
-copies of input strings, their indices, and fixed templates
-of length at most $t$. This costs at most $L_0(t)$.
-Indeed there are at most $(t^2+1)^{t^2+1}$ words. Even
-squaring the total length to account for the magnitudes
-of new addresses and adding the input is within $L_0(t)$.
-Use another round to concatenate long disjunctions, products
-or lists, and to index combinations of the new lists.
-These rounds count as operations, also when constructing
-the inputs to an independent batch.
+We spell out how to meet this limit. In a list of tuples, subsets,
+permutations, faces, flags or grid points, use the tuple itself,
+an indicator vector, or a list of such vectors as the index.
+Grid endpoints, degree cutoffs and source lists are stored
+first. A single flag of subsets of a stored set takes at most
+$(t+1)^2$ letters. A joint choice from stored lists takes
+at most $t$ indices. In making a clause or circuit at each
+position use extra indices for the components, matrix entries,
+terms, factors, signs, and the position in each copied string.
+In particular, a product over a stored list uses binary gates
+indexed by partial products. A determinant uses a permutation,
+a row and a partial sum over the permutations in lexicographic
+order. Links to earlier gates can be assigned after enumeration.
+The same construction works for every minor at once.
 
-\paragraph{Arithmetic.}
-For a circuit of size $s\ge2^{20}$ use integer polynomial
-numerator and denominator pairs. If $B\ge2$ bounds their
-degrees and coefficient $1$-norms, a binary field
-operation, a power up to $s$, or a first derivative gives
-bounds $(2B)^{s+3}$ by the product and quotient rules
-and $\|\partial P\|_1\le\deg(P)\|P\|_1$. Starting with
-integers and variables, after at most $s$ gates one may
-therefore take $B=(4s)^{(2s+8)^{s+1}}$. Each dense array
-has at most $(B+1)^s$ entries, of cost at most
-$4(s+1)^2(B+1)$ per entry. Thus all expanded gates,
-even with new addresses, fit $L_0^{\circ2}(s)$.
+For clarity, one can use the following separation of steps
+for each list or expression specified below.
+\begin{enumerate}
+\item Write its index list and the tests on the indices,
+using only ranges already recorded. Filter by recorded bits
+or by comparisons of integer entries.
+\item Attach the indicated entries and write the arithmetic
+circuits or logical clauses. For composition of graphs use
+a tuple of intermediate variables, conjoin the graphs and
+quantify the tuple. For equality of maps use a universally
+quantified comparison over the source. For a finite choice
+use guarded alternatives.
+\item Concatenate, number variables and expand circuits
+as needed. Store new ranges before taking subsets, flags or
+products of the new lists.
+\item Collect, select by recorded tests, or form sums and
+maxima, writing the results with their new indices.
+\end{enumerate}
+In each of these steps the positions use at most $t$ source
+indices of the kinds just described, with at most
+$(t+1)^2$ letters per index, and at most $t$ further
+positions in the copied expressions or scalar clauses.
+Together with separators this is less than $u$.
+For example, a tuple of monomials uses one exponent vector
+per factor, and a comparison of two copies of a graph
+uses the two indices and positions in the copies. First flatten function terms locally into graph calls on
+variables, before copying any shared definitions. To unfold
+shared predicate syntax in a separate step, index each occurrence by
+the path from the root in the stored acyclic graph, of length
+at most $t$ with at most $t$ choices per edge. Bind variables
+afresh at each occurrence. This also bounds the copies in
+prenex conversion (first express Boolean operations by
+negation, conjunction and disjunction). We use this expansion
+only on finite syntax. Arithmetic with newly computed exponents
+waits until their magnitudes have been charged.
 
-Given records of size $t$, one polynomial substitution,
-the determinants of all minors of a matrix, or solving
-a linear system over $\mathbb Q$ or a rational function
-field admits circuits of size at most $L_0(t)$. Use
-products of at most $t^2$ input factors per substituted
-monomial, or list row and column subsets and at most $t!$
-terms in each minor. Test their expanded numerators,
-take the first maximal pivot block in lexicographic
-order and compute by ratios of minors. We can thus
-use index $1$ even with a second circuit for the pivot
-ratios. For exact division or univariate Euclidean
-division use coefficient comparison in $P=QH+R$
-through the degree of $P$, with $R=0$ or
-$\deg R<\deg Q$, respectively. Include the quotient
-coefficients up to $\deg P-\deg Q$ when nonnegative.
-
-\paragraph{Polynomial linear systems.}
-Over a field, for $m\ge1$ equations of degree at most $d\ge1$
-in $v$ polynomial variables use the bound
+\paragraph{Expanding a circuit.}
+As part of a writing step one may expand all its arithmetic
+gates. Let $s=L_0^{\circ2}(t)$ bound the size just written.
+Use pairs of integer polynomials, treating coefficient symbols
+as variables when necessary. If $B\ge 2$ bounds degrees and
+coefficient $1$-norms, one field operation, power of exponent
+at most $s$, or partial derivative gives bounds $(2B)^{s+3}$.
+Use convolution and the quotient rule, with
+$\|\partial P\|_1\le\deg(P)\|P\|_1$. Starting with integer
+and variable leaves, after at most $s$ gates the bound
 \[
-                    \beta=(2md)^{2^v}
+                         B=(4s)^{(2s+8)^{s+1}}
 \]
-for the degrees of a generating set of homogeneous solutions,
-or of one solution of a solvable inhomogeneous system
-\cite[Theorems~3.2 and~3.4]{Asc}. Include the right side
-in $d$. Over an affine quotient ring, add one column per
-defining equation per row, multiplied by an unknown polynomial
-coefficient. Solve in the ambient ring and project away
-the auxiliary entries.
-Measure $d$ after this augmentation and clearing denominators.
-For zero equations or zero unknowns use the free module or
-check the right side directly. Store $\beta$, bounded by
-$L_0^{\circ2}(t)$, allow the unknowns degrees through $\beta$
-and compare coefficients through $\beta+d$. Take a basis of the
-bounded-degree kernel in the homogeneous case. It
-generates the full module. The bound, the monomial lists,
-the coefficient matrices, their solutions and the projection
-take fewer than $t$ successive index-$1$ steps in bulk,
-so use index $2$.
+suffices, since $(2B')^{s+3}\le (B')^{2s+8}$ for $B'\ge2$.
+For each polynomial use at most $(B+1)^s$ entries, each
+costing at most $4(s+1)^2(B+1)$ before global numbering.
+Including both polynomials, all gates, addresses and the
+entering data costs at most
+\[
+                  \big(32(s+1)^4(B+1)^{s+1}\big)^3
+                     \le L_0^{\circ2}(s).
+\]
+Indeed $\log_2 B\le 2^{(s+1)^3}$, so the binary logarithm
+of the left side is less than $2^{(s+1)^4}$. Boolean gates, integer
+comparisons and selections output bits or a selected input.
+Absolute values, maxima and exact integer quotients with
+nonzero divisor do not increase the largest absolute value. For symbolic divisions carry
+the required nonvanishing conditions.
+
+Write $E=L_0$. A writing step, including expansion,
+costs at most $E^{\circ4}(t)$. In one \emph{stage}
+with entering size $v$ allow up to $E(v)$ successive
+writing steps. Its cost is at most
+\[
+ E^{\circ(4E(v))}(v)\le L_1^{\circ2}(v),
+ \qquad 4E(v)\le E^{\circ2}(v)\le L_1(v).
+\]
+Indeed $L_1^{\circ2}(v)=E^{\circ(v+L_1(v))}(v)$.
+Thus in the tables \texttt{W} has index $2$ if it uses
+at most $2^{19}$ stages, since $2\cdot 2^{19}\le t$.
+One stage can write a circuit from a list and the next
+can evaluate it in order with a writing step per gate.
+In particular evaluate computed powers in topological
+order, with the exponent stored before the writing step
+for the power gate. Likewise reserve a loop cursor
+after storing its cutoff. The length charged at the
+start of the second stage
+can be much larger than $E(v)$ for the first stage.
+
+\paragraph{Checking the number of stages.}
+Appendix~\ref{sec:writes} lists, in order, the objects
+to write in each \texttt{W}. An item means a list or
+a family of expressions over recorded ranges.
+The body of an indexed sum, product, disjunction or
+matrix identity is a circuit or formula, with the
+positions described above. Store new ranges before
+enumerating a grid, a list of monomials or choices.
+Source expressions for the items are given with the
+tables and in the indicated constructions.
+
+Here is a uniform stage allocation for an item.
+\begin{enumerate}
+\item Use four stages for the four numbered list operations
+above. Each can emit the whole indexed output, or scan
+a list already made. For simultaneous outputs include
+their labels in the indices.
+\item For expressions, allow in addition one stage
+each for flattening terms, unfolding predicates,
+renaming, sign normalization and prenex conversion.
+Use further stages for the gate list, its evaluation,
+clearing denominators and collecting coefficients.
+A scalar expression with nested operations is one
+circuit. A product of a list of matrices uses gates
+for each partial product, entry and summation index.
+\item Allow one stage each for indexing the answers,
+comparing pairs of discrete entries, recording the
+bits, selecting by the bits, and numbering the
+selected list and storing its length.
+\end{enumerate}
+This uses at most $4+5+4+5=18$ stages per item.
+A scan is over the positions stored before the scan.
+For pairs and triples one may instead scan the product
+directly since $v^3\le E(v)$ at stage entry.
+Traverse a Boolean or arithmetic tree from leaves
+to root, or a selector by prefixes of its list.
+For a rank in an ordering, tie count or permutation
+sign, use pairwise comparisons and sums or products
+of bits or signs. For polynomials with real coefficient
+symbols use formal degrees or separate integer
+majorants. These scans require no decisions on
+the free real scalars.
+
+There are at most nine items per \texttt{W} in
+Appendix~\ref{sec:writes}. Even if for every item one
+writes its ranges, selection tests, input strings,
+expressions and outputs separately, each with the full
+allocation, this gives $9\cdot5\cdot18<2^{19}$ stages.
+For example, to write traces, index the entries by
+two basis indices, then the summands by the coefficient
+of the weight and a diagonal position in a stored matrix
+power. To write a continuity test, copy two graph
+predicates at each simplex index and compare the squared
+input and output distances or the individual coordinates.
+Both are indexed expressions. Elimination on a query,
+linear or polynomial solves, and iterations of geometric
+constructions on their own outputs are charged outside
+\texttt{W}.
+
+\paragraph{Linear algebra.}
+Read the tables from top to bottom. For example, in
+\textsf{Module} the call to \textsf{Linear} is made
+on a coefficient matrix written using a previously
+computed degree cutoff.
+
+\begin{operations}
+\scrow{Linear}{W W}{3}
+\scrow{Divide}{W Linear W}{4}
+\scrow{Module}{W W Linear W}{4}
+\end{operations}
+
+In \textsf{Linear} write all minors, including those with
+right-hand sides, using polynomial pairs over $\mathbb Q$
+or a rational function field. Test their expanded numerators.
+In the second call test consistency by augmented ranks, even
+in rank zero. Take the first maximal pivot of the coefficient
+matrix in prescribed row and column orders and use ratios of minors. Setting free
+coordinates to zero or, for a kernel, to unit vectors gives
+particular solutions and bases. The same minors give ranks
+of column prefixes, hence bases of images and ordered
+basis extensions. Rank zero uses no division.
+
+In \textsf{Divide} write the coefficient equations of
+$P=QH+R$ for univariate division by nonzero $Q$, using
+$\deg H\le\deg P-\deg Q$, $\deg R<\deg Q$ and imposing
+the identity through $\max(\deg P,\deg Q)$.
+For $P=0$ return zeros. A negative bound gives the zero
+polynomial. For exact
+multivariate division use total degrees and $R=0$.
+Collect the coefficients after the solve. In a remainder
+loop test for zero by expanded numerators and store the
+old divisor and the remainder as the next pair.
+
+In \textsf{Module} use the Hermann--Seidenberg bound
+\cite[Theorems~3.2 and~3.4]{Asc}. In $v$ polynomial variables
+over a field, for $m\ge1$ equations of degree at most $d\ge1$
+including the right side, the bound is
+\[
+                             \beta=(2md)^{2^v}
+\]
+both for generators of the homogeneous solution module and
+for one solution of a solvable inhomogeneous system. Over an
+affine quotient ring add one unknown multiplier of each
+defining equation in each row. In the first call write this
+augmentation, clear field denominators, measure $m,d,v$,
+and store $\beta$ and $\beta+d$ (square $2md$ successively
+$v$ times in one circuit). In the second call list monomials
+through the two cutoffs and compare coefficients through
+$\beta+d$ for unknowns through $\beta$. After the solve
+project out the multipliers. The vector-space basis of
+bounded-degree homogeneous solutions generates the whole
+module by the cited theorem. After augmentation, empty equation or unknown
+lists use the free module or a direct consistency check.
 
 \paragraph{Real elimination with bounds on integers.}
 Here is one implementation to include the sizes of coefficients
@@ -738,39 +911,58 @@ The signs of the characteristic coefficients determine
 the signature by Descartes' rule, exact for a real-rooted
 polynomial after removing zero roots. Use formal numerator
 and denominator pairs throughout, with nonzero denominator
-tests. Discard a case with an identically zero required
+tests local to the degree pattern. The leading coefficients
+of the locators are nonzero on the relevant pattern. Discard a case with an identically zero required
 denominator. Under these tests $u/v$ has the sign of $uv$.
 Enumerating the possible signs now
 gives a Boolean sign formula for either quantifier.
 
-For the size of one such step, there are at most $(t+2)^t$
-degree patterns, two locators per pattern, $3^t$ products
-$v$ and locator degree at most $t^2$. Powers of the companion
-matrix through $4t^2$ suffice. The circuits for the trace
-matrices and characteristic coefficients have total size
-at most $L_0(t)$. For instance, per pattern, locator and
-product, the coefficient convolutions, successive matrix
-multiplications, diagonal sums and enumeration of principal
-minors by the determinant formula require at most
-\[
-                   16(t+2)^{40}\, 2^{t^2}(t^2)!
-\]
-gates. There are at most $4t^2$ matrix multiplications
-on matrices of order at most $t^2$ and at most $2^{t^2}$
-principal minors, each using at most $(t^2)!$ products.
-Squaring the total for addresses still fits $L_0(t)$.
-The expansion bound above gives $L_0^{\circ3}(t)$ for the
-sign polynomials. The inverse sign table uses products of
+\begin{operations}
+\scrow{Variable}{W W W W}{3}
+\scrow{Elim}{W [Variable] W}{5}
+\scrow{Sample}{W [Elim] W}{7}
+\scrow{Project}{W W}{3}
+\scrow{Cells}{W [Project] W [Elim] W [Elim] W}{7}
+\scrow{Cost}{W W}{3}
+\end{operations}
+
+For \textsf{Variable} the four calls perform the following
+constructions.
+\begin{enumerate}
+\item Write the degree patterns, guards, truncated inputs,
+end signs, products $g,v$ and locators. There are at most
+$(t+2)^t$ patterns, two locators and $3^t$ products per
+pattern. Store the degrees. The locator degrees are
+at most $t^2$ and $\deg v\le2t^2$.
+\item Write the companion matrices, the cutoff $2\deg p+\deg v\le4t^2$
+and the powers through it
+(successive matrix products indexed by power and entry),
+traces for $vT^{a+b}$ with $0\le a,b<\deg p$, and the
+characteristic coefficients by sums of principal minors.
+Write the numerator and denominator tests and collect
+all the resulting sign polynomials.
+\item For each word in $\{-1,0,1\}$ on this \emph{new} list
+write the sign variations, signatures and counts. For a
+variation use pairs of positions with only zeros between
+them. For the inverse table use products of
 $1-x^2,(x^2+x)/2,(x^2-x)/2$ on the sign values $x$.
-List the possible signs of all coefficient polynomials,
-compute counts by this table and concatenate the successful
-sign conjunctions. Thus index $3$ suffices, including these
-list operations and truth evaluation of the input Boolean
-formula. Eliminate one variable at a time after prenex
-conversion. At most $t$ steps on a prepared input give
-index $4$. Use $5$ including expansion of arithmetic
-expressions, substitution of singleton descriptions,
-renaming and prenex preparation with the new variable count.
+Equivalently expand each indicator product and pair
+its coefficients with the corresponding signatures.
+Test positivity after multiplication by $2^n$ for $n$
+sign polynomials. On unrealizable sign words no
+integrality of the unscaled count is required.
+\item Evaluate the input Boolean tree on the occurring
+signs, including both ends, and join the successful
+coefficient-sign conjunctions with their guards. For a
+universal quantifier reject if any occurring sign list
+violates the formula.
+\end{enumerate}
+For \textsf{Elim} substitute algebraic singletons by
+quantifying their unique values, expand polynomial signs,
+rename, put in prenex form and store the resulting variable
+list. Eliminate from the inside out on this list. Collect
+the remaining integer polynomial tests. Quantified tests on
+a finite list of inputs use \texttt{[Elim]}.
 
 To sample a nonempty set, compactify real coordinates by
 $x\mapsto x/(1+|x|)$. From a nonempty first-coordinate
@@ -793,42 +985,55 @@ point and that of its reciprocal when nonzero, by the
 Cauchy root bound and reversal after dropping zero powers.
 Thus positive scales and their inverse sizes admit explicit
 integer upper bounds.
+This gives \textsf{Sample}. Write the joint choice formula
+and its coordinate projections, including the nonemptiness
+query also in dimension zero. Eliminate separately
+on this list, then collect the samples and coefficient bounds.
+For the infimum, require a lower bound approached within
+every positive distance. For the endpoint, take the
+supremum of the set of $b$ such that the open interval
+from the infimum to $b$ is contained in the projection.
+Restrict $b$ to the compactified range $[-1,1]$.
 
-\paragraph{Cells and formulas.}
-For actual cell descriptions use the projection by derivatives,
-truncations and subresultants in \S\ref{sec:fibers}. Enumerate
-possible sign lists in the lifts and test realizability
-by elimination. A full sign list over a particular base
-cell specifies at most one cell, as proved there. Read the
-order and graph or band status by elimination. This algorithm
-works also with given algebraic constants. Use index $8$
-each for sampling, for computing a cell decomposition,
-and for substituting graph descriptions and computing
-costs by \S\ref{sec:compiler}. Indeed sampling uses formula
-construction, a batch of eliminations and the coefficient
-bound. Projection in the decomposition consists of at most
-$t$ rounds of determinants and list operations. Lifting takes
-place after all projection lists have been stored. List all
-full sign prefixes at all levels at once and test them
-for realizability in one batch of index-$5$ queries. Test
-order and fiber cardinality (one or more) in a second batch
-over common base prefixes. Use singleton descriptions in the
-queries. Both passes together use at most index $8$.
-Formula costs can be
-calculated one node at a time. For arbitrary scalar constants
-that occur only as coefficients, keep formal symbols and
-degree bounds and give each symbol unit weight. No elimination
-or integer size estimate involving their values is needed.
+\paragraph{Cells and costs.}
+In \textsf{Project} write all derivatives in the last variable,
+their truncations and coefficients, then the subresultant
+tests by determinants as in \S\ref{sec:fibers}.
+In \textsf{Cells} start with polynomial tests and a coordinate
+list. After the descending projections, write all sign prefixes
+on all the stored lists, including the derivatives used in
+lifting. Test each prefix for realizability. Over a fixed
+base prefix a realized full sign list gives one cell by
+\S\ref{sec:fibers}. For pairs over a common base test order
+in the last coordinate and for each prefix test whether
+it has two points over the same base point. Together these
+tests give the ordered graphs and bands. Retain their
+descriptions and incidences with input sign sets. Use the
+singleton predicates in the queries if needed.
+The separate estimate \eqref{eq:cad} controls the number
+and degrees of tests when coefficient sizes do not matter.
 
-We will use index $8$ also as a common upper bound for
-any one of the preceding basic operations. Equation~\eqref{eq:cad}
-supplies a different, polynomial estimate when only the
-numbers and degrees of the final tests matter.
-If a linear system is inconsistent or a sampling set empty
-where a witness is required, return a failure marker and
-a default bound of one. Under the indicated hypotheses
-these failures do not occur. No algorithm to check regular
-singularity or determine monodromy is required.
+In \textsf{Cost} write the syntax tree with distinct bound
+variables and the identifications, strict-sign tests and
+projections of \S\ref{sec:compiler}. For each occurrence
+use its path and an index in the lists of variables or
+arguments. Write arithmetic gates in tree order for
+formal degrees, leaf levels and the format and degree
+rules of \S\ref{sec:compiler}. Additions and maxima use
+partial sums and pairwise maxima. Evaluation needs no tests
+on the values of free real scalars.
+
+All discrete operations just used are primitive recursive.
+Word enumeration, scans, convolutions and integer comparisons
+use bounded loops on finite records. Semialgebraic decisions
+use the elimination above. Neither arbitrary real coefficients
+of the branch nor analytic predicates enter that elimination.
+
+If a required witness is absent, a solve fails or an
+integer range is invalid, one may return a failure marker
+and a default cost of one. Under the indicated hypotheses
+we use only the successful constructions. We do not
+test regular singularity or compute monodromy.
 
 \section{Period branches on algebraic bases}\label{sec:periods}
 
@@ -1517,16 +1722,31 @@ $e^{i\alpha\theta_i}$ per angle, one per eigenvalue of $L_i$,
 with their linear differentiation rules. These functions have
 suprema less than $8$ on the enlargement.
 Use the chain rules above, including the factor $\pi/4$ for
-each scaled angle. Split the tuple into real and imaginary
-parts as in \S\ref{sec:plan}. For a numerical upper bound on
-each polynomial coefficient norm, replace sums by sums of
-absolute majorants, products by products, and variables by
-one. Start with $J$ for unknown coefficients of the ordinary
-rules, $1$ for entries of $L_i$ and $\alpha$, and $4$ for $\pi$.
-Sum over entries. The maximum of these integer majorants,
-the formal degrees, length, dimension, $J$ and $8$ bounds
-the level. This recipe may use all monomials up to the
-allowed degrees with zero coefficients permitted.
+each scaled angle. Let $a_H$ be the length of $H$ and put
+$d'=a_H+lr+s(r+1)$. After splitting real and imaginary
+parts as in \S\ref{sec:plan}, one admissible level is
+\[
+ \begin{split}
+  V_*&=a_H J\,2^{J+1}+lr(4l+2N_0+2r)+2s(r+1),\\
+  \ell&=\max\{8,\,2(n+d'),\,2J+2,\,2V_*\}.
+ \end{split}
+\]
+Indeed each substituted complex argument or tuple variable
+has degree at most two and coefficient $1$-norm at most two.
+For an ordinary rule of $H$ the norm per entry after
+substitution is at most $J2^J$. The extra multiplier in
+a radial or angular rule has norm and degree at most two,
+since $|\pi/4|\le1$. For $G$ the rules are already mixed.
+In each entry of \eqref{eq:DG} the product $C'_jG$ costs
+at most $4l$ in norm since $C'_j$ is part of $H$.
+The other terms cost at most $2N_0+2r$ by the normalization
+of the $L_j$. An angular rule for $G$ uses only the additional
+scalar $i\pi/4$. Each exponential contributes at most two
+in norm. Taking real and imaginary parts costs at most
+a factor of two for their summed norms. This proves the
+estimate, including the degrees and the enlargement
+requirement. In particular we need no estimates on the
+entries of the conjugating matrices.
 
 In reconstructing $\widehat Y$, use $r_i^\alpha=\exp(\alpha\log r_i)$
 and log powers of order $<r$ in the Jordan formulas. For
@@ -2149,7 +2369,11 @@ fibers. Use the zero chain complex for the empty model.
 
 Use rational row reduction on the simplicial boundary
 matrices to choose cycles for a basis of
-$H_k(X_*,Z_*;\mathbb Q)$. Compose the ordered simplices with
+$H_k(X_*,Z_*;\mathbb Q)$. For a relative cycle
+lift the representative to the absolute chain complex and collect
+its full boundary there. The result lies in the subcomplex on
+$Z_*$ and supplies the boundary term when $k>0$.
+Compose the ordered simplices with
 the homeomorphism over the cell and undo the ambient
 embedding. They vary continuously and semialgebraically
 in $c$. Simplicial homology computes both ordinary and
@@ -2163,13 +2387,14 @@ coordinate singularities. On valid smooth fibers integrate
 its real and imaginary parts, subtracting the
 boundary pairing for a relative cycle. We justify convergence
 and Stokes below. Use the first available chart and
-differentiate only in the simplex variables on the open
+differentiate only in independent simplex variables on the open
 differentiability pieces of full dimension. Assign zero
 on the remaining null sets. The limit definition of the
 derivatives and elimination give integral templates for
 these rules. In degree zero evaluate at the point. On
-invalid slots use the same formulas, setting undefined
-integrands to zero and omitting divergent integrals.
+invalid slots use the same formulas, assigning zero
+to missing or nonunique chart values or densities and extending
+each integral by zero outside its convergence locus.
 Encode every real algebraic constant produced by the
 construction by its integer singleton formula as in
 \S\ref{sec:prtools}. Quantify the unique values and
@@ -2268,257 +2493,549 @@ by \S\ref{sec:compiler} for $E_i(\lambda)$, using the lists and
 bounds of Lemmas~\ref{lem:cert} and~\ref{lem:volume}.
 For real integrals use the graph and the convergence locus.
 \end{enumerate}
-Even without numerical accounting, the bounded procedures give
-a uniform primitive recursive bound. In fact, enumerate records
-for at most $N$ nodes with tags in the fixed finite alphabet,
-up to $N$ child indices in $\{1,\ldots,N\}$ per node and
-integer labels of absolute value at most $2^N+N$. Include
-the arities and lists of roots of the trees. These finite
-products have primitive recursive lengths. Discard records
-violating the syntax or size rule. Totalize the bounded routines
-by the failure convention of \S\ref{sec:prtools}. Taking the
-maximum of their integer outputs $N+2+s(T)$ on this finite
-list (with default $N+2$) is primitive recursive. This argument
-uses no decision about geometric validity. We now bound the
-outputs directly, avoiding even this enumeration.
-
-The resulting estimate for an individual template is
+Use the particular descriptions specified below. Their costs need
+only bound the costs of the graphs. In particular the use of
+$A_T$ does not require minimizing over descriptions.
 \begin{equation}\label{eq:K}
-              A_T=N+2+s(T) \ \le\ K(N)=L_{64}(2^{20}+N).
+             A_T=N+2+s(T) \ \le\ K(N)=L_{64}(2^{20}+N).
 \end{equation}
-The right-hand side only uses integer iteration. We give details
-of the overestimate to make explicit why the hierarchy index
-does not increase with dimension or diagram length.
 
 \begin{lemma}\label{lem:major}
-The data size bound in \eqref{eq:K} holds. In particular no
-maximum over a list of certificates or templates has to be
-computed.
+For the stated input convention the construction can be made
+with $A_T\le L_{24}(2^{20}+N)$. In particular
+\eqref{eq:K} holds also for finite diagrams of variable length.
 \end{lemma}
 
 \begin{proof}
-Use the size and iteration conventions of \S\ref{sec:prtools}.
-The following table gives upper indices, relative to the
-size \emph{at entry} to each procedure. That size includes
-any other data to be retained. We describe the loop bounds
-below the table.
-\[
-\begin{array}{lr}
-\text{Procedure} & \text{Index}\\ \hline
-\text{Elementary arithmetic, elimination, sampling or cells} &8\\
-\text{Simultaneous triangulation and cell coordinates}&19\\
-\text{Local alterations of one polynomial}&20\\
-\text{Solution graphs for one rational system}&26\\
-\text{One semialgebraic integral template}&32\\
-\text{Lists of simplices and maps for a finite diagram}&36\\
-\text{All slot graphs of one expanded template, and their costs}&40
-\end{array}
-\]
+We keep all descriptions, intermediate lists and integer
+bounds, even if they could be discarded. Thus we can use
+the two rules of \S\ref{sec:prtools} at every call.
+We first account for the construction of chains, then for
+their integrals. The estimates for the two tasks combine by
+composition. In each table a row refers only to earlier
+operations. All unbracketed \texttt{W}'s construct lists
+or expressions by the writing steps of \S\ref{sec:prtools}.
 
-We fix the procedures of \S\ref{sec:prtools}, with lexicographic
-index and pivot orders. In particular $s(T)$ uses their formulas.
-Use the following rule for a sequence of $m$ operations of
-index at most $i$, where $t$ is the size at entry. If
-$m\le L_0(t)$ then
-\[
- L_i^{\circ m}(t)\le L_{i+1}(L_0(t))
-                   \le L_{i+1}^{\circ 2}(t)\le L_{i+2}(t).
-\]
-The first inequality uses monotonicity in the starting size
-and in the number of iterates. This rule allows up to $t$
-successive phases, each of up to $t$ list operations or
-batches on prepared lists, since even $4t^2<L_0(t)$.
-Larger dependent loop lengths computed along the way must
-be stored and charged at the new size.
+\paragraph{Products over slot cells.}
+For Lemma~\ref{lem:paramtri} use the following rows.
+\begin{operations}
+\scrow{Test}{W [Elim] W}{7}
+\scrow{Refine}{Test Cells W}{8}
+\scrow{Lower}{W Test W Test Test W}{8}
+\scrow{Raise}{W Test W Test W Test W}{8}
+\scrow{Down}{W [Lower] W}{10}
+\scrow{Up}{W [Raise] W}{10}
+\scrow{Coordinate}{W Test W}{8}
+\scrow{Coordinates}{W [Coordinate] W}{10}
+\scrow{Triangulate}{Test W [Down] Test [Up] Refine Coordinates}{12}
+\end{operations}
 
-Here is the schedule for each list operation named below.
-First list all index tuples at once (words, subsets, flags
-or products). Attach the selected records, rename variables,
-instantiate the clause or circuit at each position, then
-concatenate. Run the calls on this list, attaching the
-answers. For comparisons, including comparisons of maps,
-list pairs, test them and record a truth table. Select by
-these truth values or the first successful index. Finally
-collect the outputs, renumber and sum or maximize costs.
-These are separate list rounds, arithmetic steps or independent
-calls as in \S\ref{sec:prtools}. Thus even lists longer than
-the \emph{entry} size require only the indicated fixed sequence
-of phases. One such sequence with basic calls fits index $10$.
-A sequence of these on further lists fits $12$.
+\textsf{Test} writes any of the specified lists of
+first-order queries, eliminates on the list, then collects
+truth values or sign descriptions with free variables.
+\textsf{Refine} obtains the tests of the parts this way,
+takes the common decomposition and restricts descriptions
+to the resulting cells. The incidence information in
+\textsf{Cells} suffices to select the appropriate part.
 
-For example, for the grid in \S\ref{sec:charts} store the
-integer bounds and mesh denominator, then list the cubes by
-tuples of grid indices. Test intersection with the core on
-this list. On the retained list make the formula for a
-center and its inverse branch covering the required portion
-of the core. Include one disjunction over the marked subsets
-and the quantified injectivity, covering and rule bounds.
-Test the subsets, select one and sample the variables in
-that case. No later cube uses the answers for an earlier one.
+In \textsf{Lower} the input is one slot part and its
+polynomial list at dimension $d>0$.
+\begin{enumerate}
+\item Write all degree patterns, including zero
+specializations, the values of $q$, the direction grids,
+the leading-part products of the polynomials truncated
+at their specialized degrees, and the guards for the first
+successful direction. Test the pieces for nonemptiness.
+\item Write all the shears and products, then the equations
+comparing the product with its coefficient of $t^q$ times
+$q$ monic linear factors in complex coordinates. Order the
+real parts by weak inequalities, clip by three alternatives
+and add the two endpoints. Test for the graphs of the
+ordered heights with the roots quantified out.
+\item Test successive equalities and the signs at the heights
+and midpoints, over the refined pieces. Store the new lists
+for the next lower dimension, with the new cube walls.
+\end{enumerate}
+Each product or comparison of coefficients uses a list of
+factors or monomials as in \S\ref{sec:prtools}. No root
+selection on the lower-dimensional base is needed.
 
-In the estimates below, a fixed list of scalar or formula
-operations can be carried out on all occurrences at once.
-For example, for a composition, copy the two graph formulas
-and existentially identify their common coordinates. For a
-boundary list, enumerate the faces, substitute their affine
-inclusions, compare the resulting maps on pairs by elimination,
-then group equal maps and sum with orientation signs. Iterations in which the
-next formulas use the preceding answers are counted separately.
+In \textsf{Raise} the input is one resulting part with the
+lower complex and map.
+\begin{enumerate}
+\item Write the barycentric subdivision by flags and the
+pullbacks of heights. Test the ties at the vertices over
+the part, using existence of a slot there.
+\item Write the equally spaced values by ranks among
+distinct heights, the affine functions in barycentric
+coordinates and the polytope inequalities for graphs and
+strips. List subsets of tight inequalities and the candidate
+vertices (endpoints above base vertices). Test for points
+with exactly those tight inequalities, for vertex membership,
+and for equality or inclusion of the resulting closed faces.
+\item Write the distinct faces, their vertex averages,
+the flags on this list and the two interpolation graphs,
+with a separate equality case for collapsed intervals.
+Compose the affine identifications, the lower map and
+the shear. Test the signs on open simplices including
+the cube tests. Select the subcomplex, restrict the map
+and interchange coordinates for the inverse.
+\end{enumerate}
+The candidate vertices suffice since the strip is the convex
+hull of the two affine graphs over the vertices. A closed
+face is specified by the selected equalities with the original
+weak inequalities. These formulas are all available before
+the face tests.
 
-\paragraph{Triangulation.}
-For one part in a downward pass of Lemma~\ref{lem:paramtri},
-the batches list degrees and directions, form the shear
-and product, write the linear-factor, sorting and clipping
-conditions, and eliminate in the new sign tests. For each
-ordered position or intervening band include the input
-membership and cube tests, and for pairs include the equality
-and order tests. In an
-upward pass they form the subdivision by flags, read ties
-at vertices, interpolate, list the faces by tight tests
-and the flags of faces, and compose the graph formulas,
-discarding the simplices outside the cube. Each named
-operation uses list construction, substitution, arithmetic
-or elimination. To enumerate faces one tests subsets of
-the defining inequalities for simultaneous equality with
-all other nontight inequalities strict. All these operations
-for one pass and one part fit index $12$. Acting on
-all parts at that depth uses $14$. Iterating down through
-$d$ dimensions uses $15$, as does the upward pass.
-The two passes, the common cell refinement and successive
-coordinate parametrizations (one per base coordinate)
-fit $19$.
+\textsf{Down} and \textsf{Up} freeze the current part list,
+traverse it, then collect the parts for the next depth.
+\textsf{Triangulate} first eliminates on the input list and
+adds the walls and the depth list. It uses $d$ downward
+steps, tests sign pieces at depth zero (one vertex), and
+uses $d$ upward steps in reverse order. Finally it refines
+the slot space and supplies cube coordinates. In
+\textsf{Coordinates} iterate over the ambient slot
+coordinates. For one coordinate write the sections or
+band endpoints from the ordered prefixes, testing their
+graphs if needed. Use $x/(1+|x|)$ and endpoints $\pm1$
+at infinity. Omit section coordinates, rescale interval
+fibers affinely and compose with the preceding coordinate
+formulas on all cells. Store both directions.
+
+\paragraph{Chains on one fiber.}
+We include the constructions of Appendix~\ref{sec:diagrams}
+to account for the possibly very long chains there.
+\begin{operations}
+\scrow{Collect}{W Test W}{8}
+\scrow{Basis}{W [Linear] W [Linear] W}{5}
+\scrow{Models}{W Test W [Basis] W}{8}
+\scrow{Pair}{Test W Triangulate Models Collect}{13}
+\scrow{Cone}{W Collect W}{9}
+\scrow{Subdivide}{W [Cone] W Collect}{11}
+\scrow{Order}{Test W [Cone] W Collect}{11}
+\scrow{Prepare}{W Collect W Sample W}{9}
+\scrow{Node}{Prepare [Subdivide] Order W Linear W Collect}{13}
+\end{operations}
+
+For \textsf{Collect} write the required face restrictions,
+composites, prisms or sums of the given lists. For faces use
+the ordered subtuples of the vertices. For a prism use the
+$j+1$ affine simplices in the product of a $j$-simplex
+with an interval, with the alternating signs. Test equality
+of the simplex maps in pairs within the same source degree
+and target. Group by the first equal index and sum the
+rational coefficients, omitting zeros. Label each output chain
+separately (by cell, representative or face, as appropriate).
+Make one list of queries for all labels and sum only within
+a label. With a variable base
+use equality of whole families. Equalities needed only after
+specialization do not require merging in the family list.
+
+In \textsf{Models} specialize to the sample if supplied,
+retaining the families. Form the subdivision and test which
+open faces belong to the sets. Write the full subcomplexes,
+the retraction by renormalizing barycentric weights, its
+linear homotopy and the inclusion. Run \textsf{Basis}
+on the stored list of models (pairs or single nodes).
+It writes the oriented boundary matrices in all necessary
+degrees, dropping subspace rows and columns in the relative
+case. Compute kernels and images, then extend image bases
+inside the kernels by column-prefix ranks. Store the
+representatives with their lifts to absolute chains.
+Compose with the inclusion and undo the cube embedding.
+In \textsf{Pair} test closedness and inclusion, compactify
+coordinatewise and triangulate compatibly with the tests.
+Use these models, including the lifted boundaries for
+relative cycles, and collect the lists.
+
+Here is the estimate for \eqref{eq:nodefill}.
+\begin{enumerate}
+\item In \textsf{Prepare} write the retraction prism and the
+retracted maps, collect face restrictions, and include
+the uniform continuity test on the retracted maps in the
+input to \textsf{Sample}. Its output gives $A\ge1/\epsilon$.
+Store $4(j+1)A$ as an integer before \texttt{[Subdivide]}.
+In degree zero store zero. Empty input can be skipped.
+\item For one \textsf{Subdivide} write faces, flags,
+barycenters, affine maps and orientation signs, and
+the dimensions $0,\ldots,j$. For one dimension
+\textsf{Cone} writes the boundary and the terms
+$1-S-H\partial$ using the previous dimension, collects
+them and prepends the cone vertex. Use zero in degree
+zero. Push forward the resulting lists, add the current
+homotopy to the previously retained ones and collect the
+new subdivision. Only the current subdivided chain is
+subdivided at the next round.
+\item In \textsf{Order} test the first maximizing image
+coordinate at each vertex. Write the affine approximations,
+their straight-line prisms, all ordered faces and the
+sorting permutation with its sign (zero on repetitions).
+The same dimension loop for \textsf{Cone} now uses
+$1-T-J\partial$ and the least image vertex. Keep the unsorted tuples, including
+repetitions, and all face restrictions. One \textsf{Cone}
+handles the entire current dimension. Deleting position $i$
+gives the previous homotopy to use with sign $(-1)^i$.
+Retain each affine term as a tuple for prepending the
+cone vertex. Assemble
+the ordered chain and collect it with the homotopies.
+\item Use the simplicial boundary matrix with basis
+columns appended to solve for a filler and basis
+coordinates. Push forward, add the signed homotopies
+and collect. All equalities and continuity estimates
+used in this reduction are at the sample fiber.
+\end{enumerate}
+
+\paragraph{Successive columns.}
+The separation of \textsf{Reduce} from \textsf{Build}
+is important for a bound independent of the number of
+columns.
+\begin{operations}
+\scrow{Descend}{W [Node] W Collect W}{15}
+\scrow{Ascend}{W Collect W}{9}
+\scrow{Reduce}{W [Descend] [Ascend] W}{17}
+\scrow{Build}{Collect W [Reduce] W [Linear] W [Linear] W}{19}
+\scrow{Move}{W Collect W}{9}
+\scrow{Fiber}{Sample Models W [Build] W [Move] W}{21}
+\scrow{Diagram}{Test W Test W [Triangulate] Refine Coordinates [Fiber] W}{23}
+\end{operations}
+
+For \textsf{Reduce} the column tables are inputs.
+Write the column indices in both orders.
+\textsf{Descend} separates the top entry into its node
+cycles, reduces them, writes the signed boundary
+subtraction and lift subtraction of the appendix,
+collects the remaining chain, and stores the kernel
+coordinates and signed node fillers. In \textsf{Ascend}
+apply the stored complement projection and right inverse
+to the previous coordinates. Include the lift of the
+image preimage in the sum of fillers, collect and store
+the new coordinates. A stored linear map acts by one
+list of sums of products. At the end return the
+coordinates and the total filler.
+
+To \textsf{Build} one column, collect the total
+boundaries of its node basis cycles and make their
+list over all degrees. Reduce each using \emph{only the
+earlier tables}. Write the connecting matrices and the
+corrected lifts. Use linear algebra first for kernels
+and images, then for basis extensions, coordinate
+projections and right inverses on the images. More explicitly,
+the first solves give independent image columns $I$,
+pivot rows $R$ and a kernel basis with unit free
+coordinates. Read kernel coordinates from the free
+entries. The second solves invert $[I,E_{R^c}]$
+with coordinate vectors as right sides, where $E$
+is the identity. This splits off image coordinates.
+Lift those coordinates back to the column positions
+selected for $I$, putting zero elsewhere.
+Store the splittings, the lifted kernel cycles and
+the complementary cycles. In particular there is no
+call from \textsf{Reduce} back to \textsf{Build}.
+
+In \textsf{Fiber} take one sample of the cell and form
+the node models there. Write the column and degree
+ranges (through $l$ plus the largest model dimension,
+with empty groups outside this range). Build in increasing
+column order. Write the basis chains over the cell and
+the base homotopies in cube coordinates. For \textsf{Move}
+process one column on the whole list of chains. Write
+the retracted term and the two signed prism terms of
+Appendix~\ref{sec:diagrams}, using the old entry for the
+correction to the preceding column. Collect and store
+the new entries. Iterate in decreasing column order
+and retain the resulting families of cycles.
+
+In \textsf{Diagram} first test map validity (including
+fiberwise continuity) and equality of pairs of composites.
+Write the equivalence patterns and the rational coefficient
+sums in each class. Test the slot parts on which all
+required cancellations hold. Write the compactified
+node and map graph problems and triangulate each.
+Refine all the parts together, supply common cube
+coordinates, then process the list of cells by
+\textsf{Fiber}. Keep zero graphs on failing parts.
+This also gives the slot tests used in $s(T)$.
 
 \paragraph{Alterations.}
-At each projection in Lemma~\ref{lem:alter} form the grid
-and its tests, change variables, compute the monic
-squarefree part and take the discriminant. For the gcd
-use at most $1+\deg f$ Euclidean steps (or subresultants).
-Write polynomial coefficients of the squarefree part
-by exact division. The projection uses at most index
-$12$ including this loop. The downward pass uses $13$.
+We turn to the construction of the integral graphs.
+For Lemma~\ref{lem:alter} the downward and upward
+passes have different loop bounds.
+\begin{operations}
+\scrow{Gcd}{W [Divide] W Divide W [Divide] W}{6}
+\scrow{Discriminant}{W Gcd W}{7}
+\scrow{Cluster}{W [Module] W Test W}{8}
+\scrow{Round}{W [Cluster] W}{10}
+\scrow{Ramify}{W [Round] W}{12}
+\scrow{Alter}{W [Discriminant] W [Ramify] W}{14}
+\end{operations}
 
-On the upward pass compute $d!$, $B$ and $M$ and form
-the power substitutions. A single cluster step at one
-chart uses at most $12$. Its batches form all factor
-equations, resultants and inversions, translate by the
-mean, compute relation modules for the coefficient
-divisions, list joint choices of their generators,
-and substitute in the two blowup charts and the maps.
-This works with the defining equations in the record,
-so no irreducible decomposition is needed. One round
-on the entire chart list has index $14$. The $B+2$
-rounds have index $15$ \emph{after} recording $B+2$.
-Preparing these data and completing one upward level
-therefore fit $17$. Iterating through at most $n$ levels
-uses $18$.
-Both passes together fit $20$.
+In \textsf{Discriminant} write the top homogeneous part,
+grid and its values. Complete the first successful
+direction to a basis by omitting one standard vector
+at a nonzero coordinate. Change variables and make
+the polynomial monic. In \textsf{Gcd} store
+$1+\deg f$ and the two initial polynomials.
+In the first loop use successive remainders over
+$\mathbb Q(y)$, stopping at zero. The degrees decrease
+strictly, so the stored length suffices. Normalize the gcd,
+divide $f$ by it and write the list of coefficient pairs
+of $F$. For each, recover the polynomial by exact
+multivariate division in $y$. Store $F$. Compute its
+discriminant by the Sylvester determinant (use $1$
+in degree one). Record $D_f,d$ and the coordinate
+change with its inverse.
 
-\paragraph{Solution graphs.}
-Apply the alteration bound on each projective patch.
-On an affine chart, generation of the word rows has
-at most $r$ rounds of differentiation and products.
-Common denominators, two syzygy computations and
-inhomogeneous solves finish the construction of
-$B,C_j$. This part fits $14$ per chart. Form the
-implicit derivative rules, including the ordinary
-reciprocals, separately for each subset of marked
-coordinates at the center. The formulas for the two
-compactness tests in \S\ref{sec:charts} use copies of
-these lists indexed by the charts and subsets, followed
-by samples of scalar bounds. This takes at most $17$.
-Record the grid bounds, list its cubes and the sectors,
-and sample the centers and scales. For each sector
-compute the cells in the preimage, the rule majorants
-by formal substitution, and the costs of the real
-formulas. The Jordan terms use at most $r^2$ slots
-per matrix entry per coordinate, the powers use the
-stored $N_0$, and only the sizes of the unknown constants
-as formal symbols are counted. This takes at most $19$
-including the grid and cell loops. Projection, union and
-closure use the formula rule. Combining these stages
-with the projective list of index $22$ fits $26$.
-This proves the quantitative assertion of
-Lemma~\ref{lem:cert} in the integer convention above.
+For one \textsf{Cluster} on one active chart:
+\begin{enumerate}
+\item Write the open $P\ne0$, all factor degrees,
+coefficient variables and identities $P=QH$, the
+resultants and open conditions, and the translation
+by the mean $\mu$. Include the linear terminal charts.
+For larger degrees list the problems $hc_j=z_i^j k$
+over the base for all $i,j$ and factor choices.
+\item Apply \textsf{Module} on that list. For each
+choice of factor degree and $i$ write the Cartesian
+product of the lists of generators, one choice per $j$.
+Adjoin inverses for the selected $h$'s, giving the
+$b_j$. Write both blowup substitutions, the new
+polynomial, the unit and the exponent updates.
+Substitute in all inherited equations, opens and maps.
+For each inversion use one variable and one equation.
+\item Test nonemptiness in real and imaginary coordinates.
+Keep the terminal charts apart from the continuing list.
+\end{enumerate}
+A \textsf{Round} freezes the active list, applies this
+step to its members and collects both outputs.
+In \textsf{Ramify} first store $d!$ by a product, then
+$B=d!M'$, $B+2$ and $M=2D_f d(B+2)$. Write the power
+substitutions on all base charts, the pullbacks and
+initial active list. Run $B+2$ rounds, allowing in the last round only
+terminal choices with no new blowup. Keep only the
+terminal charts and compose with the coordinate change.
+In \textsf{Alter} store the dimension, descend at most
+that many times to a constant, initialize with the
+identity and $M'=0$ there, and ascend through the
+stored nonconstant levels. The length $B+2$ can thus
+change at every level without changing the index of
+\textsf{Ramify}.
 
-\paragraph{Integrals.}
-Construct the two subgraph tests, eliminate, list
-identically-zero patterns and strict sign choices, and
-record the integers $m,l,d_i$ per choice. For each,
-construct the monomial lists for the two cutoffs in
-\eqref{eq:volumequot}, the spanning, boundary and
-differentiation matrices and their solutions, and the
-product defining $h$. These are fixed batches of
-index-$1$ matrix and polynomial operations, with
-at most index $12$ including the lists over all rows,
-monomials and parameter derivatives. The open real
-locus uses elimination. Apply the index-$26$ solution
-bound and the formula rule for products, graphs and
-closure. This fits $28$ per choice, hence $30$ on
-the prepared list. The preparatory steps, coefficient
-substitutions, sums and the final limit and boundedness
-formulas together with these calls fit $32$.
+\paragraph{Rational systems.}
+The input to \textsf{Solution} consists of the rational
+data $h,A$ of \S\ref{sec:lattice} and the semialgebraic
+open set $W$ of Lemma~\ref{lem:cert}.
+\begin{operations}
+\scrow{Words}{W W}{3}
+\scrow{Hull}{W [Words] W Module W Module W [Module] W}{6}
+\scrow{Rules}{W W}{3}
+\scrow{Cover}{W Sample W Sample W Test W [Sample] W}{9}
+\scrow{Sector}{W Refine W Cost}{9}
+\scrow{Solution}{W [Alter] W [Hull] [Rules] Cover [Sector] W Cost}{16}
+\end{operations}
 
-\paragraph{Cycles and diagrams.}
-For the direct pair, constructing the retract, the boundary
-matrices and a basis uses only the triangulation and batches
-of arithmetic and composition. For Appendix~\ref{sec:diagrams}
-we detail the deeper loops. The preliminary tests of maps
-and formal cancellation, the node and map triangulations,
-their common refinement and selection of sample fibers fit
-$23$ by the bound $19$. Consider a call to the reduction
-\eqref{eq:nodefill} with the models already stored. For
-the one-round subdivision homotopy make the face lists
-first. One pass in a single face dimension uses at most
-$12$ (flags, cones, precomposition, boundary and coefficient
-lists). Iteration up the dimensions and formation of the
-subdivided list take at most $15$. Store the bound
-$4(j+1)A$ obtained from the continuity test in the appendix
-before iterating. This loop takes at most $16$ in the
-enlarged size. Vertex selection, prisms, ordering and
-the cone homotopy on image vertices use the same single
-pass up the dimensions and batches of elimination. The
-linear equations for the last filler and assembling the
-result involve no further subdivision. Including preparation,
-the whole node reduction fits $20$.
+First homogenize, include infinity and dehomogenize on the
+$n+1$ affine patches. Alter each polynomial. Collect the
+charts, adjoining the inverse of the auxiliary Jacobian
+determinant to each presentation. Make a list of the
+pulled-back forms in ambient coordinates by substitution
+and the Jacobian of the map.
 
-With the earlier column tables stored, reduction of a
-total cycle takes one downward pass and one upward pass
-over columns. One iteration uses a batch of node reductions,
-linear combinations, diagram maps, boundaries and table
-lookups. It fits $22$. Each pass fits $23$, both together $25$.
-Building the table for one more column uses this reduction
-on the list of node basis elements, then linear algebra
-for the lifts and splittings. The list of reductions fits $27$. Allow $29$ per column,
-$30$ for constructing all tables on one cell. The final
-transport uses a descending pass of prisms. Combining
-preparation, the loop over cells and transport fits $36$.
-The reduction with a stored table never calls the procedure
-for building a table.
+In \textsf{Hull} write the implicit derivations by the
+adjugate of the auxiliary Jacobian and the derivative of its inverse determinant, then contract the forms
+with these derivations. If $a$ is the original determinant,
+adjoining $av=1$ gives new determinant $a^2$ with
+inverse $v^2$. Start the word rows with the
+identity and record $r-1$. In each \textsf{Words} list
+the previous rows paired with the derivations, then
+differentiate and add the connection products. Keep the
+shorter rows. Write the common denominator $\tau$ and
+$Pv=\tau w$ for the first \textsf{Module}. Project to
+form $Q$ and write $bQ=\tau w'$ for the second. Form
+$B$ with the identity rows prefixed, differentiate, clear
+denominators in \eqref{eq:gauge} and use \texttt{[Module]}
+on the list of inhomogeneous problems. Store $B$, its
+row count $l$ and the matrices $C_j$.
 
-\paragraph{Combining the bounds.}
-Form the chart and derivative tests for the simplex densities
-by the first-order limit definition, determinants and
-sums. Eliminate with the algebraic constants specified
-by their singleton descriptions. This preprocessing on
-the lists of chains fits $12$. The batch of integral
-calculations uses at most $34$ relative to the resulting
-list. Assembly of the formulas and addition of their costs
-and the cell budgets use index $10$. The successive
-constructions of chains, densities, integral costs and
-the sum thus fit $40$. For a real integral omit the
-chain steps.
+In \textsf{Rules} list the vanishing-coordinate subsets.
+For each write $u=u(p)+\rho z$, the inverse graph and
+the entries of $H$. Write the ordinary implicit, product
+and reciprocal rules, including those for $\rho C_j/u_j$
+in the nonvanishing coordinates. Expand in the independent
+and tuple variables, collecting the coefficients as
+functions of the parameters. For their norm test use one
+nonnegative variable per complex coefficient, with square
+equal to the sum of squares of its two parts, and sum
+these moduli.
 
-Finally, starting at $t=2^{20}+N$, the encoded template
-of \S\ref{sec:size} has at most $N$ nodes and digits
-and integer magnitudes at most $2^N+N$. Writing out
-the lists in our integer convention costs at most
-$L_0(t)$. Expanding its arithmetic nodes successively
-and forming initial graph formulas fit $10$ including
-this conversion. Composition with the index-$40$ step
-and adding $N+2$ are bounded by $L_{64}(t)$. All
-iterations through variable dimensions are on stored
-lists, with the index of the iterated function fixed
-before the iteration. This proves \eqref{eq:K}.
+The calls in \textsf{Cover} proceed as follows.
+\begin{enumerate}
+\item Write coverage of each closed patch polydisc by the
+images of the chart boxes. Sample $M$ and take its integer
+upper bound.
+\item Write the common tests of \S\ref{sec:charts} for
+$J,\delta$. Quantify over each compact part and then
+over the center, radius and scale. Include the alternatives
+for the vanishing subsets, existence and uniqueness in
+the inverse ball, nonvanishing, inner coverage and the
+supremum, length, degree and norm bounds.
+Sample and store the integer bounds for $J,1/\delta$.
+\item With enlarged $J$ and reduced $\delta$, store
+the grid ranges with at most $4M/\delta+3$ positions
+per axis. List all cubes, test occupancy and write the
+sample problems for $p',p,R,\rho$ on the retained list.
+Sample, recording the vanishing subset by including
+its index as a sample coordinate with a finite equality
+test. Write the sectors using eight labels per vanishing
+coordinate.
+\end{enumerate}
+Read the subset index by evaluating its singleton formula
+on the finite list of candidate integers.
+
+For each \textsf{Sector} write the Cartesian sector and
+the preimage of $W$ using the inverse chart and the
+algebraic sample. Use \textsf{Refine} to obtain cells.
+Write $N_0=l(J+1)+2$, the level $\ell$ calculated
+in \S\ref{sec:charts}, and the calls to the tuple and
+exponential predicates. Write Jordan sums with $r^2$
+terms per entry per coordinate and the matrix products,
+using intermediate matrices. Recover the first $r$ rows,
+multiply by one constant column per cell and impose the
+projections. Compute the costs. In \textsf{Solution}
+take the union, its closure by the positive-distance
+formula and its restriction above $W$. Compute the
+cost, using a constant graph in dimension zero.
+Only Cartesian semialgebraic data go to \textsf{Refine}.
+Frequencies and changes of frame are never inputs to
+an elimination.
+
+\paragraph{Integral graphs.}
+We count the two cutoffs and the universal coefficient
+spaces of \S\ref{sec:search}.
+\begin{operations}
+\scrow{Span}{W W Linear W}{4}
+\scrow{Image}{W Linear W Linear W}{4}
+\scrow{Connection}{Span W [Image] W Linear W [Linear] W}{6}
+\scrow{Region}{Connection Test Solution W Cost}{17}
+\scrow{Integral}{W Test W [Region] W Cost}{19}
+\end{operations}
+
+In \textsf{Span} first store $e,\delta,L,k_0,B$ and
+the cutoffs $k_0+\delta-m$ and $k_0+\delta-m+B$,
+as well as the comparison degrees $t+2d_i$ at each
+cutoff $t$. List the coefficients $s$, including
+those of $Q$, and homogenize. Then write $M$, its
+maximal minors, their degree-$L$ monomial multiples
+and the coefficient matrix. Solve for $X_0^L$,
+dehomogenize and form the adjugate sum. Multiply by
+the parameter derivative columns to obtain all lifts.
+Store the selected full row minor.
+
+In \textsf{Connection} prepare both cutoff problems.
+For \textsf{Image} write the equations of
+\eqref{eq:volumequot}, take the kernel, apply
+$(b,c)\mapsto\operatorname{div}b-\tfrac12\sum_i c_i$,
+choose independent columns and collect. Append the
+ordered monomials to the first image and use
+\textsf{Linear} for basis extension. Append the
+same selected monomials to the second image.
+Write the coefficient of $\eta$ at the first cutoff and
+the Lie derivatives at the second, including
+$\partial_{s_j} f$. Solve on that list for $a,A_j$.
+Multiply the initial minor, pivot numerators and
+denominators required in these calculations into $h$.
+Each matrix uses coefficient comparison over stored
+monomial ranges. No step iterates until a cohomology
+dimension stabilizes.
+
+In \textsf{Region} test \eqref{eq:upper} and $h\ne0$,
+then invoke \textsf{Solution} in positive rank.
+Write $2^{-l-1}av$ (zero in rank zero), take the
+closure in the universal coefficient space and
+\emph{then} substitute the prescribed coefficients and
+$Q=\prod_{i=0}^l p_i$. Compute the cost.
+
+In \textsf{Integral} write both subgraphs, including
+the default for missing or nonunique values and the
+ball rescaling, and eliminate. Write the tests for
+identically zero fiber polynomials by coefficient
+comparison. List the zero patterns and the remaining
+strict sign choices accepted by the input formula.
+Absorb the signs and store $m,l,d_i$ for each choice.
+Use the least $d$ from $1$ through $1+\deg_x p_i$
+with $2d\ge\deg_x p_i$.
+Process this list, add the volumes on their respective
+guards and multiply by $R^m$. Write boundedness for
+both sums, their two finite limits and the difference.
+Compute the costs of the convergence locus and graph.
+Boundedness uses a uniform bound for $R\ge1$, and a
+limit uses the usual quantified tolerance and threshold.
+These are graph formulas even when their subformulas
+contain analytic leaves.
+
+\paragraph{From binary input to the sum of costs.}
+The last rows are
+\begin{operations}
+\scrow{Density}{W Test W}{8}
+\scrow{Assemble}{W [Density] W [Integral] W [Cost] W}{21}
+\scrow{Template}{W W Pair Diagram Assemble W}{24}
+\end{operations}
+
+In \textsf{Density} write membership and first choice
+of chart, existence and uniqueness of values, the
+derivative graph in independent simplex coordinates
+and the pullback minors. For the derivative impose
+linear approximation with error at most $\epsilon$
+times the increment norm on some neighborhood for
+every $\epsilon>0$. Sum the form terms within the chart.
+Split into real and imaginary parts, use the specified
+defaults and eliminate, including singleton descriptions.
+Store the integral templates. Use evaluation alone
+in degree zero.
+
+In \textsf{Assemble} list the simplex occurrences with their
+weights and chart data, including the collected relative
+boundaries. Compute the densities and list the integrals.
+For a real integral start directly with its template.
+Compute the integral graphs, then write the weighted sums
+with the relative or diagram signs, the zero defaults
+where needed and the linear combinations with coefficients
+$\lambda$. Restrict to the slot cells, order the coordinates
+and compute the costs of the graphs in the definition of
+$s(T)$. Include both costs for the real integral and its
+convergence locus. Sum the costs and the cell budgets
+\eqref{eq:D}, allowing repeated tests as an overestimate.
+
+To start \textsf{Template} at $t=2^{20}+N$, count
+the input by the binary convention of \S\ref{sec:size}
+for the first call only. Convert it to records.
+Each of at most $N$ nodes has at most $N$ child addresses
+and its integer entries have magnitude at most $2^N+N$.
+Including declarations, digits and lists of roots, a
+bound for this conversion, with the padding, is
+$2^{20}+16(N+1)^4(2^N+N+1)\le L_0(t)$.
+Thus this first call, shown as \texttt{W}, even has
+index zero from binary to internal size. The second
+\texttt{W} expands the arithmetic and graph syntax. Use \textsf{Pair} or \textsf{Diagram} as
+appropriate, skipping both for a real integral.
+Assemble and store $N+2+s(T)$ by addition. The branch
+formula of degree budget $D$ has not entered this
+calculation.
+
+To see how the index arises, the two largest inputs
+to the \textsf{Template} row are \textsf{Diagram} at
+$23$ and \textsf{Assemble} at $21$. Following a
+maximizing call at each row gives
+\[
+\begin{array}{l}
+\texttt{Template, Diagram, [Fiber], [Build], [Reduce], [Descend],}\\
+\texttt{[Node], [Subdivide], [Cone], Collect, Test, [Elim], [Variable], W}.
+\end{array}
+\]
+There are $13$ row steps and $9$ brackets on this
+path. Starting from index $2$ for \texttt{W}, this
+gives $2+13+9=24$. The index is independent of
+dimensions, subdivision lengths and the number
+of coefficients. Since the size charges the magnitude
+of the last integer, this proves the lemma.
 \end{proof}
 
 \subsection{Degree before and after rescaling}\label{sec:format}
@@ -2698,7 +3215,8 @@ preserves this property. Thus distinct sections and sectors over
 one base cell have different full sign lists. Each cell is given
 by its base description and its list. A stack has at most
 $1+2T^5 T\le T^8$ cells and its sign tests cost at most
-$1+T^5(1+T)\le T^8$ per cell. With $T_*=(D+2)^{40^k}$,
+$1+T^5(1+T)\le T^8$ per cell. Starting at $T=D+4$ and setting
+$T_*=(D+2)^{2\cdot40^k}\ge (D+4)^{40^k}$,
 there are at most $T_*^{8k}$ cells at any one level,
 each of cost at most $1+kT_*^8$. The sum over all levels is
 at most $T_*^{20(k+1)}$, which implies \eqref{eq:cad}.
@@ -4660,7 +5178,11 @@ chains, using the same number of rounds on all faces.
 For $j>0$ the mesh shrinks by a factor at most $j/(j+1)$
 per round from an initial diameter at most $2$, so the
 final mesh is less than $\epsilon$. In degree zero omit
-subdivision. Retain the subdivision homotopies. Explicitly,
+subdivision. Order flag vertices by increasing face dimension, with the
+orientation sign, and use compatible face orders for all
+prisms. Keep collapsed singular simplices as generators until
+the ordering step below. Retain all subdivision homotopies.
+Explicitly,
 for one round with subdivision operator $S$, construct
 $H$ on the identity simplex in each degree by coning
 $1-S-H\partial$ applied to that simplex to its barycenter,
@@ -4714,8 +5236,10 @@ the zero complex. At each stage store rational basis cycles
 in all degrees and the data to reduce any cycle to basis
 coordinates plus an explicit total boundary. It suffices
 to store bases up to $l$ plus the largest node model
-dimension, by the successive quotients above. Empty lists
-give zero bases.
+dimension (zero if all models are empty), by the successive
+quotients above. Empty lists give zero bases. This cutoff
+applies only to bases. Keep the full degrees and descriptions
+of fillers and homotopies.
 
 For each basis cycle of the nodes in column $p$, place it
 in that column with all other entries zero, calling the
@@ -4751,6 +5275,11 @@ boundary.
 
 With the tables fixed, a reduction makes one descending
 pass through the columns followed by one ascending pass.
+For total degree $k$ retain the step $p=k+1$ if present,
+even though its degree $-1$ node chain is zero. The
+connecting image from degree $k+1$ must still be removed
+in the ascending pass. For instance, two points with the
+identity arrow have zero total homology in degree zero.
 In particular this is one primitive recursive routine in
 the tables and the input chain, with variable $p$. Building
 the tables uses $l+1$ successive steps, applying that
@@ -4812,6 +5341,93 @@ original template. Only the restriction to the pieces of
 $\Sigma$ and the final union involve $D$. This proves
 \eqref{eq:budget} for these diagrams, with the same majorant
 \eqref{eq:rawK} by the calculation in \S\ref{sec:ledger}.
+
+\clearpage
+\section{Lists written in the proof of Lemma~\ref{lem:major}}\label{sec:writes}
+
+This appendix gives the contents of the \texttt{W} calls in
+the tables of \S\S\ref{sec:prtools} and~\ref{sec:ledger}.
+Read across each line in order, skipping calls to other
+procedures in the corresponding table. A vertical bar
+separates successive \texttt{W}'s. Commas separate the
+items counted in the stage estimate. For instance in
+\textsf{Divide} the comparison matrix is written before
+the linear solve and the quotient after it. A query
+passed to \textsf{Test} is written in the first
+\texttt{W} of \textsf{Test}. Simple selections,
+restrictions to stored sublists and copying of outputs
+are included in the last stages of each item.
+
+\newcommand{\ws}{\unskip\,\textcolor{accent}{$\mid$}\allowbreak\ }
+\newcommand{\writes}[2]{\par\noindent\hangindent=1.1em
+  {\color{ink}\sffamily\bfseries #1}\enspace #2\par}
+\begingroup
+\small\setlength{\parskip}{4pt}\raggedright
+\interlinepenalty=9000
+\subsection*{Polynomial operations and real formulas}
+\writes{Linear}{augmented columns, minor labels, determinants, numerator tests \ws ranks, consistency, pivots, ratios, solutions and bases}
+\writes{Divide}{degrees, coefficient ranges, comparison matrix \ws quotient and remainder, test for zero, next pair}
+\writes{Module}{ideal columns, cleared equations, dimensions, cutoffs \ws monomials, coefficient matrix \ws projected solutions}
+\writes{Variable}{degree patterns, guards, truncations, end signs, products, locators, degrees \ws companion matrices, power ranges, powers, traces, principal minors, characteristic coefficients, denominator tests, sign list \ws sign words, variations, signatures, indicators, count numerators \ws truth values, guarded sign formula}
+\writes{Elim}{singleton tests, expanded signs, prenex formula, variable list \ws sign description}
+\writes{Sample}{compactification, choice and existence formulas, coordinate projections \ws singletons, coefficient bounds}
+\writes{Project}{derivatives, truncations, coefficients \ws pairs, subresultant determinants}
+\writes{Cells}{input tests, coordinate range \ws sign prefixes, realizability queries \ws retained prefixes, order and cardinality queries \ws ordered stacks, cell formulas, incidences}
+\writes{Cost}{occurrences, sign replacements, coordinate identifications, projections \ws node costs, root costs}
+\subsection*{Triangulation over slot cells}
+\writes{Test}{query labels, first-order formulas \ws truth values or sign descriptions}
+\writes{Refine}{restrictions to cells}
+\writes{Lower}{degrees, truncations, sums, grids, leading products, guards \ws shears, products, factor equations, ordered clipped heights \ws parts, tests, walls}
+\writes{Raise}{flags, subdivision, pulled-back heights \ws ranks, rational values, affine heights, inequalities, tight subsets, candidate vertices \ws distinct faces, averages, flags, interpolations, composed maps \ws selected complex, restrictions, inverse}
+\writes{Down}{current parts \ws lower parts}
+\writes{Up}{current parts \ws raised parts}
+\writes{Coordinate}{sections and endpoints \ws compactified intervals, coordinate maps, composites}
+\writes{Coordinates}{slot indices \ws cube coordinates}
+\writes{Triangulate}{walls, levels, one-point model}
+\newpage
+\subsection*{Chains on one fiber}
+\writes{Collect}{chain labels, faces, composites, prism terms, coefficient lists \ws equality classes, coefficient sums, retained maps}
+\writes{Basis}{oriented boundaries, relative matrices \ws joint image and kernel columns \ws basis representatives, absolute lifts}
+\writes{Models}{specializations, subdivisions \ws full subcomplexes, retractions, homotopies, inclusions, model list \ws composites, lifted boundary lists}
+\writes{Pair}{compactification, sets and slot tests}
+\writes{Cone}{face boundaries, terms to cone \ws cone vertex, affine tuples}
+\writes{Subdivide}{faces, flags, barycenters, affine maps, signs, dimension range \ws pushforwards, accumulated homotopies, new chains}
+\writes{Order}{affine approximations, prisms, vertex tuples, faces, permutations, signs, dimensions \ws ordered chains, homotopies}
+\writes{Prepare}{prisms, retracted maps \ws continuity test \ws subdivision count}
+\writes{Node}{boundary and basis matrix \ws pushforward, signed filler}
+\subsection*{Columns and transport}
+\writes{Descend}{node cycles \ws signed corrections, lift subtraction \ws remaining cycle, kernel coordinates, node fillers}
+\writes{Ascend}{split coordinates, preimages, lifted terms \ws new coordinates and fillers}
+\writes{Reduce}{column ranges \ws coordinates and filler}
+\writes{Build}{node boundary list \ws connecting matrices, corrected lifts \ws complement columns, inverse problems \ws splittings, kernel lifts, complementary cycles}
+\writes{Move}{retracted terms, two prism terms \ws updated columns}
+\writes{Fiber}{degree and column lists \ws included cycles, base homotopies \ws families of cycles}
+\writes{Diagram}{equivalence patterns, coefficient sums \ws compactified nodes and graphs \ws cell data, zero defaults}
+\subsection*{Local charts}
+\writes{Gcd}{initial pair, length \ws monic gcd \ws coefficient pairs \ws polynomial coefficients}
+\writes{Discriminant}{top part, directions, values, basis change, monic polynomial \ws Sylvester determinant, degrees, inverse change}
+\writes{Cluster}{terminal opens, factor degrees, coefficient identities, resultants, inversions, translations, linear charts, division problems \ws joint choices, inverses, quotients, substitutions, transforms, units, exponents, inherited conditions and maps \ws terminal and continuing charts}
+\writes{Round}{active charts \ws updated lists}
+\writes{Ramify}{factorial, order and round bounds, powers, pullbacks, initial charts \ws terminal maps}
+\writes{Alter}{dimension \ws levels, constant model \ws charts and order bound}
+\newpage
+\subsection*{Rational systems and their solution graphs}
+\writes{Words}{row and derivation pairs \ws derivatives, products, new rows}
+\writes{Hull}{implicit derivations, contractions, initial rows, length \ws common denominator, first relations \ws dual generators, second relations \ws double dual rows, derivatives, cleared systems \ws matrices and dimensions}
+\writes{Rules}{subsets, inverse graphs, tuple entries \ws derivative rules, collected coefficients, moduli and sum}
+\writes{Cover}{box coverage formula \ws integer radius, common tests \ws integer bounds, grid ranges, cubes \ws sample conditions \ws subset labels, sector lists}
+\writes{Sector}{Cartesian conditions, preimage \ws exponents, level, predicates, log powers, Jordan sums, matrix products, selected rows, constant columns, projections}
+\writes{Solution}{projective patches, divisor polynomials \ws combined charts, Jacobian inverses, pulled-back forms \ws union, closure, restriction}
+\subsection*{Integrals and final costs}
+\writes{Span}{cutoffs, degrees, coefficient ranges, homogenizations \ws matrix, minors, monomial multiples, coefficient matrix \ws affine identity, adjugate sum, derivative columns, lifts, pivot}
+\writes{Image}{coefficient equations \ws boundary columns \ws image basis}
+\writes{Connection}{two cutoff problems \ws monomial extension \ws extended second basis, form row, Lie derivatives, reduction systems \ws connection, form coordinates, exceptional factors, product}
+\writes{Region}{weighted graph, universal closure, coefficient substitution}
+\writes{Integral}{signed subgraphs, defaults, rescaling \ws zero tests, sign words, guards, signed polynomials, degrees \ws sums, scale factor, boundedness, limits, difference}
+\writes{Density}{chart guards, value tests, derivatives, minors, density sums, real parts and imaginary parts, defaults \ws integral templates}
+\writes{Assemble}{simplex list \ws integral list \ws weighted sums, defaults, basis pairings, cell restrictions, coordinate order \ws cell budgets, cost sum}
+\writes{Template}{binary conversion \ws arithmetic and graph syntax \ws final integer}
+\endgroup
 
 \clearpage
 \paragraph{Acknowledgments.}
