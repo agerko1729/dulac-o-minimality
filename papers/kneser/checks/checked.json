@@ -1,0 +1,157 @@
+{
+  "source_manifest_sha256": "9054910b09346ace75345cb70318b78d27bef5fb50bd4d4120ec76d69a7d433c",
+  "manifest_entries_checked": 718,
+  "lean": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "checkers": [
+    "leanchecker",
+    "lean4lean",
+    "nanoda_bin"
+  ],
+  "theorems": [
+    "Short.Kneser.map_exists",
+    "Short.Kneser.map_unique",
+    "Short.Kneser.realization",
+    "Short.Kneser.tetration_oMinimal",
+    "Short.Kneser.graph_oMinimal",
+    "Short.analytic_abel_oMinimal",
+    "Short.real_tetration_oMinimal",
+    "Short.Full.real_tetration_oMinimal",
+    "Short.Full.kneser_oMinimal",
+    "Short.transexponential",
+    "Short.Full.transexponential",
+    "Short.kneser_graph",
+    "Short.kneser_classical",
+    "Short.tail_oMinimal",
+    "Short.kneser_region",
+    "Short.kneser_oMinimal",
+    "Short.Kneser.has_coordinate",
+    "Short.Kneser.T_eq_expω",
+    "Short.Kneser.holomorphic_map",
+    "Short.Kneser.Seam.K_bound",
+    "Short.Kneser.Seam.mass_re",
+    "Short.Kneser.Seam.rate_lt_one",
+    "Short.Kneser.Seam.extOp_cont",
+    "Short.Kneser.Seam.act_contracts",
+    "Short.Kneser.Seam.exists_density",
+    "Short.Kneser.Seam.exists_extension",
+    "Short.Kneser.Seam.transform_end",
+    "Short.Kneser.Seam.upper_diverges",
+    "Short.Kneser.region_of_divergence",
+    "Short.exists_analytic_abel",
+    "Short.tetration_growth",
+    "Short.Kneser.exists_unique_upperPoint",
+    "Short.Kneser.initialData_of_initialRegion",
+    "Short.Kneser.initialData_iff_spec",
+    "Short.regular_zeros",
+    "Short.separated_rank",
+    "Short.Descent.orbit_stabilizes",
+    "Short.oMinimal_of_regularZeros",
+    "Short.definable_analytic_transexponential",
+    "Short.Kneser.expω_oMinimal",
+    "Short.Full.expω_oMinimal",
+    "Short.Kneser.IsCoordinate.unique",
+    "Short.Kneser.IsUnivalentAbel.oMinimal",
+    "Short.Kneser.IsUnivalentAbel.tetration_analytic",
+    "Short.Kneser.IsUnivalentAbel.tetration_deriv_pos",
+    "Short.Kneser.IsUnivalentAbel.definable_tetration",
+    "Short.definable_restriction",
+    "Short.definable_exp",
+    "KneserChallenge.verified"
+  ],
+  "literal_proposition_types": {
+    "Short.Kneser.map_exists": "Short.Kneser.MapExists",
+    "Short.Kneser.map_unique": "Short.Kneser.MapUnique",
+    "Short.Kneser.realization": "Short.Kneser.Realization",
+    "Short.Kneser.tetration_oMinimal": "Short.Kneser.Preservation",
+    "Short.Kneser.graph_oMinimal": "Short.Kneser.GraphPreservation",
+    "Short.analytic_abel_oMinimal": "Short.AbelTheorem",
+    "Short.real_tetration_oMinimal": "Short.RealTetrationTheorem",
+    "Short.Full.real_tetration_oMinimal": "Short.Full.RealTheorem",
+    "Short.Full.kneser_oMinimal": "Short.Full.KneserTheorem",
+    "Short.transexponential": "Short.TransexponentialTheorem",
+    "Short.Full.transexponential": "Short.Full.TransexponentialTheorem",
+    "Short.kneser_graph": "Short.Kneser.GraphTheorem",
+    "Short.kneser_classical": "Short.Kneser.ClassicalTheorem",
+    "Short.tail_oMinimal": "Short.TailTheorem",
+    "Short.kneser_region": "Short.Kneser.RegionTheorem",
+    "Short.kneser_oMinimal": "Short.KneserTheorem",
+    "KneserChallenge.verified": "KneserChallenge.Statement"
+  },
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "strict_export_comparison": true,
+  "project_exports": {
+    "statement_bytes": 69090355,
+    "proof_bytes": 652143558,
+    "independent_statement_sha256": "cf71a0f6134c9cd58941ba39f8730e329f924412bbd0769485dce62697aa6a6d",
+    "proof_sha256": "d5adb195e18e3adf9b785d57fcd6c755a781f68bcb599611ae4056cb51d4cb57",
+    "matches_release": {
+      "independent_statement_sha256": true,
+      "proof_sha256": true
+    }
+  },
+  "byte_prefixes_checked": [
+    [
+      "project statements",
+      "project proof"
+    ],
+    [
+      "project statements",
+      "combined statements"
+    ],
+    [
+      "project proof",
+      "combined proof"
+    ]
+  ],
+  "independent_statement_sha256": "d38abf5991662b1f323e30f4d17047d4002ccb8e3e626d05764da048a376c033",
+  "proof_sha256": "d111016953d1733b3ab4a6c52f34bfeb3bcb27d9cc423e2612f903522e778e14",
+  "statement_bytes": 69156419,
+  "proof_bytes": 652675387,
+  "declarations_statement": 17074,
+  "declarations_proof": 77009,
+  "replay_commands": [
+    [
+      "lean",
+      "--run",
+      "CheckExport.lean",
+      "statements.ndjson",
+      "proof.ndjson",
+      "pairs.json",
+      "theorems.txt"
+    ],
+    [
+      "leanchecker",
+      "--from-export",
+      "proof.ndjson"
+    ],
+    [
+      "lean4lean",
+      "--import",
+      "proof.ndjson"
+    ],
+    [
+      "nanoda_bin",
+      "nanoda.json"
+    ]
+  ],
+  "input_sha256": {
+    "verify.py": "d39f2f676fcc828f4e1956184b00a358b8a3e535244081dce47996f92a38b40f",
+    "CheckExport.lean": "6192a9ebe9e88641b6f6da3975bd5b3c096fa6bc8a652d0268433d66e0da5e97",
+    "verification.json": "bc221b4c6ff0a3bb7f087657549a1534623314e990f85f30394aaead9935c17d",
+    "source-sha256.txt": "9054910b09346ace75345cb70318b78d27bef5fb50bd4d4120ec76d69a7d433c",
+    "lake-manifest.json": "4dc1e76eae906fe3d6d2d930595e634e2c839c5d9182c6ce9df3732fafaa8723",
+    "CrossCheck/Challenge.lean": "a5baa7778523e1e662b884f114d1454570828fdb323962fd5df06ab3030a4b32",
+    "CrossCheck/ChallengeProof.lean": "e33df881a4e46fdf8a39eef89fa4c3844516fa5f4594762c27f7d98d375e3a47",
+    "CrossCheck/crosscheck.py": "3b0f49f5efab619efb29def0c34666d7852787a8a608aefee2545365a988cccf",
+    ".lake/crosscheck/statements.ndjson": "d38abf5991662b1f323e30f4d17047d4002ccb8e3e626d05764da048a376c033",
+    ".lake/crosscheck/proof.ndjson": "d111016953d1733b3ab4a6c52f34bfeb3bcb27d9cc423e2612f903522e778e14",
+    ".lake/crosscheck/CheckExport.lean": "6192a9ebe9e88641b6f6da3975bd5b3c096fa6bc8a652d0268433d66e0da5e97",
+    ".lake/crosscheck/pairs.json": "4380c7bc3c950c294fda276fbec105da9999dda2caea1cf8714b466e0c4c57c2",
+    ".lake/crosscheck/theorems.txt": "771b298692646fef2a7b57715fc5805cb5a6c7197520496dcf434fc3b3e1d915",
+    ".lake/crosscheck/nanoda.json": "abe7ce27e0e2ea0df1eb7fbabcb6c5924f18ff5212cb7682efb14f3f206efecb"
+  }
+}

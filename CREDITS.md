@@ -51,8 +51,19 @@ the arguments, write Lean proofs, merge and revise the manuscripts and
 perform the three [internal reviews](docs/Review.md). Attribution of a
 question or a source does not imply review or endorsement of this work.
 
+## Kneser's tetration
+
+The [standalone Lean project](papers/kneser/README.md) adapts
+[Artem Chernikov's proof and formalization](https://github.com/archernikov/abel-formalization/tree/acf1a5a138aa966e1380e4af3100e6c286d00fe6)
+for the shifted exponential. It has its own copy of the supporting library
+and its own pinned dependencies. See the [list of modified sources](papers/kneser/lean/UPSTREAM.md)
+and the [discussion of prior work and the review](papers/kneser/REVIEW.md).
+Sections 1 and 10 of the [paper](papers/kneser/paper.pdf) describe the
+mathematical and formal contributions and the use of OpenAI Codex.
+
 ## Licenses
 
 - [0BSD](LICENSE) covers the original project software. The [Dulac notice](DulacOmin/Vendor/NOTICE.md) retains the upstream 0BSD terms.
 - [Apache 2.0](Wilkie/LICENSE) covers `Wilkie/` and `Wilkie.lean`.
+- [Apache 2.0](papers/kneser/lean/LICENSE) covers the separate proof project under `papers/kneser/lean/`.
 - External packages retain their own licenses. The software licenses do not grant a license to the paper or to other cited publications.

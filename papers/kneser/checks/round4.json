@@ -1,0 +1,37 @@
+{
+  "lean_sources": 715,
+  "reviewed_lean_digest": "de035ccbbb9922f7f45bb5308280dc0d9ca68dc197e5c95d6c3655dcc181d4eb",
+  "identical_input_files": 728,
+  "project_modules": "Reused from the clean build.",
+  "recompiled": "Eight statement modules, Challenge and ChallengeProof.",
+  "independent_statement_sha256": "d38abf5991662b1f323e30f4d17047d4002ccb8e3e626d05764da048a376c033",
+  "proof_sha256": "d111016953d1733b3ab4a6c52f34bfeb3bcb27d9cc423e2612f903522e778e14",
+  "identical_combined_exports": true,
+  "replay": "Separate replay from the verified export archive.",
+  "all_checks_passed": [
+    "Lake comparison",
+    "leanchecker",
+    "lean4lean",
+    "nanoda_bin"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "export_zip_sha256": "b72843d1fad5c5b1e303737519a9d1c3320e6ecc66df575ce1ffa0c94bc0e29c",
+  "original_draft_sha256": "ea1b96d65a0afac0479632fb463e9818033d0785a79b6b84acd67a43e332fd10",
+  "intermediate_draft_sha256": "5d79ce276b1e9f1397076775bdfda53f5467d42e78313a0f9ab65e56fbecc604",
+  "pdf_pages": 29,
+  "resolved_internal_links": 163,
+  "pdf_identical_after_recompilation": true,
+  "sha256": {
+    "paper.tex": "f9ab57efdc960cdc18fadab788695aafd13b66314273315fe4a218a78b615adf",
+    "paper.pdf": "53e1a95d9512f72b0b5aef826387e4bc20a43e7288b30ec705bf2a5a241653e3",
+    "arxiv-source.zip": "63258a89a2ef1c4f9e763f3b6bd79beebd0a2692cd9ba5b6dbc73fa0835e37d7",
+    "lean/source-sha256.txt": "9054910b09346ace75345cb70318b78d27bef5fb50bd4d4120ec76d69a7d433c",
+    "checks/checked.json": "8b498a57e046c8a050665a68c9ed8326fd2a14dcde6c557c7c5d76f9ddfbc46d",
+    "checks/controls.json": "f27056d7d59223e06496447ae9165403802eb3683f457cc297d4d475bbd70fe0"
+  },
+  "ancillary_sources_json_sha256": "6f58e6171e3f1eda656acb7a15d61bee4bfd69286aa8f64348260cea2b26a11c"
+}

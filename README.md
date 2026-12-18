@@ -15,6 +15,17 @@ degree the same expansion also defines regular first returns to connected
 definable sets, membership in a common periodic orbit and isolation of
 that orbit as a limit cycle.
 
+## Kneser's tetration
+
+[Paper and Lean project](papers/kneser/README.md) · [PDF](papers/kneser/paper.pdf) · [Lean statement](papers/kneser/lean/CrossCheck/Challenge.lean) · [Proof guide](papers/kneser/lean/PROOF.md)
+
+Adjoining Kneser's real base-$e$ tetration to $\mathbb R_{\mathrm{an},\exp}$
+preserves o-minimality. The proof adapts Artem Chernikov's transexponential
+o-minimality argument. Lean constructs the unique Abel map specified by
+the geometry of Kneser's region and proves the full first-order result.
+Section 9 of the paper identifies this map with Kneser's 1950 construction.
+The Lean project has its own Lake build in [papers/kneser/lean](papers/kneser/lean).
+
 ## Separate research drafts
 
 [Effective sharp o-minimality of log-Noetherian exponential and Pfaffian structures](papers/sharp-ln/README.md) · [PDF](papers/sharp-ln/paper.pdf) · [Review](papers/sharp-ln/REVIEW.md)
@@ -73,5 +84,6 @@ of the Jordan curve theorem. OpenAI Codex was used in developing the
 proofs, writing the paper and conducting the reviews.
 
 See the [credits, source revisions and licenses](CREDITS.md). The original
-software uses 0BSD. The Wilkie library uses Apache 2.0. These software
+software for the Dulac project uses 0BSD. The Wilkie library and the
+[Kneser proof library](papers/kneser/lean/LICENSE) use Apache 2.0. These software
 licenses do not cover the paper.

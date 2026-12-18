@@ -1,0 +1,17 @@
+Checked all replay input digests and three original prefixes.
+Running lean --run CheckExport.lean statements.ndjson proof.ndjson pairs.json theorems.txt
+Running leanchecker --from-export proof.ndjson
+Lean default kernel accepts the solution
+Passed leanchecker
+Running lean4lean --import proof.ndjson
+Lake comparison passed for 17 literal closed types and all primitives.
+Lake axiom traversal passed for 49 theorems.
+Declarations in independent input 17074, in proof 77009.
+Passed lean
+Running nanoda_bin nanoda.json
+[anonymous]:thmDecl HasFTaylorSeriesUpToOn.comp: lean4lean took 1451
+checked 74483 declarations
+Passed lean4lean
+Passed nanoda_bin
+Checked all replay input digests and three original prefixes.
+All four checks succeeded.

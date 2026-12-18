@@ -1,0 +1,26 @@
+{
+  "original_source": "a5baa7778523e1e662b884f114d1454570828fdb323962fd5df06ab3030a4b32",
+  "checker_sha256": "af4a83d98fe5b680f7046791a4ddbe4b69b3aff4e17c4779de50645660b85b0b",
+  "driver_sha256": "f129dd1016713cced8295be9ca5a9cc9cdc25ff081766bb38c1a5c9e013f19d5",
+  "modules": {
+    "unchanged": {
+      "source_sha256": "a5baa7778523e1e662b884f114d1454570828fdb323962fd5df06ab3030a4b32",
+      "export_sha256": "d21875989b3d5b9a938c14b410862cfe45ce4ea487c6dcf86ef65935d4dc4ba8"
+    },
+    "shift": {
+      "source_sha256": "a2fc17660a030cee638ce149a84097f115d188df86788ca84621cb7fc2762de2",
+      "export_sha256": "f6b4635303e58cc9e3b3f2ba718bd8ddefe9614fb499c81c6b1f8921189b9621"
+    },
+    "cube": {
+      "source_sha256": "27c4d1fee3c2fa92397528831e117e0b3393a4401865410fc9d8a632a583527a",
+      "export_sha256": "d840ad1722dfdb5c6b4af0eee7ca9a0db4b593e8e4dbd2007cb1438a77d749f7"
+    }
+  },
+  "comparator_messages": [
+    "Accepted the unmodified challenge.",
+    "Const does not match between challenge and target 'KneserChallenge.Statement'",
+    "Const does not match between challenge and target 'KneserChallenge.Coordinate'",
+    "Const does not match between challenge and target 'KneserChallenge.expansion'",
+    "Const does not match between challenge and target 'KneserChallenge.expansion'"
+  ]
+}
