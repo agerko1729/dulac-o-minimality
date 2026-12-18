@@ -28,6 +28,20 @@ example {m D : ℕ} {S : Set (Fin m → ℝ)}
     ENat.card (ConnectedComponents S) ≤ (((D+1)*(2*D^2+3)^m : ℕ) : ℕ∞) :=
   FiberDescent.SignBudget.affine_bound ⟨ps, hn, hd, hs⟩
 
+/- Projection complexity controls both test count and degree.
+A polynomial sign condition can use arbitrary Boolean operations. -/
+example {n D : ℕ} {S : Set (Fin (n+1) → ℝ)} (h : FiberDescent.SignBudget id S D) :
+    FiberDescent.SignBudget id {x : Fin n → ℝ | ∃ t : ℝ, Fin.snoc x t ∈ S}
+      ((D+2)^(10^(n+1))) :=
+  Delineation.eliminate n D S h
+
+/- The regular polynomial pieces have a fixed independent equation
+tuple, including at singular points of the input. -/
+example {n D : ℕ} {S : Set (Fin n → ℝ)} (h : FiberDescent.SignBudget id S D) :
+    let F := (D+2)^((10^n+2)*(3*n+1))
+    ∃ N ≤ F, ∃ P : Fin N → SmoothSA.Patch n F, S = ⋃ j, (P j).source :=
+  Delineation.smoothCover n D S h
+
 /- Quantify over all target values and both ambient dimensions. -/
 example {m q D : ℕ} {b η : ℝ} {p : FiberDescent.Piece m 1}
     (h : FiberDescent.Presentation q b η D p) (he : η < b) (y : FiberDescent.E 1) :
@@ -154,3 +168,8 @@ run_cmd do
 #print axioms SharpLN.Annular.regular_zeros_of_ordinary
 #print axioms SharpLN.Annular.Chain.sign_bound
 #print axioms SharpLN.Presentation.effective_of_margin_partitions
+#print axioms SharpLN.Delineation.eliminate
+#print axioms SharpLN.Delineation.barrier_cover
+#print axioms SharpLN.ordinary_of_fibers
+#print axioms SharpLN.Presentation.graph_products_of_ordinary
+#print axioms SharpLN.effective_of_fibers_and_covers

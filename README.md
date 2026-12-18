@@ -24,9 +24,12 @@ that orbit as a limit cycle.
 This AI-assisted manuscript proposes a proof. Lean verifies Lemma 2.1
 in dimensions zero and one and proves the transfer of regular-zero
 bounds from ordinary polydiscs to annuli of arbitrary modulus.
-The ordinary bound, the higher-dimensional case of Lemma 2.1 and
-effective sharp o-minimality remain open in Lean. The guide lists
-the remaining hypotheses and how to build the separate `SharpLN` library.
+Lean also proves polynomial-cost real quantifier elimination for one
+coordinate and smooth decomposition for polynomial sign conditions.
+The [current reduction](SharpLN/LNExpReduction.lean) needs two
+geometric inputs to conclude effective sharp o-minimality. These
+are Lemma 2.1 in higher dimensions and a bound for compatible
+covers of compact presentations. Both remain open.
 
 ## What Lean proves for Dulac maps
 
