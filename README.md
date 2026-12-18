@@ -10,19 +10,10 @@ complexity of a defining formula bound the number of connected components?
 | Paper (PDF) | Manuscript on GitHub | Lean verification |
 | --- | --- | --- |
 | [Dulac maps and first returns](papers/dulac/paper.pdf) | [`main`](papers/dulac/README.md) | [Theorems 1.1 and 1.2 verified](docs/Verification.md) |
-| [Correspondence maps and almost regular germs](https://github.com/agerko1729/o-minimality/blob/5eaf3d8db07617821349e8a61c9fc77f53adf1a1/papers/speissegger/speissegger-arxiv.pdf) | [Draft PR #3](https://github.com/agerko1729/o-minimality/pull/3) | [Theorems A–C verified](https://github.com/agerko1729/o-minimality/blob/5eaf3d8db07617821349e8a61c9fc77f53adf1a1/papers/speissegger/verification.txt) |
+| [Correspondence maps and almost regular germs](papers/speissegger/speissegger-arxiv.pdf) | [`main`](papers/speissegger/README.md) | [Lean verification and scope](papers/speissegger/main.tex#L3246) · [Check results](papers/speissegger/verification.txt) |
 | [Kneser’s tetration](papers/kneser/paper.pdf) | [`main`](papers/kneser/README.md) | [Main theorem verified](papers/kneser/lean/PROOF.md) |
 | [Log-Noetherian and Pfaffian structures](papers/sharp-ln/paper.pdf) | [`main`](papers/sharp-ln/README.md) | [Partial proofs in draft PR #2](https://github.com/agerko1729/o-minimality/pull/2) |
 | [Algebraic period functions](papers/sharp-periods/paper.pdf) | [`main`](papers/sharp-periods/README.md) | No Lean proof · [Computational checks](papers/sharp-periods/checks/) |
-
-In the [Speissegger draft](https://github.com/agerko1729/o-minimality/blob/5eaf3d8db07617821349e8a61c9fc77f53adf1a1/papers/speissegger/README.md),
-Theorem A answers both conjectures from Speissegger’s 2022 lectures. One
-o-minimal expansion defines the full geometric correspondence graphs of
-analytic fields on the sphere, their scalar endpoint germs and short
-representatives of all almost regular germs. Theorem B gives joint definability
-of maximal solutions in the parameters and initial data for a class of
-scalar differential equations. Theorem C gives a **local** version of his 2018 proposal.
-Allowing arbitrarily many extra turns can destroy joint definability.
 
 ## Dulac maps and first returns
 
@@ -37,6 +28,29 @@ definable sets and detects which periodic orbits are limit cycles.
 **Lean verifies Theorems 1.1 and 1.2**, answering two questions of Dmitry
 Novikov. The extension to general analytic topological saddles in Theorem 8.2
 assumes a proper planar resolution in Lean.
+
+## Correspondence maps and almost regular germs
+
+**Research preprint · Independent human review pending**
+
+[PDF](papers/speissegger/speissegger-arxiv.pdf) · [LaTeX](papers/speissegger/main.tex) · [Lean statement](papers/speissegger/anc/MethodsClaims.lean) · [Proofs and build instructions](papers/speissegger/README.md)
+
+Theorem A answers two conjectures from Speissegger’s 2022 lectures.
+One o-minimal expansion defines the full geometric correspondence graphs
+of analytic fields on the sphere, their scalar endpoint germs and short
+representatives of all almost regular germs. Theorem B gives joint
+definability of maximal solutions in the parameters and initial data
+for globally subanalytic scalar equations with continuously differentiable
+right sides on open phase fibres. Theorem C gives a **local** version
+of the 2018 proposal. Extra turns between distinct sections can destroy
+joint definability.
+
+[Appendix B (pp. 38–41)](papers/speissegger/speissegger-arxiv.pdf#page=38)
+and the [review](papers/speissegger/REVIEW.md) explain the scope of the
+Lean proofs. They cover the Puiseux reduction and the stratification of
+a single field. For polynomial families they give section sets definable
+in the pure ordered real field. The uniform stratification argument and
+the Tarski–Seidenberg step are given in prose.
 
 ## Kneser’s tetration
 
@@ -81,8 +95,8 @@ The optimal graph bound remains open.
 
 The [root Lake project](docs/Verification.md) checks the Dulac results.
 [Kneser’s proof](papers/kneser/README.md#rebuild-and-verify) and
-[the Speissegger proofs](https://github.com/agerko1729/o-minimality/blob/5eaf3d8db07617821349e8a61c9fc77f53adf1a1/papers/speissegger/anc/README.txt)
-have separate builds. The links to files in PR #3 use the verified revision.
+[the proofs of Speissegger’s conjectures](papers/speissegger/anc/README.txt)
+have separate builds.
 The two sharp o-minimality drafts have not had independent peer review.
 
 OpenAI Codex assisted with the manuscripts, proofs and internal reviews.

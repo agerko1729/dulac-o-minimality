@@ -51,6 +51,16 @@ the arguments, write Lean proofs, merge and revise the manuscripts and
 perform the three [internal reviews](docs/Review.md). Attribution of a
 question or a source does not imply review or endorsement of this work.
 
+## Correspondence maps and almost regular germs
+
+The [paper on Speissegger’s conjectures](papers/speissegger/speissegger-arxiv.pdf) builds on
+OpenAI’s isolated-zero results, the Hilbert16 exposition and the Dulac
+project. Section 1 and the [review](papers/speissegger/REVIEW.md) trace the
+original conjectures, identify earlier results on transitions and germs,
+and distinguish the new claims. The [Lean guide](papers/speissegger/anc/README.txt)
+gives pinned revisions and the location of the upstream notices in the
+source archive. Appendix B describes the use of OpenAI Codex.
+
 ## Kneser's tetration
 
 The [standalone Lean project](papers/kneser/README.md) adapts
