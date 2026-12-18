@@ -1,0 +1,17 @@
+SharpLN.FiberDescent.SignBudget.affine_bound
+SharpLN.FiberDescent.SignBudget.incidence_bound
+SharpLN.FiberDescent.Presentation.zero_bound
+SharpLN.FiberDescent.Presentation.one_bound
+SharpLN.FiberDescent.of_higher_boundaries
+SharpLN.FlagRecursion.inverseThreshold_primrec
+SharpLN.ComplexPolynomial.annular_bound
+SharpLN.ComplexPolynomial.annularExponent_primrec
+SharpLN.RationalZeros.reciprocal_annulus
+SharpLN.LN.reciprocal_graph_budget
+SharpLN.Annular.Chain.individual_strip
+SharpLN.Annular.regular_zeros_of_curve
+SharpLN.ExpZeros.reciprocal_exp_sign_bound
+SharpLN.ExpCrossing.uniform_bound
+SharpLN.Formula.definable_iff_formula
+SharpLN.Presentation.select_limit
+SharpLN.Presentation.of_presentations

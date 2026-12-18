@@ -19,10 +19,15 @@ that orbit as a limit cycle.
 
 [Effective sharp o-minimality of log-Noetherian exponential and Pfaffian structures](papers/sharp-ln/README.md) · [PDF](papers/sharp-ln/paper.pdf) · [Review](papers/sharp-ln/REVIEW.md)
 
-This AI-assisted manuscript proposes a proof. The Lean development below
-concerns the Dulac project. It does not verify the LN manuscript.
+[Partial Lean formalization](docs/SharpLN.md) · [Lean library](SharpLN.lean) · [Statement and axiom checks](SharpLNAudit.lean)
 
-## What Lean proves
+This AI-assisted manuscript proposes a proof. Lean verifies Lemma 2.1
+in dimensions zero and one and uniform annular counts for polynomial
+tests of ordinary and reciprocal coordinates. The general LN estimates
+and effective sharp o-minimality remain open in Lean. The guide lists
+the missing hypotheses and how to build the separate `SharpLN` library.
+
+## What Lean proves for Dulac maps
 
 Start with [`DulacOmin.physical_maps`](DulacOmin/Theorems.lean). Lean fixes
 one first-order expansion before quantifying over fields, sectors, parameter

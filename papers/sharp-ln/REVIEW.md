@@ -45,4 +45,4 @@ The slit-plane example in §11.3 breaks continuation with only finite smoothness
 
 All eight [example checks](checks/) passed with Python 3.12.16. The signed-boundary check covered 34,432 flags. Deleting flags through a collapsed edge gave a wrong result at 737 of 2,754 grid points. The domain check covered 1,088 signs. The fixed-restriction check covered 14,405 rational roots. The Chebyshev check covered 90 compositions and root counts.
 
-The standalone LaTeX was rebuilt in an empty directory with Tectonic 0.17.0. All 61 pages matched the distributed PDF when rendered at 72 dpi, and the internal links resolved. The mathematical arguments are in the manuscript. No Lean theorem in this repository certifies them.
+The standalone LaTeX was rebuilt in an empty directory with Tectonic 0.17.0. All 61 pages matched the distributed PDF when rendered at 72 dpi, and the internal links resolved. The mathematical arguments are in the manuscript. The [subsequent Lean work](../../docs/SharpLN.md) checks specific ingredients and implications. The main conclusions remain open in Lean.

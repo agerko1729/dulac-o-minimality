@@ -1,0 +1,79 @@
+# Lean status of the log-Noetherian exponential theorem
+
+**Theorem 1.2 is open in Lean.** The [manuscript](../papers/sharp-ln/paper.pdf) proposes a proof. This library proves several ingredients and reductions. It does not verify Binyamini's Conjecture 4 or use the Pfaffian format in (147)–(148).
+
+[Lean entry point](../SharpLN.lean) · [Statement and axiom checks](../SharpLNAudit.lean) · [Manuscript source](../papers/sharp-ln/paper.tex) · [Manuscript review](../papers/sharp-ln/REVIEW.md)
+
+## What to check first
+
+All names below are in the namespace `SharpLN`. In the fiber problem $m,q$ are the two ambient dimensions, $k$ is the dimension of the piece and $D$ bounds both the number and the degrees of real polynomial sign tests.
+
+| Manuscript statement | Lean result | Status |
+|---|---|---|
+| Lemma 2.1, $k=0$ | [`FiberDescent.Presentation.zero_bound`](../SharpLN/PolyIsolated.lean) | Proved, including the cardinality bound for the piece |
+| Lemma 2.1, $k=1$ | [`FiberDescent.Presentation.one_bound`](../SharpLN/PolyCurveFibers.lean) | Proved for all $m,q$ and all fibers when $\eta<b$ |
+| Lemma 2.1, all $k$ | [`FiberDescent.of_higher_boundaries`](../SharpLN/HigherFibers.lean) | Conditional on `HigherBoundaries` with a primitive recursive score |
+| Theorem 4.1, polynomial tests of $z_j$ and $a_j/z_j$ | [`ComplexPolynomial.annular_bound`](../SharpLN/ComplexPolynomialAnnular.lean) | Proved for distinct ambient-isolated common zeros, including singular ones |
+| Theorem 4.1, one reciprocal coordinate | [`RationalZeros.reciprocal_annulus`](../SharpLN/RationalZeros.lean) | Proved with analytic multiplicities |
+| Theorem 4.1, general product chains | [`Annular.regular_zeros_of_curve`](../SharpLN/CurveReduction.lean) | Conditional on ordinary regular-zero counts and `CurveReduction`. Counts only regular zeros |
+| Theorem 1.2, all sets and cells | [`Presentation.of_presentations`](../SharpLN/SharpClosure.lean) | Conditional on local presentation and cell estimates. No instance for the full LN exponential structure |
+
+## What the target says
+
+[`Filtration.EffectiveLNExp`](../SharpLN/Regrading.lean) is a **proposition**. Its witnesses would give one exhaustive filtration and monotone primitive recursive integer functions $E,U$ before any choices of domains or formulas. The LN graph cost would be $(\max(2,k,a),1)$ for graph arity $a$ and presentation budget $k$. The unrestricted exponential graph would cost $(2,1)$. In every dimension the number of connected components would be at most $(D+2)^{E(F)}$. A cylindrical decomposition compatible with $N\ge1$ sets would have at most $(N+D+2)^{E(F)}$ cells. The cost bound $(U(F),(D+2)^{E(F)})$ for each cell is independent of $N$.
+
+- [`LN.GraphBudget`](../SharpLN/LogNoetherian.lean) counts the extended cell, chain, output polynomial and inverse extension gap. It uses integer presentation bounds, ambient analytic representatives, ordered radii on the extended base and the exact real domain. Ordinary discs contain both real signs. Punctured discs and annuli use the positive real part. No reciprocal inner radius or bound on modulus occurs in this definition.
+- [`Filtration.Cost`](../SharpLN/Filtration.lean) is the inductive closure under the sharp operations. [`Formula.definable_iff_formula`](../SharpLN/FormulaLanguage.lean) identifies the sets so generated with formulas in the explicit polynomial and graph syntax. The smaller target `Filtration.LNExpBound` asks only for component counts for this generated family.
+- [`Filtration.CellBounds`](../SharpLN/Cells.lean) requires a partition of the whole space by connected cells with definable continuous finite walls. Initial-coordinate projections of cells are equal or disjoint in every dimension.
+- [`Presentation.cost_layer`](../SharpLN/PresentationDepth.lean) bounds the number of layers by $4F+1$ after grouping Boolean operations. [`Presentation.LocalBounds`](../SharpLN/PresentationCosts.lean) specifies the required estimates for one Boolean block or coordinate operation. [`Presentation.of_presentations`](../SharpLN/SharpClosure.lean) takes the sharp closure and transfers cell estimates. [`Filtration.regrade_of_decomposition`](../SharpLN/Regrading.lean) lowers the exponential graph's format from three to two. The shifted filtration can be larger than the least such extension.
+
+## Lemma 2.1
+
+The [input](../SharpLN/SemialgebraicFibers.lean) is a locally closed set with smooth embedded tangent charts, a compact container, $dH=AB$, an operator error bound on $A-I$, and the stated rank and angle conditions. The projection $L$ only needs to be a contraction. The piece, container and graph of $B$ have sign budgets. $H$ need not have a sign budget.
+
+1. [Pure-power equations](../SharpLN/PolyGrid.lean) $x_i^N=Q_i(x)$ with $\deg Q_i<N$ have at most $N^m$ solutions. Polynomial evaluation on any finite sample is onto by interpolation and factors through a span of at most $N^m$ monomials.
+2. Adding $t\sum x_i^{N+1}$ gives such a system at every local minimum. [Persistence on small balls](../SharpLN/StrictMinima.lean) proves the bound $(D+2)^m$ for [strict local minima](../SharpLN/PolyMinima.lean) of any degree-$D$ polynomial.
+3. For sign tests $p_i$, group points by the number $r$ of tests that are nonzero. This level is $e_{r+1}=0,\ e_r>0$ for the elementary symmetric functions of the $p_i^2$. Signs are locally constant there. [Separation of compact components](../SharpLN/CompactSeparation.lean) and a [deformation of orders $t$ and $t^2$](../SharpLN/LevelMinima.lean) bound the number of components of each level. Summing yields [$(D+1)(2D^2+3)^m\le(D+2)^{3m+1}$](../SharpLN/PolyLevels.lean) for **any** Boolean sign condition. This also controls [continuous images and isolated incidence points](../SharpLN/PolyIncidence.lean).
+4. For $k=0$ the charts isolate each point. For $k=1$ local invertibility and the [topology of maps to the line](../SharpLN/ExpCrossingTop.lean) give at most one preimage per connected component. Both fiber bounds are $(D+2)^{3m+1}$.
+5. For higher $k$, the [direction construction](../SharpLN/FlagDirections.lean) uses signed coordinate displacements. The [angle losses](../SharpLN/FlagThreshold.lean) have primitive recursive denominators. [Orientation](../SharpLN/Orientation.lean), [signed incidence cancellation](../SharpLN/Flags.lean), the [almost-everywhere density identity](../SharpLN/Densities.lean) and [persistence of samples under open maps](../SharpLN/Fibers.lean) give a bound independent of the angle once the boundary data exist.
+
+**Missing for $k\ge2$.** [`BoundaryData`](../SharpLN/FiberDescent.lean) requires a quantitative incidence matrix with square zero, the integrated product boundary identity, locally integrable signed densities, almost-everywhere finiteness and exact counting on the top piece, and domination on the lower-dimensional cones. No construction of these data for all admissible semialgebraic pieces has been proved. The isolated incidence count alone does not give stratified Stokes or the required change-of-variables formulas.
+
+## Annuli and exponentiation
+
+For $0<a<1$, the graph $y=a/x$ over $a<x<1$ has [`GraphBudget` at most 15](../SharpLN/LongAnnuli.lean) with $\delta=1/2$. The test $p(z,a/z)$ of degree at most $d$ has total isolated vanishing order at most $2d$ on $a\le |z|\le1$. Zeros are isolated in the ambient complex plane. An identically zero function contributes no isolated zeros.
+
+In $n$ complex variables, clearing the ordinary and reciprocal coordinates by a common denominator of degree at most $n$ gives numerators of degree at most $n+1$. [Real and imaginary parts](../SharpLN/ComplexPolynomialReal.lean) yield a sum of squares whose isolated zeros are strict minima. [The resulting exponent](../SharpLN/ComplexPolynomialAnnular.lean) is $(F+3)\,2F$ when $n\le F$. Zero inner radius means an omitted puncture. Inner radius one allows a circle at counting size one. There is no lower bound on positive inner radii. A [general rational graph](../SharpLN/ComplexPolynomial.lean) requires an additional degree bound on its numerators and common denominator.
+
+For a general [holomorphic chain on a normalized product](../SharpLN/AnnularProduct.lean), $B$ bounds the dimension, chain length, extension gap cost, supremum and differential polynomials. The [transverse slices](../SharpLN/TransverseSlices.lean) and [one-strip change of variables](../SharpLN/StripCounting.lean) use smaller systems. The [strip grouping estimate](../SharpLN/StripGeometry.lean) depends on area and local cut counts, independently of the number of strips. The [degree induction](../SharpLN/AnnularRecursion.lean) descends in $(n+1)2^s$ where $s$ counts Euler coordinates. Its format update $(10^8 B)^{8B}$ has no width parameter.
+
+**Missing for general Theorem 4.1.** The induction needs the ordinary estimate from §3 and the [`CurveReduction` hypothesis](../SharpLN/CurveReduction.lean). The latter supplies a finite-measure certificate for a possibly perturbed sample. It encodes bounds on area and cut energy and an estimate between two good cuts. Its definition does not construct a curve. A proof requires the perturbation, area and coarea arguments, avoidance of the lateral boundary, the phase count and the argument principle. For singular zeros the manuscript also needs conservation of local intersection multiplicity. No general multivariable multiplicity is counted here.
+
+[On any interval avoiding zero](../SharpLN/ExpSigns.lean), an arbitrary Boolean sign test of $N$ polynomials of degree at most $d$ in $(x,a_i/x,\exp x)$ has at most $2N(d+1)(2d+1)+1$ connected components. This includes unbounded intervals and identically vanishing tests. For transverse crossings on curves, [the first integral](../SharpLN/ExpCrossing.lean) $y\,e^{-x}$ gives uniqueness on each connected component. The [descent with several graph conditions](../SharpLN/ExpCrossingBounds.lean) requires geometric selection and compact exhaustion bounds.
+
+## Further open obligations
+
+- In §3, prove the trajectory multiplicity and path estimates needed for ordinary systems. The [jet identities](../SharpLN/PathPolynomial.lean) and [variation argument](../SharpLN/PathVariation.lean) do not produce those estimates.
+- In §5, construct the product charts for cells with variable radii. Bound their cost primitive recursively in the original integer LN format without charging reciprocal inner radii. A formal equivalence between intrinsic holomorphic presentations and the ambient representatives used here, especially at point fibers, is also outstanding. The code combines chain and output contributions before rounding the function budget.
+- In §§6–10, construct the real compact presentations and compatible cells with the costs needed by `LocalBounds` and `CellBounds`. [Selection in compact limits](../SharpLN/PresentationComponents.lean) preserves a decomposition property of the starting class. It does not supply that class or the costs of all coordinate operations.
+
+## Reproduce the checks
+
+Use the repository's [Lean toolchain](../lean-toolchain) and [pinned dependencies](../lake-manifest.json). Run from the repository root.
+
+```sh
+lake exe cache get
+lake build SharpLN
+lake env lean -DwarningAsError=true SharpLNAudit.lean
+```
+
+The existing default build and `Audit.lean` check the separate Dulac project. `SharpLNAudit.lean` restates representative results, requires every source module under `SharpLN/` to be imported, and checks all declarations in the private environment and their transitive dependencies. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. Assumptions of implications appear in the theorem types. An axiom check cannot discharge them.
+
+## Sources
+
+- G. Binyamini, [*Log-Noetherian functions*](https://arxiv.org/abs/2405.16963v1), especially §§1.9, 2 and 6, for the LN formats and the conjecture. See also Proposition 13 for variation of argument and [*Multiplicity estimates: a Morse-theoretic approach*](https://arxiv.org/abs/1406.1858v2) for the trajectory estimate used in the manuscript.
+- G. Binyamini, D. Novikov and B. Zak, [*Sharply o-minimal structures and sharp cellular decomposition*](https://arxiv.org/abs/2209.10972v2), for the sharp rules and the presentation arguments in §§5.2–5.3.
+- S. Basu, R. Pollack and M.-F. Roy, [*An asymptotically tight bound on the number of semi-algebraically connected components of realizable sign conditions*](https://arxiv.org/abs/math/0603256), for stronger classical sign-condition estimates. The elementary deformation above is included to prove a sufficient polynomial estimate directly in Lean.
+- See the [manuscript](../papers/sharp-ln/paper.tex) for the precursors of the compact-limit and Pfaffian methods, and the repository [credits](../CREDITS.md) for Mathlib and the origin of the audit script.
+
+The Lean development is AI-assisted. Its verification applies to the formal statements under their displayed assumptions.
