@@ -16,7 +16,7 @@ set_option autoImplicit false
 
 namespace IndependentSharpLN
 
-open SharpLN Set MvPolynomial
+open SharpLN Set MvPolynomial MeasureTheory
 open scoped Topology
 
 /- No assumption of finiteness. Use all the components, including singleton ones. -/
@@ -33,6 +33,16 @@ example {m q D : ℕ} {b η : ℝ} {p : FiberDescent.Piece m 1}
     (h : FiberDescent.Presentation q b η D p) (he : η < b) (y : FiberDescent.E 1) :
     (p.map ⁻¹' {y}).Finite ∧ (p.map ⁻¹' {y}).ncard ≤ (D+2)^(3*m+1) :=
   encard_le_coe_iff_finite_ncard_le.mp (h.one_bound he y)
+
+/- In higher dimensions this tests exact counting almost everywhere.
+It does not bound exceptional fibers or the size of the density. -/
+example {m q k D : ℕ} {b η : ℝ} {p : FiberDescent.Piece m k}
+    (d : FiberDescent.Presentation q b η D p) (hlt : η < b) :
+    ∃ f : FiberDescent.E k → ℝ, LocallyIntegrable f volume ∧
+      ∀ᵐ y ∂(volume : Measure (FiberDescent.E k)),
+        (p.map ⁻¹' {y}).Finite ∧ ((p.map ⁻¹' {y}).ncard : ℝ) = f y := by
+  obtain ⟨T, ht⟩ := Sheets.top_count d hlt
+  exact ⟨T.val, T.prop, ht⟩
 
 /- Test the extended-cell charge at fixed δ for a family approaching the puncture. -/
 example (a : ℝ) (ha : 0 < a) (ha' : a < 1) :
@@ -124,3 +134,6 @@ run_cmd do
 #print axioms SharpLN.ComplexPolynomial.annular_bound
 #print axioms SharpLN.Annular.regular_zeros_of_curve
 #print axioms SharpLN.Presentation.of_presentations
+#print axioms SharpLN.FiberDescent.of_test_boundaries
+#print axioms SharpLN.Model.definable_iff
+#print axioms SharpLN.LN.real_graph_counts

@@ -37,8 +37,17 @@ private def score (a : ℕ → ℕ → ℕ) (m q : ℕ) := a m q + (3*m+1)
 private theorem score_pr {a : ℕ → ℕ → ℕ} (ha : Primrec₂ a) : Primrec₂ (score a) :=
   Primrec.nat_add.comp₂ ha (Primrec.succ.comp₂ (Primrec.nat_mul.comp₂ (.const 3) .left))
 
-theorem of_higher_boundaries (a : ℕ → ℕ → ℕ) (ha : Primrec₂ a)
-    (boundary : HigherBoundaries a) : FactoredFiberBound := by
+/-- Numerical reduction common to the two versions of the boundary argument. -/
+def HigherStep (a : ℕ → ℕ → ℕ) : Prop :=
+  ∀ m q k b η D (p : Piece m k), 2 ≤ k → k ≤ q → 0 < b → b ≤ 1 →
+    η ≤ FlagRecursion.threshold k b → Presentation q b η D p → p.source.Nonempty →
+    ∃ P ≤ (D+2)^(a m q), 1 ≤ P ∧ ∀ V : ℕ,
+      (∀ j, 0 < j → j ≤ k → ∀ D' ≤ P, ∀ N',
+        Sample (factored m q) (k-j) (FlagRecursion.angle k j b) η D' N' → N' ≤ V) →
+      ∀ y, (p.map ⁻¹' {y}).encard ≤ (↑(∑ j ∈ Finset.range k, P^(2*(j+1)) * V) : ℕ∞)
+
+theorem of_higher_step (a : ℕ → ℕ → ℕ) (ha : Primrec₂ a)
+    (step : HigherStep a) : FactoredFiberBound := by
   refine ⟨FlagRecursion.uniformExponent (score a),
     FlagRecursion.uniformExponent_primrec (score_pr ha), ?_⟩
   intro m q k b η D f hk hb hb1 hη hf y
@@ -70,12 +79,26 @@ theorem of_higher_boundaries (a : ℕ → ℕ → ℕ) (ha : Primrec₂ a)
       have hv := hV 1 (by decide) le_rfl 0 (Nat.zero_le _) 1 (Or.inr ⟨rfl, rfl⟩)
       have hs : 0 < P^2 * V := Nat.mul_pos (pow_pos hP 2) hv
       simpa using hc.trans (Nat.le_mul_of_pos_right _ hs)
-    · obtain ⟨P, hP, ⟨B⟩⟩ := boundary m q i b η d p (by omega) hi hb hb' he hp
+    · by_cases hne : p.source.Nonempty
+      swap
+      · have hem : p.map ⁻¹' {z} = ∅ :=
+          eq_empty_iff_forall_notMem.mpr fun x _ => hne ⟨x, x.prop⟩
+        rw [hem, encard_empty] at hz
+        have : N = 0 := by simpa using hz
+        exact ⟨0, Nat.zero_le _, fun _ _ => this.symm ▸ Nat.zero_le _⟩
+      obtain ⟨P, hP, hP', hstep⟩ := step m q i b η d p (by omega) hi hb hb' he hp hne
       have ha' : a m q ≤ score a m q := by unfold score; omega
       refine ⟨P, hP.trans (Nat.pow_le_pow_right (by omega) ha'), fun V hV => ?_⟩
-      have hc := boundary_bound B (hp.openMap hlt)
-        (fun j hj hjk d' hd N' hs => hV j hj hjk d' hd N' (Or.inl hs)) z
-      have hP' : 1 ≤ P := Nat.le_trans (Nat.succ_le_of_lt (Fin.pos B.start)) B.hnum
+      have hc := hstep V (fun j hj hjk d' hd N' hs => hV j hj hjk d' hd N' (Or.inl hs)) z
       exact (Nat.cast_le.mp (hz.trans hc)).trans (Nat.le_mul_of_pos_left _ hP')
+
+theorem of_higher_boundaries (a : ℕ → ℕ → ℕ) (ha : Primrec₂ a)
+    (boundary : HigherBoundaries a) : FactoredFiberBound := by
+  apply of_higher_step a ha
+  intro m q k b η d p h₂ hk hb hb' he hp _
+  obtain ⟨P, hP, ⟨B⟩⟩ := boundary m q k b η d p h₂ hk hb hb' he hp
+  have hlt := (he.trans (FlagRecursion.threshold_le_half _ hb.le)).trans_lt (half_lt_self hb)
+  exact ⟨P, hP, (Nat.succ_le_of_lt (Fin.pos B.start)).trans B.hnum,
+    fun _ hv y => boundary_bound B (hp.openMap hlt) hv y⟩
 
 end SharpLN.FiberDescent
