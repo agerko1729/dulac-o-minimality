@@ -15,6 +15,13 @@ degree the same expansion also defines regular first returns to connected
 definable sets, membership in a common periodic orbit and isolation of
 that orbit as a limit cycle.
 
+## Separate research draft
+
+[Effective sharp o-minimality of log-Noetherian exponential and Pfaffian structures](papers/sharp-ln/README.md) · [PDF](papers/sharp-ln/paper.pdf) · [Review](papers/sharp-ln/REVIEW.md)
+
+This AI-assisted manuscript proposes a proof. The Lean development below
+concerns the Dulac project. It does not verify the LN manuscript.
+
 ## What Lean proves
 
 Start with [`DulacOmin.physical_maps`](DulacOmin/Theorems.lean). Lean fixes
