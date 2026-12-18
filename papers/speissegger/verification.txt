@@ -1,0 +1,147 @@
+Verification of O-minimality of correspondence maps and almost regular germs
+2026-12-18 16:11 UTC
+
+Subject
+Speissegger.Methods.verified proves Speissegger.Methods.Claims.
+Speissegger.Puiseux.standalone also proves the separate fixed-rectangle
+result. See Appendix B and anc/README.txt for scope and replay commands.
+
+SHA-256 digests of release files
+93da072ac254fb264534c1818d7f61d604bdf9794e6f0e655f6f13362c744d5a  speissegger-arxiv.zip
+727468d4f2f9da13f79dd5ee80c05efe8a6d82a70ee33a71876c7f648c1c47fd  main.tex
+9b945caebb66a92d938dcc7b3e7332252431b4431b9dc7769b89b007667562bb  speissegger-arxiv.pdf
+2c2cafe5ab6be930a9c31d6412d53c931f856dfdbb4ade7fe9c8b3c44900c4a3  metadata.txt
+53eb9707f36321050513fb82cd94c473739399601e67bc8ef916792f720106af  speissegger-referee-review.pdf
+0c1ce45d2f16c2d347f150f566ce2487aa6bdc7639efbf83ab51effc089f44a7  REVIEW.md
+25651a1e1de1d5f90e4c414c114883da68eda1642846e8b1b6352adf052b6971  anc/lean-sources.json
+e32091d48eeedfc3fd51b935dc836927dae6ae69bab8ed9daffd6bce0e6feebc  anc/README.txt
+
+Source and build checks
+The 544 original project files and records remained unchanged. We reused
+the 502 compiled original project modules and the pinned dependencies.
+All exported dependencies were subject to replay. The independent build
+rebuilt 25 original statement modules and 23 ancillary modules
+without the research libraries. The proof build compiled 157 ancillary
+modules with -DautoImplicit=false and -DwarningAsError=true. All input
+sources matched their copies in the final archive.
+
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Speissegger.Paper.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Speissegger.Square.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Speissegger.Appendix.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Speissegger.Methods.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+statement 94704324 bytes, SHA-256 3e0d119c443e89ea9e93e9e00c82caea902a840eb20e55a6c1f40840760fbe50
+proof 1471131090 bytes, SHA-256 54cfcf6be4312bb336a5854343d37f0011ff0500750ddc6c52b38350823d5d2e
+Component and clean proof exports are byte-identical. 54cfcf6be4312bb336a5854343d37f0011ff0500750ddc6c52b38350823d5d2e
+
+Comparison with independently rebuilt definitions
+The earlier 32-type prefix has length 92806800 and SHA-256
+a8a82f30b43fc13d31ac0c5eae3f8bab6b8c6c9b7ce2c2c7cb0b346e1998eedc. The initial leanchecker run below
+checked the independent statement export.
+Checking with leanchecker
+Lean default kernel accepts the solution
+Exit 0, 38.3 s
+Identical prefix 94704324 3e0d119c443e89ea9e93e9e00c82caea902a840eb20e55a6c1f40840760fbe50
+Original statement prefix 4d04b3f9f4bee807e054e4dc3fa3b3300e61cc8ead62ec25acb1503e3a32da5c
+Puiseux block ends at byte 1375295596 with no names from the exclusion list
+{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"eb6cafb7290e8bd5f2937522d8d804f58f02bafc","version":"4.35.0"}}}
+Verified literal type Speissegger.Puiseux.arithmetic : Speissegger.Puiseux.Arithmetic
+Verified literal type Speissegger.Puiseux.steps : Speissegger.Puiseux.Steps
+Verified literal type Speissegger.Puiseux.reduction : Speissegger.Puiseux.Reduction
+Verified literal type Speissegger.Puiseux.standalone : Speissegger.Puiseux.Standalone
+Verified literal type Speissegger.two_conjectures : Speissegger.Plain.TwoConjectures
+Verified literal type Speissegger.answer : Speissegger.Question.Conjecture
+Verified literal type Speissegger.signed_identification : Speissegger.Question.SignedEquivalence
+Verified literal type Speissegger.adapted_identification : Speissegger.Question.AdaptedEquivalence
+Verified literal type Speissegger.main : Speissegger.Statement
+Verified literal type Speissegger.course_2022 : Speissegger.Question.Course
+Verified literal type Speissegger.leaf_identification : Speissegger.Question.LeafEquivalence
+Verified literal type Speissegger.orientation_identification : Speissegger.Question.OrientationEquivalence
+Verified literal type Speissegger.composition_identification : Speissegger.Question.CompositionEquivalence
+Verified literal type Speissegger.cylindrical_identification : Speissegger.Question.Cylinders
+Verified literal type Speissegger.course_identification : Speissegger.Question.CourseIdentification
+Verified literal type Speissegger.family_answer : Speissegger.FamilyQuestion.Conjecture
+Verified literal type Speissegger.cycle_answer : Speissegger.CycleQuestion.Conjecture
+Verified literal type Speissegger.transition_answer : Speissegger.TransitionQuestion.Conjecture
+Verified literal type Speissegger.limit_answer : Speissegger.LimitQuestion.Conjecture
+Verified literal type Speissegger.Boundary.obstruction : Speissegger.Boundary.Obstruction
+Verified literal type Speissegger.saddle_node : Speissegger.Example.SaddleNode
+Verified literal type Speissegger.expansion_criterion : Speissegger.Question.ExpansionCriterion
+Verified literal type Speissegger.resonant : Speissegger.Resonant.Saddle
+Verified literal type Speissegger.initial_value_answer : Speissegger.InitialValue.Conjecture
+Verified literal type Speissegger.local_cycle_answer : Speissegger.LocalCycles.Conjecture
+Verified literal type Speissegger.Paper.verified : Speissegger.Paper.Claims
+Verified literal type Speissegger.Paper.leading_log : Speissegger.Paper.LeadingLog
+Verified literal type Speissegger.Square.verified : Speissegger.Square.Claim
+Verified literal type Speissegger.Cubic.verified : Speissegger.Cubic.Claims
+Verified literal type Speissegger.Leaf.verified : Speissegger.Leaf.Claims
+Verified literal type Speissegger.LeafChart.verified : Speissegger.LeafChart.Claims
+Verified literal type Speissegger.Appendix.bounded : Speissegger.Bounds.Claim
+Verified literal type Speissegger.Appendix.common : Speissegger.Appendix.Common
+Verified literal type Speissegger.LeafGate.verified : Speissegger.LeafGate.Claims
+Verified literal type Speissegger.PathMatch.verified : Speissegger.PathMatch.Claim
+Verified literal type Speissegger.Appendix.verified : Speissegger.Appendix.Claims
+Verified literal type Speissegger.Strata.verified : Speissegger.Strata.Claims
+Verified literal type Speissegger.Methods.common : Speissegger.Methods.Common
+Verified literal type Speissegger.Methods.verified : Speissegger.Methods.Claims
+Found all 105 requested theorems out of 91186 theorem declarations
+Axiom declarations Classical.choice, Quot.sound, propext
+1471131090 bytes, SHA-256 54cfcf6be4312bb336a5854343d37f0011ff0500750ddc6c52b38350823d5d2e
+Comparing the two exports with Lake.Check.compareAt and Lake.Check.checkAxioms
+Lake comparison passed for 39 literal closed types and all primitives.
+Lake axiom traversal passed for 105 theorems.
+Declarations in independent input 21593, in proof 121498.
+Stage passed compare
+All 22 Puiseux exclusions occur as theorem declarations later in
+this same export. The earliest such declaration ends at byte
+1384192251. See anc/README.txt for the list.
+
+Combined proof replay
+All six modes read the same proof bytes. Some share code.
+Proof checked 54cfcf6be4312bb336a5854343d37f0011ff0500750ddc6c52b38350823d5d2e
+Checking with leanchecker
+Lean default kernel accepts the solution
+Exit 0, 1178.3 s
+Checking with lean4lean
+checked 116657 declarations
+Exit 0, 2090.8 s
+Checking with con-ron
+con-ron: accepted 116660 declarations (--verified)
+Exit 0, 280.7 s
+Nanoda attempt with two workers stopped on a Windows memory allocation error.
+Nanoda exit code 3221226505. No proof verdict was produced.
+The final run with one worker used the same export and the same trust settings.
+Checking with leanchecker-paranoid
+Lean default kernel accepts the solution
+Exit 0, 1302.2 s
+Checking with con-leche
+con-leche: accepted 116660 declarations (--verified)
+Exit 0, 149.2 s
+Checking with nanoda_bin
+Exit 0, 689.5 s
+Stage passed kernels
+
+Six tests using identical declaration names
+Accepted original Speissegger.GlobalSections.Spherical
+Accepted original Speissegger.Square.Claim
+Accepted original Speissegger.Cubic.hit
+Accepted original Speissegger.AlgebraicSections.Spherical
+Accepted original Speissegger.Puiseux.Steps
+Accepted original Speissegger.Strata.Claims
+Rejected modification of Speissegger.GlobalSections.Spherical: Const does not match between challenge and target 'Speissegger.GlobalSections.Spherical'
+Rejected modification of Speissegger.Square.Claim: Const does not match between challenge and target 'Speissegger.Square.Claim'
+Rejected modification of Speissegger.Cubic.hit: Const does not match between challenge and target 'Speissegger.Cubic.hit'
+Rejected modification of Speissegger.AlgebraicSections.Spherical: Const does not match between challenge and target 'Speissegger.AlgebraicSections.Spherical'
+Rejected modification of Speissegger.Puiseux.Steps: Const does not match between challenge and target 'Speissegger.Puiseux.Steps'
+Rejected modification of Speissegger.Strata.Claims: Const does not match between challenge and target 'Speissegger.Strata.Claims'
+All six controls passed.
+
+Manuscript and review
+The ZIP contained one self-contained TeX source and 168 ancillary files.
+The final archive was extracted separately for pdflatex and xelatex.
+Three offline passes of each engine with shell escape disabled produced
+42 pages with no errors, TeX warnings, missing references or bad boxes.
+We checked all pages, links, destinations, fonts and margins. The
+manuscript source and both PDFs leave the byline blank. The manuscript
+PDF in this release is the pdflatex build. The five-page review and
+this verification record are outside the submission ZIP.

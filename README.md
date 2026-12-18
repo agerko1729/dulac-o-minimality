@@ -19,6 +19,20 @@ definable sets and detects which periodic orbits are limit cycles.
 Novikov. The extension to general analytic topological saddles in Theorem 8.2
 assumes a proper planar resolution in Lean.
 
+## Correspondence maps and almost regular germs
+
+[PDF](papers/speissegger/speissegger-arxiv.pdf) · [LaTeX](papers/speissegger/main.tex) · [Lean statement](papers/speissegger/anc/MethodsClaims.lean) · [Proofs and build instructions](papers/speissegger/README.md)
+
+One o-minimal expansion defines the correspondence maps of analytic
+fields on the sphere and representatives of all almost regular germs.
+These are the two conjectures in Speissegger’s 2022 lectures, with scalar
+maps taken as endpoint germs. The 2018 transition result is local.
+
+**The separate Lean build verifies the joint statement** and includes
+the Puiseux reduction, fixed-field stratification and polynomial sections.
+Appendix B and the [review](papers/speissegger/REVIEW.md) distinguish the
+formal conclusions from further deductions in the text.
+
 ## Kneser’s tetration
 
 [PDF](papers/kneser/paper.pdf) · [LaTeX](papers/kneser/paper.tex) · [Lean statement](papers/kneser/lean/CrossCheck/Challenge.lean) · [Proofs and build instructions](papers/kneser/README.md)
