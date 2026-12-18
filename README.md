@@ -5,6 +5,25 @@ definable in it is a finite union of points and intervals. Which functions
 and relations can we add while preserving this property? How does the
 complexity of a defining formula bound the number of connected components?
 
+## Papers and proof status
+
+| Paper (PDF) | Manuscript on GitHub | Lean verification |
+| --- | --- | --- |
+| [Dulac maps and first returns](papers/dulac/paper.pdf) | [`main`](papers/dulac/README.md) | [Theorems 1.1 and 1.2 verified](docs/Verification.md) |
+| [Correspondence maps and almost regular germs](https://github.com/agerko1729/o-minimality/blob/5eaf3d8db07617821349e8a61c9fc77f53adf1a1/papers/speissegger/speissegger-arxiv.pdf) | [Draft PR #3](https://github.com/agerko1729/o-minimality/pull/3) | [Theorems A–C verified](https://github.com/agerko1729/o-minimality/blob/5eaf3d8db07617821349e8a61c9fc77f53adf1a1/papers/speissegger/verification.txt) |
+| [Kneser’s tetration](papers/kneser/paper.pdf) | [`main`](papers/kneser/README.md) | [Main theorem verified](papers/kneser/lean/PROOF.md) |
+| [Log-Noetherian and Pfaffian structures](papers/sharp-ln/paper.pdf) | [`main`](papers/sharp-ln/README.md) | [Partial proofs in draft PR #2](https://github.com/agerko1729/o-minimality/pull/2) |
+| [Algebraic period functions](papers/sharp-periods/paper.pdf) | [`main`](papers/sharp-periods/README.md) | No Lean proof · [Computational checks](papers/sharp-periods/checks/) |
+
+In the [Speissegger draft](https://github.com/agerko1729/o-minimality/blob/5eaf3d8db07617821349e8a61c9fc77f53adf1a1/papers/speissegger/README.md),
+Theorem A answers both conjectures from Speissegger’s 2022 lectures. One
+o-minimal expansion defines the full geometric correspondence graphs of
+analytic fields on the sphere, their scalar endpoint germs and short
+representatives of all almost regular germs. Theorem B gives joint definability
+of maximal solutions in the parameters and initial data for a class of
+scalar differential equations. Theorem C gives a **local** version of his 2018 proposal.
+Allowing arbitrarily many extra turns can destroy joint definability.
+
 ## Dulac maps and first returns
 
 [PDF](papers/dulac/paper.pdf) · [LaTeX](papers/dulac/paper.tex) · [Lean theorems](DulacOmin/Theorems.lean) · [Proofs and build instructions](papers/dulac/README.md)
@@ -61,8 +80,10 @@ The optimal graph bound remains open.
 ## Builds, sources and licenses
 
 The [root Lake project](docs/Verification.md) checks the Dulac results.
-[Kneser’s proof](papers/kneser/README.md#rebuild-and-verify) has a separate
-build. The two sharp o-minimality drafts have not had independent peer review.
+[Kneser’s proof](papers/kneser/README.md#rebuild-and-verify) and
+[the Speissegger proofs](https://github.com/agerko1729/o-minimality/blob/5eaf3d8db07617821349e8a61c9fc77f53adf1a1/papers/speissegger/anc/README.txt)
+have separate builds. The links to files in PR #3 use the verified revision.
+The two sharp o-minimality drafts have not had independent peer review.
 
 OpenAI Codex assisted with the manuscripts, proofs and internal reviews.
 See the [credits and licenses](CREDITS.md) for sources, pinned revisions and
