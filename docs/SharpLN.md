@@ -147,6 +147,8 @@ lake env leanexport SharpLN -- $(cat docs/sharp-ln-targets.txt) > .lake/sharp-ln
 lake env leanchecker --from-export .lake/sharp-ln.ndjson
 ```
 
+The Lean sources at `bda2401214011cf6def28533bb924f0e08e007f4` passed these checks with Lean 4.35.0. The audit visited 12,068 project declarations in 602 modules and 75,574 declarations including dependencies. The default Lean kernel accepted the 110 exported targets and their dependencies. The local export was 599,221,645 bytes with SHA-256 `488940bfdf7017849248f49398d83d537bdbdc9d6eb1a73917977e4989732013`. This digest identifies the checked run. Export order and line endings can affect the file digest.
+
 ## Sources
 
 - G. Binyamini, [*Log-Noetherian functions*](https://arxiv.org/abs/2405.16963v1), especially §§1.9, 2 and 6, for the LN formats and the conjecture. See also Proposition 13 for variation of argument and [*Multiplicity estimates: a Morse-theoretic approach*](https://arxiv.org/abs/1406.1858v2) for the trajectory estimate used in the manuscript.
