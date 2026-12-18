@@ -1,36 +1,38 @@
 # Review of the period manuscript
 
-This record covers the fourth internal review and two subsequent reviews of Lemma 4.5. The claims in the paper remain proposed results. No external referee or proof assistant has verified the proof, and the literature search cannot establish priority.
+The proof is a proposed research result. The reviews below are internal AI readings. There has been no external peer review or formal verification. A literature search cannot establish priority.
 
-## Fixed index in Lemma 4.5
+## Does the second count give 12?
 
-For the construction specified in the paper the estimate is
+Yes. In the [previous draft](https://github.com/agerko1729/o-minimality/tree/3d7e885a1bae872bae79473d9acb3c68ce23285d/papers/sharp-periods), writing had index 2 and the final pair was $(9,99)$. At $t=2^{20}+N$, this gives $L_{11}^{\circ99}(t)\le L_{12}(t)$ because $99\le t$. The index 24 in that draft was sufficient but unnecessarily large.
+
+## The new bound
+
+Lemma 4.5 now gives
 
 $$
-A_T=N+2+s(T)\le K(N)=L_{24}(2^{20}+N).
+ A_T=N+2+s(T)\le L_0^{\circ917504}(t)\le L_1(t).
 $$
 
-The quantity bounded is the size of finite descriptions and graph costs, including integer magnitudes. The estimate gives no running time for computing a period. The index 24 is an upper bound. No minimality is claimed. The calculator and §4.7 now use this bound in both the format and the degree before rescaling. The rescaled degree and the direct elliptic estimate are unchanged.
+The proof uses a different construction. In the tables a unit means 4,096 iterations of $L_0$. Only lists of independent calls receive the same input throughout. They cost one call plus one unit for the entire output list. The final count is $2+\max(55,83)+138+1=224$ units. The smaller fixed-iteration bound works everywhere $K(N)$ occurs in the graph estimates. The [calculator](checks/period_bounds.py) offers both bounds. Neither is a period evaluation algorithm or an estimate of its running time.
 
-Three AI readers examined the elementary estimates, the geometric construction of integral graphs and the construction of chains. Each returned to examine the corresponding parts of the first revision. Their common concern was how much work a single writing call concealed. Section 2.4 now bounds a stage that can scan an entire newly prepared list. Appendix B identifies the items in every writing call. Brackets in §4.6 always use the length at entry to the bracket. A fourth AI reader checked the revision with Appendix B. That revision specified when to charge a computed exponent and prohibited a new blowup in the last round of ramification.
+### What the readers checked
 
-| Procedure | Index |
-| --- | ---: |
-| Triangulation | 12 |
-| Local alterations | 14 |
-| Solution graph | 16 |
-| Integral template | 19 |
-| Assembly and addition of costs | 21 |
-| Diagram chains | 23 |
-| Complete template | 24 |
+Three AI readers independently examined the previous proof. Three independent readings of the revised source covered the following operations, in which later steps depend on earlier outputs.
 
-On one longest path, 13 compositions and 9 iterations add to the starting index 2. The diagram reduction uses previously built tables and preserves the connecting image from degree $k+1$ even where the top degree-$k$ chain is zero. The polar-coordinate estimate uses the norm of the collected polynomial coefficients. Free constants of a solution or branch do not enter real elimination.
+- **Triangulation.** Project polynomial tests for the roots and their pairwise midpoints. Ties and signs are constant on each connected product used in lifting. The estimates count degrees and logarithmic coefficient norms on a branch before counting all branches. Flags are bounded by dimension.
+- **Local alterations.** Bound the total degrees and the number of rounds before processing the divisions. In each chart path the number of variables has an independent bound. The degrees, number of entries and logarithmic coefficient norms can grow by bounded powers along the path. Generator choices on different charts contribute to branching.
+- **Diagram cycles.** For each sample fiber, bound the complexity of individual simplex maps by words in continuous operations. Affine precompositions may initially have arbitrary stochastic columns. A closed condition permits straight homotopies in the finite complex. Compactness gives one radius before any table is built. Actual rational affine maps then admit a finite list, and the number of arithmetic operations on the coefficient vectors has a bound independent of coefficient magnitudes. The reduction keeps the connecting image from degree $k+1$.
 
-For the change to the public bound, three further AI readers rechecked the three parts of Lemma 4.5. One also checked the new loop list and arithmetic. The revised proof charges the supplied integer $N$ from the start, retains end signs even if the elimination needs no root locator, and uses separate roots of the syntax trees for the graph and the convergence locus.
+The final revision explicitly truncates polynomials whose fiber degree drops, distinguishes intrinsic dimensions from the number of vertex coordinates, and specifies which minors are discarded in a branch calculation. It gives the induction for the lengths of simplex maps, allows every compatible vertex tuple when proving compactness, and keeps the old chain available for both transport corrections. For comparison with earlier parametrized triangulation algorithms see [Banerjee and Basu, §3.2.3](https://arxiv.org/pdf/2407.13586v2#page=21).
 
-A second calculation retains a pair $(h,c)$ for each operation. A bracket increases $h$ by one and resets $c$ to two. A sequence takes the maximum of the depths and the sum of the counts. The complete template gives $(9,99)$. If writing has index $q$, the bound is $L_{q+9}^{\circ99}(2^{20}+N)$. The proof uses $q=2$ and even $q=14$ would suffice for the stated $K$. This calculation uses the same schedules and only changes how compositions are counted.
+### Scope of the lower bound
 
-The [index checker](checks/check_index.py) reads §§2.4, 4.6 and Appendix B directly from the TeX. It checks the dependency order, all 54 indices, 47 bracketed calls, 139 writing calls with 360 listed items and the top bound. It checks the two calculations, the calculator index, and the positions of the earlier calls that prepare the loop bounds. With `--test-mutations` it rejected 518 single changes to the TeX in memory. These lowered each row index, removed each bracket, moved each bound to the loop call itself, omitted each listed item, changed each definition of $K$ or increased one entry in the second count. The program cannot determine whether a listed procedure implements the mathematical construction, whether a geometric hypothesis holds, or whether the primitive bounds are valid. These remain proof obligations in the manuscript.
+The construction sums budgets over a common cylindrical partition of the original coefficient coordinates. Tests encoded by the cardinalities of zero-dimensional nodes force every ordering to have at least $2^{2^{n-2}}$ cells for some templates of size polynomial in $n$. The proof adapts the iteration method of [Brown and Davenport](https://doi.org/10.1145/1277548.1277557). This excludes index zero for the specified budget. It gives no lower bound for optimal descriptions of the period graphs.
+
+### What the checker verifies
+
+The [index checker](checks/check_index.py) reads the 36 operation rows in the TeX. It checks 140 call sites counting both alternatives, 19 bracketed lists, 72 writing calls with 188 items, the preceding calls that prepare the lists and the two forms of the bound. Its mutation test rejects 268 individual errors. It does not check the proofs of the seven direct bounds or show that the operations construct the asserted graphs. Those questions require the arguments in the paper.
 
 ## Earlier review and revisions
 
@@ -39,14 +41,14 @@ Four AI readers independently assessed the same source in the fourth round. Thre
 | Issue raised | Response in the draft |
 | --- | --- |
 | A section of a Gauss–Manin bundle may have no global differential form representative, even for a smooth projective fiber. | Theorem 1.1 separates the existence of the sharp filtration from the estimate for a specified presentation. Section 1.1 illustrates this on the projective line. Covers, diagrams, cocycles and branch cuts are charged. |
-| The estimate using 16 preparatory operations and 4,096 batches depended on informal fixed counts. | The earlier revision gave a bounded maximum and estimates for groups of operations. The current §§2.4 and 4.6 and Appendix B give a direct size bound throughout. |
+| The estimate using 16 preparatory operations and 4,096 batches depended on informal fixed counts. | The earlier revision gave a bounded maximum and estimates for groups of operations. The current §§2.4 and 4.6 and Appendices B–C give a direct size bound throughout. |
 | A raw count of polynomials can conceal many quantified variables. | Section 4.7 charges the largest number of quantified real coordinates in a prenex formula. This can increase the final format and the exponent of the zero bound. |
 | The treatment of annuli, rank and subsequences left a few conventions implicit. | Section 7 illustrates the two cuts and explains the infinite tail. Section 8 specifies the tangent spaces on which ranks are computed. Section 10 fixes which bases are open along the subsequence. |
 | The introduction gave too little credit for earlier results and did not distinguish several notions of degree. | Section 1.2 compares the main claims with those results. Citations also appear at the relevant reductions and estimates. |
 
 ## Claims that still warrant close scrutiny
 
-- **Lemma 4.5.** The fixed index 24 is a mathematical size estimate for the specified procedures. It has no verified implementation. The critical point is that a diagram reduction uses saved tables. Each new subdivision bound uses the current maps on a sample fiber. Treating these bounds as fixed from the outset could undercount.
+- **Lemma 4.5.** The construction has no verified implementation. The crucial step for a diagram is showing that every new simplex map needed for a reduction lies in the families used to choose the radius on that sample fiber.
 - **Theorem 7.1.** One phase count can replace arbitrarily many annuli only after excluding lateral boundary points. Complexifying the two conjugate expressions with shared radial variables lowers the induction height from $2^s n$ to $2^{s-1}(2n-1)$.
 - **Theorem 8.1.** Interior component bounds alone do not control projections of arbitrary differences of sets. Sections 9–10 project individual cells and pass to compact limits. Sharp cylindrical decomposition inside the reduct uses a separate [theorem of Binyamini, Novikov and Zak](https://arxiv.org/pdf/2209.10972v2#page=12).
 - **Literature and scope.** The ambient proposition would imply the restricted Noetherian assertion in [Binyamini and Novikov, Conjecture 29](https://ems.press/content/book-chapter-files/33165#page=15). The paper treats the global connection case of their Q-function question. It leaves open the full [log-Noetherian Pfaffian conjecture](https://arxiv.org/pdf/2405.16963v1#page=8). A [December 2026 planar preprint](https://arxiv.org/abs/2612.22725v1) claims polynomial dependence on the degrees of the Hamiltonian and the differential form. The polynomial dependence in (1.3) is in the parameter and test degrees for fixed presentation size.
@@ -57,7 +59,7 @@ The review also compared the shared arguments with the [companion manuscript](ht
 
 ## Computations
 
-The [scripts](checks/) use integer or rational arithmetic. The zero-count script verifies seven inequalities in the proof of Theorem 7.1 and the induction height and final count. Another compares the seven Gauss–Manin derivative rows of a curve under two lifts of the parameter derivative at both cutoffs. It also checks 56 triangular examples attaining the rank-minus-one bound, the rescaling arithmetic and the symbolic formulas.
+The [scripts](checks/) use integer or rational arithmetic. The zero-count script verifies seven inequalities in the proof of Theorem 7.1 and the induction height and final count. Another compares the seven Gauss–Manin derivative rows of a curve under two lifts of the parameter derivative at both cutoffs. It also checks 56 triangular examples attaining the rank-minus-one bound, the rescaling arithmetic, the two symbolic bounds and the cylindrical example with two to five slots.
 
 ### Surface test for the character quotient (4.3)
 

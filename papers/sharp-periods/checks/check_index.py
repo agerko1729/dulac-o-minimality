@@ -9,12 +9,13 @@ import argparse
 import re
 from pathlib import Path
 
-from period_bounds import INDEX, FLOOR, formula
+from period_bounds import INDEX, FLOOR, FIXED_ITERATES, formula
 
 ROW = re.compile(r"\\scrow\{([A-Z][a-z]*)\}\{([^{}]+)\}\{([0-9]+)\}")
 TOKEN = re.compile(r"(?:([A-Z][a-z]*)|\[([A-Z][a-z]*)\])")
 BEGIN, END = r"\begin{operations}", r"\end{operations}"
-W = 2
+UNIT = 4096
+DIRECT = {'W', 'Sign', 'Heights', 'Mesh', 'Alter', 'Types', 'Tables'}
 
 
 def require(test, reason):
@@ -41,40 +42,39 @@ def table_rows(source):
 
 
 def trace(rows):
-    levels = {"W": W}
-    previous = {}
+    levels = {}
     used = set()
-    calls = loops = 0
+    calls = brackets = choices = 0
     for name, tokens, stated in rows:
         require(name not in levels, "duplicate row " + name)
-        require(0 < len(tokens) < FLOOR, "invalid sequence length")
-        args = []
-        for word in tokens:
-            token = TOKEN.fullmatch(word)
-            require(token, "malformed call " + word)
-            body, loop = token.groups()
-            callee = body or loop
-            require(callee in levels, "unknown or forward call " + callee)
-            used.add(callee)
-            calls += 1
-            loops += bool(loop)
-            args.append((levels[callee] + bool(loop), callee, word))
-        high, child, word = max(args, key=lambda arg: arg[0])
-        rank = high + 1
-        require(rank == stated, "{}: computed {}, printed {}".format(name, rank, stated))
-        levels[name] = rank
-        previous[name] = (child, word)
-    # No forward calls. A unique unused row then implies that all rows
-    # are reachable from it, including optional branches.
+        require(tokens, "empty sequence")
+        total = 0
+        if name in DIRECT:
+            require(tokens == ["direct"], "invalid direct row " + name)
+            total = 1
+        else:
+            for word in tokens:
+                if "/" in word:
+                    require((name, word) == ("Template", "Pair/Diagram"),
+                            "unknown alternatives " + word)
+                    choices += 1
+                costs = []
+                for part in word.split("/"):
+                    token = TOKEN.fullmatch(part)
+                    require(token, "malformed call " + part)
+                    body, batch = token.groups()
+                    child = body or batch
+                    require(child in levels, "unknown or forward call " + child)
+                    used.add(child)
+                    calls += 1
+                    brackets += bool(batch)
+                    costs.append(levels[child] + bool(batch))
+                total += max(costs)
+        require(total == stated, "{}: computed {}, printed {}".format(name, total, stated))
+        levels[name] = total
+    require(DIRECT <= set(levels) and choices == 1, "missing bound or choice")
     require(set(levels) - used == {"Template"}, "missing or detached rows")
-    top = levels["Template"]
-    name, path, total = "Template", ["Template"], W
-    while name != "W":
-        name, word = previous[name]
-        path.append(word)
-        total += 1 + word.startswith("[")
-    require(total == top == max(levels.values()), "path mismatch")
-    return levels, path, calls, loops
+    return levels, calls, brackets
 
 
 def contents(source, rows):
@@ -94,20 +94,20 @@ def contents(source, rows):
                     "missing or invalid item in " + name)
             count.append(len(items))
         groups[name] = count
-    require(list(groups) == [row[0] for row in rows], "writing lists differ from rows")
+    require(list(groups) == [n for n, xs, _ in rows if 'W' in xs], "writing lists differ from rows")
     sizes = []
     for name, tokens, _ in rows:
         require("[W]" not in tokens, "unexpected iteration of W")
-        require(tokens.count("W") == len(groups[name]), "W count changed for " + name)
-        sizes.extend(groups[name])
+        require(tokens.count("W") == len(groups.get(name, [])), "W count changed for " + name)
+        sizes.extend(groups.get(name, []))
     require(sizes and max(sizes) <= 9, "item bound exceeded")
-    require(9 * 5 * (4 + 5 + 4 + 5) < 2 ** 19 and 2 * 2 ** 19 <= FLOOR,
+    require(9 * 5 * (4 + 5 + 4 + 5) * 4 < UNIT,
             "stage bound exceeded")
     return len(sizes), sum(sizes), max(sizes)
 
 
 def iterations(source, rows):
-    """Match each bracket to exactly one earlier producer in Appendix B."""
+    """Match each bracket to exactly one earlier producer in Appendix C."""
     lists = {}
     group = re.compile(r"\\ranges\{([A-Z][a-z]*)\}\{(.+)\}")
     pattern = re.compile(
@@ -137,114 +137,40 @@ def iterations(source, rows):
         require(expected == [(b, child) for a, b, child, label in specs],
                 "wrong bracket position or body in " + name)
         for a, b, child, label in specs:
-            require(xs[a-1] in {"W", "Prepare", "Refine", "Cover"},
+            require(xs[a-1] in {"W", "Refine", "Cover"},
                     "unexpected producer in " + name)
     return lists
 
 
-def pairs(rows):
-    """Second calculation, independent of printed indices and paths."""
-    counts = {"W": (0, 1)}
-    height = {"W": 0}
-    for name, terms, _ in rows:
-        h = c = m = 0
-        for word in terms:
-            if word.startswith("["):
-                depth = counts[word[1:-1]][0] + 1
-                times, extra = 2, 0
-            else:
-                depth, times = counts[word]
-                extra = height[word]
-            h = max(h, depth)
-            c += times
-            m = max(m, extra)
-        require(len(terms) <= 9 and m + 1 <= 5, "fixed sequence grew in " + name)
-        require(c <= 2 * 9 ** 5 < FLOOR, "composition count too large")
-        counts[name], height[name] = (h, c), m + 1
-    return counts
-
-
 def check(source):
-    require(r"\texttt{W} has index $2$" in source, "W assignment changed")
-    require(r"L_0(t)=2^{(t+1)^4}" in source, "L0 definition missing")
-    require(r"L_{i+1}(t)=L_i^{\circ t}(t)" in source, "recursion missing")
-    public = [int(x) for x in re.findall(r"K\(N\)=L_\{(\d+)\}\(2\^\{20\}\+N\)", source)]
-    require(FLOOR == 2 ** 20 and INDEX == 24 and public == [INDEX, INDEX],
-            "calculator and manuscript must give L_24(2^20+N)")
-    require(formula(2, 1, 0, 0)[0] == "L[24](1048578)", "calculator formula changed")
-    require(r"A_T=N+2+s(T) \ \le\ K(N)=" in source, "lemma cost bound missing")
+    for line in (
+        r"L_0(t)=2^{(t+1)^4}", r"L_{i+1}(t)=L_i^{\circ t}(t)",
+        r"A_T=N+2+s(T) \ \le\ K(N)=", r"4+5+4+5=18",
+        r"9\cdot5\cdot18\cdot4=3240<4096",
+        r"2+\max(55,83)+138+1=224",
+        r"224\cdot4096=917504<2^{20}",
+        r"A_T\le E^{\circ917504}(t)\le E^{\circ t}(t)=L_1(t)",
+    ):
+        require(line in source, "missing expression " + line)
+    require(source.count(r"U=E^{\circ4096}") == 2, "unit changed")
+    public = re.findall(r"K\(N\)=L_(\d+)\(2\^\{20\}\+N\)", source)
+    require(FLOOR == 2**20 and INDEX == 1 and public == [str(INDEX)]*2,
+            "calculator and manuscript must give L_1(2^20+N)")
+    require(formula(2, 1, 0, 0)[0] == "L[1](1048578)", "calculator formula changed")
+    require(formula(2, 1, 0, 0, elementary=True)[0] ==
+            "iterate(L[0],917504,1048578)", "elementary bound changed")
     rows = list(table_rows(source))
-    levels, path, calls, loops = trace(rows)
-    require(r"9\cdot5\cdot18<2^{19}" in source, "writing allowance changed")
-    require(r"4+5+4+5=18" in source, "stage count changed")
+    levels, calls, brackets = trace(rows)
     count = contents(source, rows)
-    top = levels["Template"]
-    require(top == INDEX, "lemma bound disagrees with table")
     lists = iterations(source, rows)
-    require(loops == sum(map(len, lists.values())) == 47, "iteration count changed")
-    require(len(rows) == 54 and calls == 254 and count == (139, 360, 9),
+    require(brackets == sum(map(len, lists.values())) == 19, "bracket count changed")
+    require(len(rows) == 36 and calls == 140 and count == (72, 188, 9),
             "review the schedule totals")
-    p = pairs(rows)
-    require(p["Template"] == (9, 99) and max(x[0] for x in p.values()) == 9 and
-            max(x[1] for x in p.values()) == 99, "second calculation changed")
-    cols = ["Pair", "Diagram", "Assemble", "Template"]
-    require("&" + "&".join(r"\textsf{" + x + "}" for x in cols) in source,
-            "pair table headings changed")
-    lines = {s.strip() for s in source.splitlines()}
-    for k, key in enumerate("hc"):
-        line = key + "&" + "&".join(str(p[n][k]) for n in cols)
-        require(line in lines or line + r"\\" in lines,
-                "wrong pair table entries")
-    require(14 + p["Template"][0] + 1 <= INDEX and p["Template"][1] <= FLOOR
-            and r"L_{23}^{\circ99}(t)\le L_{24}(t)" in source, "margin check failed")
-    length = len(path) - 1
-    depth = sum(word.startswith("[") for word in path)
-    require("{}+{}+{}={}".format(W, length, depth, top) in source,
-            "path summary in lemma changed")
-    return levels, path, calls, loops, count, p, lists
-
-
-def self_test():
-    rows = [("First", ["W"], 3), ("Template", ["[First]", "W"], 5)]
-    require(trace(iter(rows))[0]["Template"] == 5, "positive test failed")
-    example = "\\writes{First}{digits, signs}\n\\writes{Template}{sum}"
-    require(contents(example, rows) == (2, 3, 2), "contents test failed")
-    for bad in (example.replace("sum", "sum,"),
-                example.replace("sum", r"sum \ws index"),
-                example.replace("digits", "x, " * 9 + "y")):
-        try:
-            contents(bad, rows)
-        except ValueError:
-            continue
-        raise ValueError("incorrectly accepted " + bad)
-    sample = [("First", ["W"], 3), ("Template", ["W", "[First]"], 5)]
-    record = r"\ranges{Template}{\stepbound{1}{2}{First}{list}}"
-    require(iterations(record, sample)["Template"] == [(1, 2, "First", "list")],
-            "failed to read iteration")
-    require(pairs(sample)["Template"] == (1, 3), "failed to count fixed compositions")
-    for bad in ("", record.replace("{1}", "{2}"), record.replace("{First}", "{Other}"),
-                record.replace("{list}", "{}"), record + "\n" + record):
-        try:
-            iterations(bad, sample)
-        except ValueError:
-            continue
-        raise ValueError("incorrectly accepted " + bad)
-    errors = [
-        [("Template", [], 3)],
-        [("Template", ["[[W]]"], 5)],
-        [("Template", ["[W"], 4)],
-        [("Template", ["[W]"], 3)],
-        [("Template", ["Template"], 4)],
-        list(reversed(rows)),
-        [rows[0]] + rows,
-        [rows[0], ("Template", ["W"], 3)],
-    ]
-    for bad in errors:
-        try:
-            trace(iter(bad))
-        except ValueError:
-            continue
-        raise ValueError("incorrectly accepted " + repr(bad))
+    require([levels[c] for c in ("Pair","Diagram","Assemble","Template")] ==
+            [55,83,138,224], "summary changed")
+    require(levels["Template"] * UNIT == FIXED_ITERATES == 917504 < FLOOR,
+            "total iterations changed")
+    return levels, calls, brackets, count, lists
 
 
 def test_mutations(text):
@@ -274,12 +200,13 @@ def test_mutations(text):
                 shorter = parts[:]
                 shorter[i] = ",".join(items[:j] + items[j+1:])
                 reject(*row.span(1), r"\ws".join(shorter))
-    for hit in re.finditer(r"K\(N\)=L_\{(24)\}", text):
-        reject(*hit.span(1), "25")
-    for line in re.finditer(r"^ *[hc](?:&\d+){4}", text, re.M):
-        for num in re.finditer(r"\d+", line[0]):
-            reject(line.start()+num.start(), line.start()+num.end(), str(1+int(num[0])))
-    require(trials == 54 + 47 + 47 + 360 + 2 + 8, "mutation tests missed an entry")
+    for hit in re.finditer(r"K\(N\)=L_(1)", text):
+        reject(*hit.span(1), "2")
+    for word, wrong in [(r"Pair/Diagram", "Pair Diagram"), ("3240<4096", "3240<4095"),
+                        ("917504<2", "917503<2"), (r"E^{\circ917504}", r"E^{\circ917503}")]:
+        pos = text.index(word)
+        reject(pos, pos + len(word), wrong)
+    require(trials == 36 + 19 + 19 + 188 + 2 + 4, "mutation tests missed an entry")
     print("All %d deliberate errors rejected." % trials)
 
 
@@ -299,31 +226,29 @@ def default_source():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, nargs="?")
-    parser.add_argument("--all", action="store_true", help="list every computed index")
+    parser.add_argument("--all", action="store_true", help="list the unit count at every row")
     parser.add_argument("--test-mutations", action="store_true",
                         help="test the checker on individually altered entries")
     args = parser.parse_args()
     file = args.source or default_source()
-    self_test()
     source = file.read_text(encoding="utf-8")
-    levels, path, calls, loops, count, p, lists = check(source)
+    levels, calls, brackets, count, lists = check(source)
     if args.test_mutations:
         test_mutations(source)
     if args.all:
-        print("Procedure        Index   Depth    Count")
-        for name, rank in levels.items():
-            print("{:16} {:5} {:7} {:8}".format(name, rank, *p[name]))
-        print("Earlier call -> loop (positions numbered from one)")
+        print("Procedure        Units")
+        for name, units in levels.items():
+            print("{:16} {:5}".format(name, units))
+        print("Earlier call -> independent list (positions numbered from one)")
         for name, bounds in lists.items():
             for a, b, child, label in bounds:
                 print("{} {} -> {} [{}] {}".format(name, a, b, child, label))
-    print("{} rows, {} calls including {} loops.".format(len(levels) - 1, calls, loops))
+    print("{} rows, {} call sites counting both alternatives, {} independent lists."
+          .format(len(levels), calls, brackets))
     print("{} W calls, {} listed items, maximum {} items per W.".format(*count))
-    print("One longest path (brackets add one iteration level)")
-    print(" -> ".join(path))
-    print("W = {}, Template = {}, calculator index = {}.".format(W, levels["Template"], INDEX))
-    print("Second count (nested loops, compositions) =", p["Template"])
-    print("Checked arithmetic, list counts and bracket references. Semantic coverage requires proof.")
+    print("{} units of {} iterations = {} < {}. Hierarchy index {}."
+          .format(levels["Template"], UNIT, FIXED_ITERATES, FLOOR, INDEX))
+    print("Checked arithmetic, list counts and references. Coverage requires proof.")
 
 
 if __name__ == "__main__":

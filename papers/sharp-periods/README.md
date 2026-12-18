@@ -10,7 +10,7 @@ The [companion log-Noetherian manuscript](https://github.com/agerko1729/o-minima
 
 - **Theorem 1.1 and §1.1** specify the data, including a de Rham representative, the coefficient map and all branch cuts. Singular pairs require a smooth diagram realizing the pairing and its transport.
 - **§1.2** compares earlier results, including the different degrees in planar Abelian-integral bounds. **Proposition 2.3** gives a small direct estimate for a Legendre period.
-- **§§3–4** derive graph costs from the input. The general format bound uses a fixed primitive recursive function. Lemma 4.5 gives $A_T \le K(N)=L_{24}(2^{20}+N)$. The operation tables are in §§2.4 and 4.6. Appendix B lists the outputs of each writing call and the earlier call that bounds each loop. Section 4.7 gives the degree before and after rescaling and treats quantified branch domains.
+- **§§3–4** derive graph costs from the input. Lemma 4.5 gives $A_T \le L_0^{\circ 917504}(t) \le L_1(t)$, where $t=2^{20}+N$. Index one is least for the specified sum over a common cylindrical partition of the whole slot space. The optimal cost of the graph remains open. The tables in §§2.4 and 4.6 add fixed numbers of iterations. Appendix B bounds the dependent constructions, and Appendix C lists the outputs and inputs of the independent calls. Section 4.7 gives the degree before and after rescaling and treats quantified branch domains.
 - **Theorems 7.1 and 8.1** give the analytic zero estimate and the passage to arbitrary formulas. The proof of Theorem 8.1 ends in §10. Appendix A handles finite diagrams.
 
 ## Rebuild and check
@@ -29,12 +29,13 @@ python checks/check_constants.py
 python checks/check_new.py
 node checks/check_surface.js
 python checks/period_bounds.py template 6 2 2 1
+python checks/period_bounds.py template 6 2 2 1 --elementary
 python checks/period_bounds.py elliptic 5
 python checks/period_bounds.py affine 1 2 3 1 1 20 2 7
 python checks/period_bounds.py quantified 8 4 2 3 3
 ```
 
-`check_index.py` reads `paper.tex` and cross-checks the public index against the calculator. It recomputes the indices, counts fixed compositions separately from nested loops, and matches every bracket to an earlier call in Appendix B. `--test-mutations` tries 518 deliberate errors in memory and verifies that each is rejected. Coverage of the geometric procedures and the size bounds on the elementary operations require the mathematical argument.
+`check_index.py` reads `paper.tex` and cross-checks the public index against the calculator. It adds the unit counts for successive operations, takes the maximum for alternatives and matches all 19 independent lists to earlier calls in Appendix C. `--test-mutations` tries 268 deliberate errors in memory and verifies that each is rejected. Coverage of the geometric procedures and the size bounds on the elementary operations require the mathematical argument.
 
 ## Calculate a bound
 
@@ -42,4 +43,4 @@ Use `python checks/period_bounds.py template N D a b` for the size and sign budg
 
 For a rational coefficient map, use `affine h L dx b k skeleton dt domain`. Here `h` includes all real fiber and auxiliary graph coordinates, `L` counts real polynomial occurrences of degree at most `dx`, `k` is the form degree and `skeleton` is the placeholder size. These occurrences must supply all slots. The slot numerators and denominators have degrees at most `dt`. The sum of one plus the degree over distinct domain and subdivision tests is `domain`.
 
-The calculator prints the general bound symbolically. It does not evaluate periods, compute the zero-count exponent or carry out the geometric construction. For `elliptic 5` the direct bound on format and degree is `(259, 50)`.
+The calculator prints $K(N)=L_1(2^{20}+N)$ symbolically. Add `--elementary` after `template`, `affine` or `quantified` to use exactly 917,504 iterations of $L_0$ instead. This option changes both the format and the degree before rescaling. It does not evaluate periods, compute the zero-count exponent or carry out the geometric construction. For `elliptic 5` the direct bound on format and degree is `(259, 50)`.

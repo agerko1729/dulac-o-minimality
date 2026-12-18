@@ -92,19 +92,24 @@ def test_arithmetic():
         assert hierarchy_capped(i,1,1<<90)==(1<<16)
     assert hierarchy_capped(0,2,1<<90)==2**81
     assert hierarchy_capped(1,2,1<<90)==1<<90
-    assert hierarchy_capped(24,2**20+2,2**1024)==2**1024
+    assert hierarchy_capped(1,2**20+2,2**1024)==2**1024
     assert affine(1,2,3,1,1,20,2,7)==(26873856,72,8,1)
-    assert formula(6,2,2,1)==('L[24](1048582)','(L[24](1048582)+3)*(L[24](1048582)+4)**(1000**5)',2)
-    assert formula(*affine(1,2,3,1,1,20,2,7))[0]=='L[24](27922432)'
+    assert formula(6,2,2,1)==('L[1](1048582)','(L[1](1048582)+3)*(L[1](1048582)+4)**(1000**5)',2)
+    assert formula(*affine(1,2,3,1,1,20,2,7))[0]=='L[1](27922432)'
     assert example(5)==(259,50)
     from period_bounds import quantified
     for a,b,r in [(0,0,0),(1,1,0),(1,1,9),(2,3,100000)]:
         N=a+b+2
         f,raw,h,d=quantified(N,3,a,b,r)
-        assert f=='L[24](%d)'%(2**20+N) and raw.count(f)==2
+        assert f=='L[1](%d)'%(2**20+N) and raw.count(f)==2
         assert raw.endswith("**(1000**%d)"%(a+b+r+2))
         assert h=="max(%s,%d)"%(f,a+b+r) and d==3
         if not r:assert formula(N,d,a,b)==(f,raw,d)
+    s="iterate(L[0],917504,1048582)"
+    f,p,d=formula(6,2,2,1,elementary=True)
+    assert f==s and p==f"({s}+3)*({s}+4)**(1000**5)" and d==2
+    assert quantified(6,2,2,1,0,elementary=True)==(s,p,"max("+s+",3)",2)
+    assert formula(*affine(1,2,3,1,1,20,2,7),elementary=True)[0]=="iterate(L[0],917504,27922432)"
     print("Quantified domain formula, including r = 0, passed.")
     # 4(A+3)(H+2) - [2+2(A+2)H] in AH,A,H,1.
     # Encode independent A, H as X, X^3 (degree in A < 3).
@@ -116,7 +121,24 @@ def test_arithmetic():
     assert add(mul(add(A,[3]),H),scale(add(add(H,A),[2]),-1))==mul(add(A,[2]),add(H,[-1]))
     print("Recursion, affine budgets, Legendre example and rescaling arithmetic passed.")
 
+def test_slot_cells():
+    # The change x = (1-cos(pi*u))/2 conjugates 4x(1-x) to
+    # min(2u, 2-2u) on [0,1]. At 1/2 the two coordinates agree.
+    # Count inverse images in the u coordinate using exact fractions.
+    for n in range(2,6):
+        steps = 2**(n-2)
+        points = {F(1,2)}
+        for _ in range(steps):
+            points = {v for u in points for v in (u/2, 1-u/2)}
+        assert len(points)==2**steps
+        for u in points:
+            for _ in range(steps):
+                u=min(2*u,2-2*u)
+            assert u==F(1,2)
+    print("Cylindrical example passed for two to five slots.")
+
 if __name__=="__main__":
     test_cover()
     test_lattice()
+    test_slot_cells()
     test_arithmetic()
