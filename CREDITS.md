@@ -2,7 +2,7 @@
 
 ## Questions and scope
 
-Dmitry Novikov posed the two questions answered in the [paper](paper/paper.pdf).
+Dmitry Novikov posed the two questions answered in the [Dulac paper](papers/dulac/paper.pdf).
 One concerns simultaneous o-minimality for individual analytic Dulac maps.
 The other concerns graphs in which the coefficients of a polynomial field vary
 along with the inlet coordinate. Theorems 1.1 and 1.2 specify the singularities,

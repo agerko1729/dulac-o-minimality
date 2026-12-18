@@ -2,7 +2,7 @@
 
 [Read the manuscript (PDF)](paper.pdf) · [Standalone LaTeX](paper.tex) · [Adversarial review](REVIEW.md) · [Example checks](checks/)
 
-**Research draft, 18 December 2026.** This AI-assisted manuscript proposes a proof. It has received no independent peer review or formal verification. The Lean theorems elsewhere in this repository concern the Dulac project. No human byline has been assigned.
+This AI-assisted research draft, dated 18 December 2026, has received no independent peer review. A [partial Lean formalization in PR #2](https://github.com/agerko1729/o-minimality/pull/2) covers special cases and reductions. **Neither main theorem has been verified in Lean.** No human byline has been assigned.
 
 ## What to read
 

@@ -1,89 +1,69 @@
-# A common o-minimal structure for Dulac maps and first returns
+# O-minimality
 
-[Read the paper (PDF)](paper/paper.pdf) · [LaTeX](paper/paper.tex) · [Main Lean theorems](DulacOmin/Theorems.lean) · [Proof guide](docs/Proofs.md)
+An expansion of the real field is **o-minimal** if every subset of the line
+definable in it is a finite union of points and intervals. Which functions
+and relations can we add while preserving this property? How does the
+complexity of a defining formula bound the number of connected components?
 
-The paper answers two questions of **Dmitry Novikov**. Can one name the
-Dulac maps of individual analytic fields together and still define only
-finite unions of points and intervals on the real line? Can one also
-name graphs in which the polynomial coefficients vary along with the
-inlet coordinate?
+## Dulac maps and first returns
 
-Theorems 1.1 and 1.2 give affirmative answers at hyperbolic saddles and
-isolated saddle-nodes. The family result is local in both the parameters
-and the plane. The reference equilibrium need not persist. In any fixed
-degree the same expansion also defines regular first returns to connected
-definable sets, membership in a common periodic orbit and isolation of
-that orbit as a limit cycle.
+[PDF](papers/dulac/paper.pdf) · [LaTeX](papers/dulac/paper.tex) · [Lean theorems](DulacOmin/Theorems.lean) · [Proofs and build instructions](papers/dulac/README.md)
 
-## Kneser's tetration
+One o-minimal expansion defines the local passages of analytic planar vector
+fields at hyperbolic saddles and isolated saddle-nodes. For polynomial
+families, the coefficients and the starting point can vary jointly. In each
+fixed degree the same expansion defines regular first returns to connected
+definable sets and detects which periodic orbits are limit cycles.
 
-[Paper and Lean project](papers/kneser/README.md) · [PDF](papers/kneser/paper.pdf) · [Lean statement](papers/kneser/lean/CrossCheck/Challenge.lean) · [Proof guide](papers/kneser/lean/PROOF.md)
+**Lean verifies Theorems 1.1 and 1.2**, answering two questions of Dmitry
+Novikov. The extension to general analytic topological saddles in Theorem 8.2
+assumes a proper planar resolution in Lean.
 
-Adjoining Kneser's real base-$e$ tetration to $\mathbb R_{\mathrm{an},\exp}$
-preserves o-minimality. The proof adapts Artem Chernikov's transexponential
-o-minimality argument. Lean constructs the unique Abel map specified by
-the geometry of Kneser's region and proves the full first-order result.
-Section 9 of the paper identifies this map with Kneser's 1950 construction.
-The Lean project has its own Lake build in [papers/kneser/lean](papers/kneser/lean).
+## Kneser’s tetration
 
-## Separate research drafts
+[PDF](papers/kneser/paper.pdf) · [LaTeX](papers/kneser/paper.tex) · [Lean statement](papers/kneser/lean/CrossCheck/Challenge.lean) · [Proofs and build instructions](papers/kneser/README.md)
 
-[Effective sharp o-minimality of log-Noetherian exponential and Pfaffian structures](papers/sharp-ln/README.md) · [PDF](papers/sharp-ln/paper.pdf) · [Review](papers/sharp-ln/REVIEW.md)
+Adding Kneser’s real base-$e$ tetration on $(-2,\infty)$ to the real field
+with restricted analytic functions and unrestricted exponentiation preserves
+o-minimality. The proof adapts an argument of Artem Chernikov.
 
-[Effective sharp o-minimality of algebraic period functions](papers/sharp-periods/README.md) · [PDF](papers/sharp-periods/paper.pdf) · [Review](papers/sharp-periods/REVIEW.md)
+**Lean verifies existence, uniqueness and o-minimality** for the function
+specified by the geometry of Kneser’s region. Section 9 of the paper proves
+that this function agrees with Kneser’s 1950 construction. That comparison
+is outside the formal proof.
 
-These AI-assisted manuscripts propose proofs. The Lean development below
-concerns the Dulac project. It does not verify either research draft.
+## Sharp o-minimality for log-Noetherian and Pfaffian structures
 
-## What Lean proves
+[PDF](papers/sharp-ln/paper.pdf) · [LaTeX](papers/sharp-ln/paper.tex) · [Review and examples](papers/sharp-ln/README.md) · [Partial Lean proofs](https://github.com/agerko1729/o-minimality/pull/2)
 
-Start with [`DulacOmin.physical_maps`](DulacOmin/Theorems.lean). Lean fixes
-one first-order expansion before quantifying over fields, sectors, parameter
-dimensions and degrees. It proves o-minimality with arbitrary real
-parameters and gives relation symbols for the physical first-hit graphs.
-`DulacOmin.common_expansion` collects the geometric results.
+This draft proposes effective sharp o-minimality and cell decomposition for
+log-Noetherian functions with unrestricted exponential and for the Pfaffian
+extensions specified in the paper. At fixed format $F$, the proposed bound
+on the number of connected components is polynomial in the degree $D$,
+with a primitive recursive exponent depending on $F$.
 
-Both main theorems are proved without assuming a component bound, a
-complement theorem or a passage theorem. Their proofs use the results
-of earlier projects identified [below](#sources). The appendix explains
-the difference between the expansion constructed in the main text and
-the one constructed in Lean. Each suffices for both theorems.
+**Lean verification is partial.** The proofs in PR #2 cover special cases
+and show how a bound on regular zeros in ordinary polydiscs would extend
+to annuli. Neither main theorem has a Lean proof.
 
-**Scope of Theorem 8.2.** For a general analytic topological saddle the
-Lean result assumes the existence of a proper planar resolution. It
-derives the invariance and local dynamical properties needed after
-resolution. The polynomial case and both main theorems need no such
-hypothesis.
+## Sharp o-minimality for algebraic periods
 
-## Check the proofs
+[PDF](papers/sharp-periods/paper.pdf) · [LaTeX](papers/sharp-periods/paper.tex) · [Review and examples](papers/sharp-periods/README.md) · [Bounds calculator](papers/sharp-periods/checks/period_bounds.py)
 
-Use the [pinned Lean toolchain](lean-toolchain) and [Lake revisions](lake-manifest.json).
-From the repository root run
+This draft proposes effective sharp o-minimality and cell decomposition for
+single-valued branches of algebraic periods on semialgebraic domains.
+The proposed graph bounds are explicit in the equations of the family,
+the differential form, the coefficient map and the branch domain.
+The optimal graph bound remains open.
 
-```sh
-lake exe cache get
-lake build
-lake env lean Audit.lean
-```
+**There is no Lean proof.** The scripts check the numerical bounds and examples.
 
-The first build includes several thousand modules from Hilbert16. The
-[verification record](docs/Verification.md) gives the audit results and
-instructions for replaying exported proofs. The [review record](docs/Review.md)
-describes the three internal rounds of correctness and readability review.
+## Builds, sources and licenses
 
-## Sources
+The [root Lake project](docs/Verification.md) checks the Dulac results.
+[Kneser’s proof](papers/kneser/README.md#rebuild-and-verify) has a separate
+build. The two sharp o-minimality drafts have not had independent peer review.
 
-The proofs use OpenAI's work on uniform bounds for polynomial limit cycles
-and the [Hilbert16](https://github.com/agerko1729/hilbert-16-uniform) and
-[Dulac](https://github.com/agerko1729/dulac-finiteness) projects maintained
-by Alex Gerko. The complement proof adapts
-[Artem Chernikov's formalization](https://github.com/archernikov/abel-formalization)
-of arguments of Wilkie, Charbonnel and Maxwell. The project also uses
-Mathlib and [Rado Kirov's formalization](https://github.com/rkirov/jordan_pick)
-of the Jordan curve theorem. OpenAI Codex was used in developing the
-proofs, writing the paper and conducting the reviews.
-
-See the [credits, source revisions and licenses](CREDITS.md). The original
-software for the Dulac project uses 0BSD. The Wilkie library and the
-[Kneser proof library](papers/kneser/lean/LICENSE) use Apache 2.0. These software
-licenses do not cover the paper.
+OpenAI Codex assisted with the manuscripts, proofs and internal reviews.
+See the [credits and licenses](CREDITS.md) for sources, pinned revisions and
+software terms. The software licenses do not cover the manuscripts.
