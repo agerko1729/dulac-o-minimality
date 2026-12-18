@@ -5,6 +5,16 @@ definable in it is a finite union of points and intervals. Which functions
 and relations can we add while preserving this property? How does the
 complexity of a defining formula bound the number of connected components?
 
+## Papers and proof status
+
+| Paper (PDF) | Manuscript on GitHub | Lean verification |
+| --- | --- | --- |
+| [Dulac maps and first returns](papers/dulac/paper.pdf) | [`main`](papers/dulac/README.md) | [Theorems 1.1 and 1.2 verified](docs/Verification.md) |
+| [Correspondence maps and almost regular germs](papers/speissegger/speissegger-arxiv.pdf) | [`main`](papers/speissegger/README.md) | [Lean verification and scope](papers/speissegger/main.tex#L3246) · [Check results](papers/speissegger/verification.txt) |
+| [Kneser’s tetration](papers/kneser/paper.pdf) | [`main`](papers/kneser/README.md) | [Main theorem verified](papers/kneser/lean/PROOF.md) |
+| [Log-Noetherian and Pfaffian structures](papers/sharp-ln/paper.pdf) | [`main`](papers/sharp-ln/README.md) | [Partial proofs in draft PR #2](https://github.com/agerko1729/o-minimality/pull/2) |
+| [Algebraic period functions](papers/sharp-periods/paper.pdf) | [`main`](papers/sharp-periods/README.md) | No Lean proof · [Computational checks](papers/sharp-periods/checks/) |
+
 ## Dulac maps and first returns
 
 [PDF](papers/dulac/paper.pdf) · [LaTeX](papers/dulac/paper.tex) · [Lean theorems](DulacOmin/Theorems.lean) · [Proofs and build instructions](papers/dulac/README.md)
@@ -21,17 +31,26 @@ assumes a proper planar resolution in Lean.
 
 ## Correspondence maps and almost regular germs
 
+**Research preprint · Independent human review pending**
+
 [PDF](papers/speissegger/speissegger-arxiv.pdf) · [LaTeX](papers/speissegger/main.tex) · [Lean statement](papers/speissegger/anc/MethodsClaims.lean) · [Proofs and build instructions](papers/speissegger/README.md)
 
-One o-minimal expansion defines the correspondence maps of analytic
-fields on the sphere and representatives of all almost regular germs.
-These are the two conjectures in Speissegger’s 2022 lectures, with scalar
-maps taken as endpoint germs. The 2018 transition result is local.
+Theorem A answers two conjectures from Speissegger’s 2022 lectures.
+One o-minimal expansion defines the full geometric correspondence graphs
+of analytic fields on the sphere, their scalar endpoint germs and short
+representatives of all almost regular germs. Theorem B gives joint
+definability of maximal solutions in the parameters and initial data
+for globally subanalytic scalar equations with continuously differentiable
+right sides on open phase fibres. Theorem C gives a **local** version
+of the 2018 proposal. Extra turns between distinct sections can destroy
+joint definability.
 
-**The separate Lean build verifies the joint statement** and includes
-the Puiseux reduction, fixed-field stratification and polynomial sections.
-Appendix B and the [review](papers/speissegger/REVIEW.md) distinguish the
-formal conclusions from further deductions in the text.
+[Appendix B (pp. 38–41)](papers/speissegger/speissegger-arxiv.pdf#page=38)
+and the [review](papers/speissegger/REVIEW.md) explain the scope of the
+Lean proofs. They cover the Puiseux reduction and the stratification of
+a single field. For polynomial families they give section sets definable
+in the pure ordered real field. The uniform stratification argument and
+the Tarski–Seidenberg step are given in prose.
 
 ## Kneser’s tetration
 
@@ -75,8 +94,10 @@ The optimal graph bound remains open.
 ## Builds, sources and licenses
 
 The [root Lake project](docs/Verification.md) checks the Dulac results.
-[Kneser’s proof](papers/kneser/README.md#rebuild-and-verify) has a separate
-build. The two sharp o-minimality drafts have not had independent peer review.
+[Kneser’s proof](papers/kneser/README.md#rebuild-and-verify) and
+[the proofs of Speissegger’s conjectures](papers/speissegger/anc/README.txt)
+have separate builds.
+The two sharp o-minimality drafts have not had independent peer review.
 
 OpenAI Codex assisted with the manuscripts, proofs and internal reviews.
 See the [credits and licenses](CREDITS.md) for sources, pinned revisions and
