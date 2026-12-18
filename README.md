@@ -22,10 +22,11 @@ that orbit as a limit cycle.
 [Partial Lean formalization](docs/SharpLN.md) · [Lean library](SharpLN.lean) · [Statement and axiom checks](SharpLNAudit.lean)
 
 This AI-assisted manuscript proposes a proof. Lean verifies Lemma 2.1
-in dimensions zero and one and uniform annular counts for polynomial
-tests of ordinary and reciprocal coordinates. The general LN estimates
-and effective sharp o-minimality remain open in Lean. The guide lists
-the missing hypotheses and how to build the separate `SharpLN` library.
+in dimensions zero and one and proves the transfer of regular-zero
+bounds from ordinary polydiscs to annuli of arbitrary modulus.
+The ordinary bound, the higher-dimensional case of Lemma 2.1 and
+effective sharp o-minimality remain open in Lean. The guide lists
+the remaining hypotheses and how to build the separate `SharpLN` library.
 
 ## What Lean proves for Dulac maps
 

@@ -16,8 +16,10 @@ All names below are in the namespace `SharpLN`. In the fiber problem $m,q$ are t
 | Lemma 2.1, all fibers | [`FiberDescent.of_test_boundaries`](../SharpLN/TestBoundary.lean) | Conditional on test-function boundary identities and cone data of controlled complexity |
 | Theorem 4.1, polynomial tests of $z_j$ and $a_j/z_j$ | [`ComplexPolynomial.annular_bound`](../SharpLN/ComplexPolynomialAnnular.lean) | Proved for distinct ambient-isolated common zeros, including singular ones |
 | Theorem 4.1, one reciprocal coordinate | [`RationalZeros.reciprocal_annulus`](../SharpLN/RationalZeros.lean) | Proved with analytic multiplicities |
-| Theorem 4.1, general product chains | [`Annular.regular_zeros_of_curve`](../SharpLN/CurveReduction.lean) | Conditional on ordinary regular-zero counts and `CurveReduction`. Counts only regular zeros |
-| Theorem 1.2, all sets and cells | [`Presentation.of_presentations`](../SharpLN/SharpClosure.lean) | Conditional on local presentation and cell estimates. No instance for the full LN exponential structure |
+| Theorem 4.1, transfer to arbitrary annuli | [`Annular.curveReduction`, `regular_zeros_of_ordinary`](../SharpLN/AnnularTheorem.lean) | Transfer proved. The regular-zero bound requires only the ordinary polydisc estimate from §3 |
+| §6, real Boolean tests on product charts | [`Annular.signs_of_ordinary`](../SharpLN/ChartBounds.lean) | Conditional only on the ordinary regular-zero estimate, with primitive recursive exponent |
+| §5, approximation of logarithmic radii | [`Annular.Deep.of_counts`](../SharpLN/LogApproximationCosts.lean) | Conditional on the one-dimensional ordinary count and the specified margins |
+| Theorem 1.2, all sets and cells | [`Presentation.effective_of_margin_partitions`](../SharpLN/MarginCriterion.lean) | Conditional on three geometric estimates for the specified graph family |
 
 ## What the target says
 
@@ -44,7 +46,9 @@ The [input](../SharpLN/SemialgebraicFibers.lean) is a locally closed set with sm
 
 **Missing for $k\ge2$.** `HigherTestBoundaries` requires a stratified incidence matrix with square zero, a product boundary identity for smooth compactly supported tests, and a representation of every terminal contribution by zero or by a signed cone integral over a lower-dimensional admissible piece. Its complexity score must be polynomial in $D$ with a primitive recursive exponent. The reduction assumes neither finiteness nor a counting estimate for the top map. The stratification and Stokes identity for arbitrary admissible pieces remain unproved. [`BoundaryData`](../SharpLN/FiberDescent.lean) also supports a separate reduction phrased directly in terms of densities.
 
-## Annuli and exponentiation
+For the algebraic part of the stratification, [`Delineation.survey`](../SharpLN/RootBudget.lean) uses at most $2(d+1)$ tests of degree at most $4(d+1)L$ for a degree-$d$ univariate polynomial with coefficient polynomials of degree at most $L$. Their vanishing pattern detects nullification, degree drops and the number of distinct complex roots. The [Gram determinant](../SharpLN/RootMatrix.lean) tests whether $p$ divides $qp'$ for a nonzero polynomial $q$ of degree less than a specified threshold. [Persistence](../SharpLN/RootPersistence.lean) follows from the product formula without assuming simple roots. This is one step toward cylindrical decomposition.
+
+## Annuli
 
 For $0<a<1$, the graph $y=a/x$ over $a<x<1$ has [`GraphBudget` at most 15](../SharpLN/LongAnnuli.lean) with $\delta=1/2$. The test $p(z,a/z)$ of degree at most $d$ has total isolated vanishing order at most $2d$ on $a\le |z|\le1$. Zeros are isolated in the ambient complex plane. An identically zero function contributes no isolated zeros.
 
@@ -54,22 +58,46 @@ For a general [holomorphic chain on a normalized product](../SharpLN/AnnularProd
 
 For [phase equations on a cut](../SharpLN/PhaseCounting.lean), writing one Euler coordinate as a radius times a unit phase and introducing conjugate variables reduces regular crossings to a smaller system. [Affine perturbations](../SharpLN/RayPerturbation.lean) preserve any finite sample of regular zeros locally. Almost every perturbation gives regularity [along a real axis](../SharpLN/RayGeneric.lean) and [on a fixed cut](../SharpLN/RayBoundary.lean). [Following a real ray](../SharpLN/RayExit.lean) gives an alternative to winding numbers for regular zeros in a compact region with controlled exits.
 
-**Missing for general Theorem 4.1.** The induction needs the ordinary estimate from §3 and [`CurveReduction`](../SharpLN/CurveReduction.lean). The latter requires a finite measure satisfying the area and good-cut estimates for a possibly perturbed sample. Constructing this measure, proving lateral separation and applying the phase counts to all the resulting pieces remain open. For singular zeros the manuscript also needs conservation of local intersection multiplicity. No general multivariable multiplicity is counted here.
+The [annular theorem](../SharpLN/AnnularTheorem.lean) proves `curveReduction` for every input chain. In particular [`Annular.product_of_ordinary`](../SharpLN/ChartBounds.lean) turns any primitive recursive exponent for ordinary polydiscs into a primitive recursive exponent for all normalized products. The output exponent is chosen before the radii. Both bounds count **regular** zeros, with no lower bound on the Jacobian.
+
+The proof differs from the analytic argument of §4. The following steps explain where modulus uniformity enters.
+
+1. A finite sample on a punctured product survives [restriction to positive inner radii](../SharpLN/CurveReduction.lean). A single small affine perturbation keeps the sample size, makes the omitted-row system define a [regular complex curve](../SharpLN/CurveRankGeneric.lean), and makes the perturbed zeros regular.
+2. [Local graph coordinates](../SharpLN/CurveSheets.lean), chosen by comparing slopes, and the transverse slice bound control a [finite measure on logarithmic depth](../SharpLN/CurveArea.lean). Planar images of the lateral moduli and height have controlled area.
+3. [Translated copies of the measure](../SharpLN/ShiftedArea.lean) give a bound on an enlarged band from a bound on the original band. A [compact escape argument](../SharpLN/LateralEscape.lean) finds a missing lateral radius using the planar image estimates. This supplies the [two-cut count](../SharpLN/RayPair.lean). The proof needs no bound on the length of the depth interval.
+
+**Missing for the unconditional theorem.** The ordinary estimate in §3 remains open. The deduction for general singular isolated zeros with intersection multiplicities is also open. The real component argument below uses only regular complex zeros.
 
 ## Original LN format
 
 [Constant-modulus normalization](../SharpLN/ConstantProduct.lean) applies when there are no point fibers and each radius has constant absolute value on the enlarged base. It preserves the individual graph budget. Given $m>0$ graphs on the same such cell with a common extension and budget $k$, [`LN.real_graph_counts`](../SharpLN/GraphProducts.lean) transfers a finite sample of regular real zeros of a square system of degree $d$ to a normalized system of format $(m+1)k$ and degree $dk$. A primitive recursive exponent $E(B)$ for normalized counts would thus give the exponent $(k+1)E((m+1)k)$ in the original test degree. No bound on the ratios of radii enters.
 
-For variable radii, [`Walls.Approximation.charts`](../SharpLN/VariableProducts.lean) constructs buffered Laurent monomial charts from affine approximations of the logarithms of the radii. [Pullback](../SharpLN/FramePullbacks.lean) and [composition](../SharpLN/FrameComposition.lean) of controlled frame maps preserve polynomial differential systems. Obtaining the required approximations and cost bounds on a full covering from the graph budget is still open.
+For variable radii, [`Walls.Approximation.charts`](../SharpLN/VariableProducts.lean) constructs buffered Laurent monomial charts from affine approximations of the logarithms of the radii. [Pullback](../SharpLN/FramePullbacks.lean) and [composition](../SharpLN/FrameComposition.lean) of controlled frame maps preserve polynomial differential systems. [Logarithmic derivatives](../SharpLN/LogValency.lean) are bounded by regular valency. On products of deep annular cores and small discs, [`Annular.Deep.of_counts`](../SharpLN/LogApproximationCosts.lean) uses periodicity on the log cover and Cauchy estimates to give the required integer slopes and accuracy. [Refinement into such products](../SharpLN/RefinementCosts.lean) has controlled cost and needs only ordinary one-dimensional counts. Iterating this construction from arbitrary original-format data remains open.
+
+## Real product charts
+
+For a real open box in a normalized counting product, [`Annular.Chain.sign_bound`](../SharpLN/MorseCounts.lean) gives at most $(D+2)^{(B+3)E(B)+1}$ components for an arbitrary Boolean combination of $D$ polynomial tests of degree at most $D$ in real outputs of degree at most $B$. The hypothesis is a uniform exponent $E$ for regular complex zeros at format $B$. Only the tested outputs have to be real on the box. The bound also applies to a covered set whose membership pulls back under a continuous parametrization to such tests.
+
+- Group by the number of active tests. For each level, choose any finite sample of components and cut off the strict inequality by a [polynomial barrier](../SharpLN/MorseBox.lean) of degree $2n$ inside the box.
+- Use [one regular perturbation](../SharpLN/RegularGradient.lean) for a sequence of scales tending to zero. [Persistence of minima](../SharpLN/MorseLevel.lean) forces a distinct critical point near each sampled component at one scale.
+- [Frame-weighted gradient equations](../SharpLN/GradientBounds.lean) keep the same chain and cost at most $2D^2B + 2n + B$ in degree. At a solution the derivative of the weight is multiplied by zero. Real regularity gives complex regularity. This route does not require conservation of singular multiplicities.
 
 ## Exponential crossings
 
 [On any interval avoiding zero](../SharpLN/ExpSigns.lean), an arbitrary Boolean sign test of $N$ polynomials of degree at most $d$ in $(x,a_i/x,\exp x)$ has at most $2N(d+1)(2d+1)+1$ connected components. This includes unbounded intervals and identically vanishing tests. For transverse crossings on curves, [the first integral](../SharpLN/ExpCrossing.lean) $y\,e^{-x}$ gives uniqueness on each connected component. The [descent with several graph conditions](../SharpLN/ExpCrossingBounds.lean) requires geometric selection and compact exhaustion bounds.
 
+## From real graphs to all definable sets
+
+[`Presentation.effective_of_margin_partitions`](../SharpLN/MarginCriterion.lean) reduces the effective filtration and cell estimates to three statements, with monotone primitive recursive cost functions.
+
+1. `SourceEstimate MarginBlocks` bounds components of compact polynomial sign constraints on independent graph blocks. Each LN block adds a positive coordinate bounded by all the real fiber margins. The exponential block is unrestricted. The source bound is [proved for total ambient arity at most two](../SharpLN/SmallSources.lean). This arity includes the margin and graph coordinates, so this special case permits only zero-input LN functions.
+2. `CoverBounds` supplies compatible preconnected covers of the compressed sets, with controlled base projections. The proof uses [compact limits](../SharpLN/CompactExhaustion.lean) and the [coordinate compression](../SharpLN/CompressGraph.lean). Together with the source bound, it suffices for `LNExpBound`.
+3. `VerticalBounds` supplies sections and bands over possibly unaligned bases, with controlled individual costs. [Inductive refinement](../SharpLN/VerticalBounds.lean) aligns their initial projections. The library verifies [the unary case](../SharpLN/UnaryTables.lean) and [the role of convexity and concavity in the frontier estimate](../SharpLN/SheetConvexity.lean).
+
 ## Further open obligations
 
 - In §3, prove the trajectory multiplicity and path estimates needed for ordinary systems. The [jet identities](../SharpLN/PathPolynomial.lean) and [variation argument](../SharpLN/PathVariation.lean) do not produce those estimates.
-- In §5, bound the logarithmic derivatives and construct the full covering for variable radii. A formal equivalence between intrinsic holomorphic presentations and the ambient representatives used here, especially at point fibers, is also outstanding. The code combines chain and output contributions before rounding the function budget.
+- In §5, assemble the full covering for variable radii in the original format. A formal equivalence between intrinsic holomorphic presentations and the ambient representatives used here, especially at point fibers, is also outstanding. The code combines chain and output contributions before rounding the function budget.
 - In §§6–10, construct the real compact presentations and compatible cells with the costs needed by `LocalBounds` and `CellBounds`. [Selection in compact limits](../SharpLN/PresentationComponents.lean) preserves a decomposition property of the starting class. For [closures of primitive component images](../SharpLN/Primitive.lean), Lean proves estimates for [box cuts](../SharpLN/CompactCuts.lean), [projections](../SharpLN/CompactProjection.lean) and [intersections](../SharpLN/CompactIntersections.lean) under the stated source estimates. [Nullity passes to compact limits](../SharpLN/NullLimits.lean) under uniform component bounds for box cuts. The full source estimates and higher-dimensional decomposition are missing.
 
 ## Reproduce the checks

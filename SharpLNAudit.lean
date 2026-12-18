@@ -68,6 +68,19 @@ example (n m d : ℕ) (A : Annular.Product (Fin n))
         (↑((d+2)^((n+1+2)*(n+n))) : ℕ∞) :=
   ComplexPolynomial.annular_bound A 1 p hd le_rfl
 
+/- The exponent is chosen before the product, its radii and the system.
+The only zero-count hypothesis is for products with no Euler coordinate. -/
+example (E₀ : ℕ → ℕ) (he : Primrec E₀)
+    (h : ∀ n B d N, Annular.RegularCounts n 0 B d N → N ≤ ((d : ℝ)+2)^E₀ B) :
+    ∃ E : ℕ → ℕ, Primrec E ∧
+      ∀ (n m B d : ℕ) (A : Annular.Product (Fin n)) (l : ℝ)
+        (G : Annular.Chain A l m B) (T : Annular.Tests (Fin n) m d),
+        {z | z ∈ A.K 1 ∧ G.system T z = 0 ∧
+          Function.Bijective (fderiv ℂ (G.system T) z)}.encard ≤ ((d+2)^E B : ℕ) := by
+  obtain ⟨E, hE, hb⟩ := Annular.regular_zeros_of_ordinary he h
+  refine ⟨E, hE, fun n m B d A l G T => ?_⟩
+  exact encard_le_coe_iff_finite_ncard_le.mpr (hb (Fin n) A l m B d G T)
+
 /- Arbitrary Boolean signs on a possibly unbounded interval away from zero. -/
 example (n d : ℕ) (s : Set ℝ) (hs : s.OrdConnected) (hz : 0 ∉ s)
     (P : Fin n → MvPolynomial (Fin 3) ℝ) (a : Fin n → ℝ)
@@ -137,3 +150,7 @@ run_cmd do
 #print axioms SharpLN.FiberDescent.of_test_boundaries
 #print axioms SharpLN.Model.definable_iff
 #print axioms SharpLN.LN.real_graph_counts
+#print axioms SharpLN.Annular.curveReduction
+#print axioms SharpLN.Annular.regular_zeros_of_ordinary
+#print axioms SharpLN.Annular.Chain.sign_bound
+#print axioms SharpLN.Presentation.effective_of_margin_partitions
