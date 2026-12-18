@@ -2,7 +2,7 @@
 
 [Read the manuscript (PDF)](paper.pdf) · [Standalone LaTeX](paper.tex) · [Adversarial review](REVIEW.md) · [Example checks](checks/)
 
-**Research draft, 18 December 2026.** This AI-assisted manuscript proposes a proof. It has received no independent peer review. The [partial Lean formalization](../../docs/SharpLN.md) includes special cases of Lemma 2.1 and Theorem 4.1. The main theorems remain unverified in Lean. No human byline has been assigned.
+**Research draft, 18 December 2026.** This AI-assisted manuscript proposes a proof. It has received no independent peer review. A [Lean proof](../../SharpLN/MainTheorem.lean) establishes the LN exponential result of Theorem 1.2, including the fiber and modulus-uniform multiplicity estimates. The [proof guide](../../docs/SharpLN.md) explains the formal definitions and the changes to the argument. The Pfaffian claims remain unverified in Lean. No human byline has been assigned.
 
 ## What to read
 

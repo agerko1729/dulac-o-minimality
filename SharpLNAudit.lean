@@ -104,6 +104,39 @@ example (n d : ℕ) (s : Set ℝ) (hs : s.OrdConnected) (hz : 0 ∉ s)
       (2 * (n * ((d + 1) * (2 * d + 1))) + 1 : ℕ) :=
   ExpZeros.reciprocal_exp_sign_bound hs hz P a test hd
 
+/- An exponent for every target, with no geometric hypothesis beyond
+the data of Lemma 2.1. -/
+example : ∃ e : ℕ → ℕ → ℕ, Primrec₂ e ∧
+    ∀ m q k b η D (p : FiberDescent.Piece m k), k ≤ q → 0 < b → b ≤ 1 →
+      η ≤ FlagRecursion.threshold k b → FiberDescent.Presentation q b η D p →
+      ∀ y, (p.map ⁻¹' {y}).Finite ∧ (p.map ⁻¹' {y}).ncard ≤ (D+2)^e m q :=
+  factored_fiber_bound
+
+/- Isolation holds in the ambient space. No restrictions on
+the product's moduli or the test coefficients are added. -/
+example : ∃ E : ℕ → ℕ, Primrec E ∧ ∀ (n m B d : ℕ) (A : Annular.Product (Fin n)) (l : ℝ)
+    (G : Annular.Chain A l m B) (T : Annular.Tests (Fin n) m d),
+    ∃ s : Finset (Fin n → ℂ), (↑s : Set _) =
+      {z | z ∈ A.K 1 ∧ G.system T z = 0 ∧ ∃ U ∈ 𝓝 z, ∀ y ∈ U, G.system T y = 0 → y = z} ∧
+      (∀ z ∈ s, 0 < Annular.Multiplicity.mult (G.system T) z ∧
+        Annular.Multiplicity.HasMultiplicity (G.system T) z (Annular.Multiplicity.mult (G.system T) z)) ∧
+      ∑ z ∈ s, Annular.Multiplicity.mult (G.system T) z ≤ (d+2)^E B :=
+  annular_multiplicities
+
+/- One filtration and one pair of bounds. The individual cell
+cost does not involve N. The original generators have degree one. -/
+example : ∃ (A : Filtration.Assignment) (E U : ℕ → ℕ),
+    Model.SharpFiltration A E U ∧ Primrec E ∧ Primrec U ∧ Primrec (Filtration.boundPolyCode ∘ E) ∧
+    (∀ n (X : Set (LN.RealSpace n)), (∃ F D, A n X F D) ↔ (univ : Set ℝ).Definable Model.language X) ∧
+    A 2 Filtration.expGraph 2 1 ∧
+    (∀ n (C : LN.Cell n) δ f, LN.LegalGraph C δ f → ∀ t : LN.RecursiveFormat.Convention,
+      A (n+1) (LN.graph C f) (max 2 (max (LN.RecursiveFormat.charge t C δ f) (n+1))) 1) ∧
+    (∀ n X F D, A n X F D → ENat.card (ConnectedComponents X) ≤ ((D+2)^E F : ℕ)) ∧
+    (∀ n N F D (X : Fin N → Set (LN.RealSpace n)), 0 < N → (∀ i, A n (X i) F D) →
+      ∃ m ≤ (N+D+2)^E F, ∃ P : Filtration.Decomposition X m, ∀ i, A n (P.part i) (U F) ((D+2)^E F)) := by
+  obtain ⟨A,E,U,h,hp,hg⟩ := sharp_ln_exp_original
+  exact ⟨A,E,U,h,h.primitiveE,h.primitiveU,hp,h.exhaustive,h.exponential,hg,h.components,h.cells⟩
+
 end IndependentSharpLN
 
 open Lean Elab Command
@@ -173,3 +206,9 @@ run_cmd do
 #print axioms SharpLN.ordinary_of_fibers
 #print axioms SharpLN.Presentation.graph_products_of_ordinary
 #print axioms SharpLN.effective_of_fibers_and_covers
+#print axioms SharpLN.factored_fiber_bound
+#print axioms SharpLN.annular_multiplicities
+#print axioms SharpLN.tuple_multiplicities
+#print axioms SharpLN.effective_original_ln_exp
+#print axioms SharpLN.sharp_ln_exp_original
+#print axioms SharpLN.ln_exp_o_minimal

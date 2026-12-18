@@ -10,8 +10,8 @@ Take the sharp closure of geometric presentations together with the
 named graphs. Assuming bounds for one block and for compatible cells,
 the bounded-depth conversion controls the increase in costs.
 
-This is the formal implication at the end of §§9–10. Construction
-of the input presentations and their cells is still open.
+This is the formal implication at the end of §§9–10. See
+`SharpLN.MainTheorem` for its application to LN and exp.
 -/
 
 @[expose] public section

@@ -15,21 +15,23 @@ degree the same expansion also defines regular first returns to connected
 definable sets, membership in a common periodic orbit and isolation of
 that orbit as a limit cycle.
 
-## Separate research draft
+## Log-Noetherian functions and exponentiation
 
 [Effective sharp o-minimality of log-Noetherian exponential and Pfaffian structures](papers/sharp-ln/README.md) · [PDF](papers/sharp-ln/paper.pdf) · [Review](papers/sharp-ln/REVIEW.md)
 
-[Partial Lean formalization](docs/SharpLN.md) · [Lean library](SharpLN.lean) · [Statement and axiom checks](SharpLNAudit.lean)
+[Main Lean theorems](SharpLN/MainTheorem.lean) · [Proof guide](docs/SharpLN.md) · [Statement and axiom checks](SharpLNAudit.lean)
 
-This AI-assisted manuscript proposes a proof. Lean verifies Lemma 2.1
-in dimensions zero and one and proves the transfer of regular-zero
-bounds from ordinary polydiscs to annuli of arbitrary modulus.
-Lean also proves polynomial-cost real quantifier elimination for one
-coordinate and smooth decomposition for polynomial sign conditions.
-The [current reduction](SharpLN/LNExpReduction.lean) needs two
-geometric inputs to conclude effective sharp o-minimality. These
-are Lemma 2.1 in higher dimensions and a bound for compatible
-covers of compact presentations. Both remain open.
+`SharpLN.sharp_ln_exp_original` proves effective sharp o-minimality
+and sharp cylindrical cell decomposition for the real field with
+log-Noetherian graphs and unrestricted exponentiation. The bounds
+are polynomial in degree and primitive recursive in the original
+LN format. Lean also proves the all-dimensional fiber estimate of
+Lemma 2.1 and the modulus-uniform multiplicity bound of Theorem 4.1.
+
+This is an AI-assisted formalization. The [guide](docs/SharpLN.md)
+explains the changes to the proof and how to check the statements.
+The Pfaffian claims of the separate manuscript remain unverified
+in Lean. Build the library with `lake build SharpLN`.
 
 ## What Lean proves for Dulac maps
 
