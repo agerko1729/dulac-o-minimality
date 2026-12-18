@@ -6,6 +6,10 @@ i-th FUNCTION in the recurrence printed below. No period is evaluated.
 import argparse
 from math import comb
 
+# Lemma 4.5. All general entry points delegate to formula().
+INDEX = 24
+FLOOR = 1 << 20
+
 def hierarchy_capped(i,t,limit):
     """Return min(L_i(t),limit) without allocating integers beyond the cap."""
     if i<0 or t<1 or limit<1:raise ValueError("positive t and cap, nonnegative i required")
@@ -27,7 +31,7 @@ def affine(h,L,dx,b,k,skeleton,dt,domain):
 
 def formula(N,D,a,b):
     if a<0 or b<0 or N<a+b+2 or D<1:raise ValueError("need a,b >= 0, N >= a+b+2 and D >= 1")
-    F="L[64]("+str((1<<20)+N)+")"
+    F=f"L[{INDEX}]({FLOOR+N})"
     return F,"("+F+"+3)*("+F+"+"+str(D+2)+")**(1000**"+str(a+b+2)+")",D
 
 def quantified(N,D,a,b,r):
@@ -67,4 +71,3 @@ def main():
     print("After rescaling, degree <=",d)
 
 if __name__=="__main__":main()
-

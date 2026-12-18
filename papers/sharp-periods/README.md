@@ -10,7 +10,7 @@ The [companion log-Noetherian manuscript](https://github.com/agerko1729/o-minima
 
 - **Theorem 1.1 and §1.1** specify the data, including a de Rham representative, the coefficient map and all branch cuts. Singular pairs require a smooth diagram realizing the pairing and its transport.
 - **§1.2** compares earlier results, including the different degrees in planar Abelian-integral bounds. **Proposition 2.3** gives a small direct estimate for a Legendre period.
-- **§§3–4** derive graph costs from the input. The general format bound uses a fixed primitive recursive function. Lemma 4.5 gives $A_T \le L_{24}(2^{20}+N)$, so the stated $K(N)=L_{64}(2^{20}+N)$ suffices. The operation tables are in §§2.4 and 4.6. Appendix B lists what each writing call produces. Section 4.7 gives the degree before and after rescaling and treats quantified branch domains.
+- **§§3–4** derive graph costs from the input. The general format bound uses a fixed primitive recursive function. Lemma 4.5 gives $A_T \le K(N)=L_{24}(2^{20}+N)$. The operation tables are in §§2.4 and 4.6. Appendix B lists the outputs of each writing call and the earlier call that bounds each loop. Section 4.7 gives the degree before and after rescaling and treats quantified branch domains.
 - **Theorems 7.1 and 8.1** give the analytic zero estimate and the passage to arbitrary formulas. The proof of Theorem 8.1 ends in §10. Appendix A handles finite diagrams.
 
 ## Rebuild and check
@@ -24,16 +24,17 @@ pdflatex -no-shell-escape -halt-on-error paper.tex
 The checks use Python 3.8+ and Node.js 18+ with no external packages.
 
 ```sh
-python checks/check_index.py --all
+python checks/check_index.py --all --test-mutations
 python checks/check_constants.py
 python checks/check_new.py
 node checks/check_surface.js
+python checks/period_bounds.py template 6 2 2 1
 python checks/period_bounds.py elliptic 5
 python checks/period_bounds.py affine 1 2 3 1 1 20 2 7
 python checks/period_bounds.py quantified 8 4 2 3 3
 ```
 
-`check_index.py` reads `paper.tex` and recomputes the indices, a longest dependency path and the writing-list counts. Its scope is the arithmetic in the displayed schedules. Coverage of the geometric procedures and the size bounds on the elementary operations require the mathematical argument.
+`check_index.py` reads `paper.tex` and cross-checks the public index against the calculator. It recomputes the indices, counts fixed compositions separately from nested loops, and matches every bracket to an earlier call in Appendix B. `--test-mutations` tries 518 deliberate errors in memory and verifies that each is rejected. Coverage of the geometric procedures and the size bounds on the elementary operations require the mathematical argument.
 
 ## Calculate a bound
 

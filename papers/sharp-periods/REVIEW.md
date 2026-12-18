@@ -1,18 +1,18 @@
 # Review of the period manuscript
 
-This record covers the fourth internal review and the subsequent review of Lemma 4.5. The claims in the paper remain proposed results. No external referee or proof assistant has verified the proof, and the literature search cannot establish priority.
+This record covers the fourth internal review and two subsequent reviews of Lemma 4.5. The claims in the paper remain proposed results. No external referee or proof assistant has verified the proof, and the literature search cannot establish priority.
 
 ## Fixed index in Lemma 4.5
 
 For the construction specified in the paper the estimate is
 
 $$
-A_T=N+2+s(T)\le L_{24}(2^{20}+N)\le L_{64}(2^{20}+N)=K(N).
+A_T=N+2+s(T)\le K(N)=L_{24}(2^{20}+N).
 $$
 
-The quantity bounded is the size of finite descriptions and graph costs, including integer magnitudes. The estimate gives no running time for computing a period. The index 24 is an upper bound. No minimality is claimed. The public formula at 64 and the degree bound in §4.7 are unchanged.
+The quantity bounded is the size of finite descriptions and graph costs, including integer magnitudes. The estimate gives no running time for computing a period. The index 24 is an upper bound. No minimality is claimed. The calculator and §4.7 now use this bound in both the format and the degree before rescaling. The rescaled degree and the direct elliptic estimate are unchanged.
 
-Three AI readers examined the elementary estimates, the geometric construction of integral graphs and the construction of chains. Each returned to examine the corresponding parts of the first revision. Their common concern was how much work a single writing call concealed. Section 2.4 now bounds a stage that can scan an entire newly prepared list. Appendix B identifies the items in every writing call. Brackets in §4.6 always use the length at entry to the bracket. A fourth AI reader checked the revision with Appendix B. The final text specifies when to charge a computed exponent and prohibits a new blowup in the last round of ramification.
+Three AI readers examined the elementary estimates, the geometric construction of integral graphs and the construction of chains. Each returned to examine the corresponding parts of the first revision. Their common concern was how much work a single writing call concealed. Section 2.4 now bounds a stage that can scan an entire newly prepared list. Appendix B identifies the items in every writing call. Brackets in §4.6 always use the length at entry to the bracket. A fourth AI reader checked the revision with Appendix B. That revision specified when to charge a computed exponent and prohibited a new blowup in the last round of ramification.
 
 | Procedure | Index |
 | --- | ---: |
@@ -26,7 +26,11 @@ Three AI readers examined the elementary estimates, the geometric construction o
 
 On one longest path, 13 compositions and 9 iterations add to the starting index 2. The diagram reduction uses previously built tables and preserves the connecting image from degree $k+1$ even where the top degree-$k$ chain is zero. The polar-coordinate estimate uses the norm of the collected polynomial coefficients. Free constants of a solution or branch do not enter real elimination.
 
-The [index checker](checks/check_index.py) reads §§2.4, 4.6 and Appendix B directly from the TeX. It checks the dependency order, all 54 indices, 47 bracketed calls, 139 writing calls with 360 listed items and the top bound. Its negative tests reject malformed schedules. The program cannot determine whether a listed procedure implements the mathematical construction, whether a geometric hypothesis holds, or whether the primitive bounds are valid. These remain proof obligations in the manuscript.
+For the change to the public bound, three further AI readers rechecked the three parts of Lemma 4.5. One also checked the new loop list and arithmetic. The revised proof charges the supplied integer $N$ from the start, retains end signs even if the elimination needs no root locator, and uses separate roots of the syntax trees for the graph and the convergence locus.
+
+A second calculation retains a pair $(h,c)$ for each operation. A bracket increases $h$ by one and resets $c$ to two. A sequence takes the maximum of the depths and the sum of the counts. The complete template gives $(9,99)$. If writing has index $q$, the bound is $L_{q+9}^{\circ99}(2^{20}+N)$. The proof uses $q=2$ and even $q=14$ would suffice for the stated $K$. This calculation uses the same schedules and only changes how compositions are counted.
+
+The [index checker](checks/check_index.py) reads §§2.4, 4.6 and Appendix B directly from the TeX. It checks the dependency order, all 54 indices, 47 bracketed calls, 139 writing calls with 360 listed items and the top bound. It checks the two calculations, the calculator index, and the positions of the earlier calls that prepare the loop bounds. With `--test-mutations` it rejected 518 single changes to the TeX in memory. These lowered each row index, removed each bracket, moved each bound to the loop call itself, omitted each listed item, changed each definition of $K$ or increased one entry in the second count. The program cannot determine whether a listed procedure implements the mathematical construction, whether a geometric hypothesis holds, or whether the primitive bounds are valid. These remain proof obligations in the manuscript.
 
 ## Earlier review and revisions
 
@@ -42,7 +46,7 @@ Four AI readers independently assessed the same source in the fourth round. Thre
 
 ## Claims that still warrant close scrutiny
 
-- **Lemma 4.5.** The fixed index 64 is a mathematical size estimate for the specified procedures. It has no verified implementation. The critical point is that a diagram reduction uses saved tables. Each new subdivision bound uses the current maps on a sample fiber. Treating these bounds as fixed from the outset could undercount.
+- **Lemma 4.5.** The fixed index 24 is a mathematical size estimate for the specified procedures. It has no verified implementation. The critical point is that a diagram reduction uses saved tables. Each new subdivision bound uses the current maps on a sample fiber. Treating these bounds as fixed from the outset could undercount.
 - **Theorem 7.1.** One phase count can replace arbitrarily many annuli only after excluding lateral boundary points. Complexifying the two conjugate expressions with shared radial variables lowers the induction height from $2^s n$ to $2^{s-1}(2n-1)$.
 - **Theorem 8.1.** Interior component bounds alone do not control projections of arbitrary differences of sets. Sections 9–10 project individual cells and pass to compact limits. Sharp cylindrical decomposition inside the reduct uses a separate [theorem of Binyamini, Novikov and Zak](https://arxiv.org/pdf/2209.10972v2#page=12).
 - **Literature and scope.** The ambient proposition would imply the restricted Noetherian assertion in [Binyamini and Novikov, Conjecture 29](https://ems.press/content/book-chapter-files/33165#page=15). The paper treats the global connection case of their Q-function question. It leaves open the full [log-Noetherian Pfaffian conjecture](https://arxiv.org/pdf/2405.16963v1#page=8). A [December 2026 planar preprint](https://arxiv.org/abs/2612.22725v1) claims polynomial dependence on the degrees of the Hamiltonian and the differential form. The polynomial dependence in (1.3) is in the parameter and test degrees for fixed presentation size.

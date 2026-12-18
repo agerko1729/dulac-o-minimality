@@ -123,11 +123,11 @@ Use $L_i^{\circ t}$ to denote $t$ successive applications of
 $L_i$. One choice, uniform even in the dimensions, is
 \begin{equation}\label{eq:rawK}
  L_0(t)=2^{(t+1)^4},\qquad L_{i+1}(t)=L_i^{\circ t}(t),
- \qquad \boxed{\,K(N)=L_{64}(2^{20}+N)\,}.
+ \qquad \boxed{\,K(N)=L_{24}(2^{20}+N)\,}.
 \end{equation}
-This deliberately large bound avoids any search for algebraic
-witnesses. Lemma~\ref{lem:major} gives the intermediate index $24$.
-Only the independence of the index from the input is needed here.
+Lemma~\ref{lem:major} proves this estimate from the finite
+descriptions used in the construction. The index is independent
+of dimension and no search for witnesses is needed to evaluate $K$.
 The smaller, template-specific budget $A_T$ in \eqref{eq:K}
 can replace $K(N)$ in both places in \eqref{eq:budget}.
 For a much smaller bound for an elliptic period see
@@ -183,6 +183,7 @@ algebraic steps is in \S\ref{sec:ledger}.
 \guide{sec:log}{Polynomial zero bound with Euler derivatives}
 \guide{sec:geometric}{From regular zeros to quantified sets}
 \guide{sec:diagrams}{Periods of finite diagrams}
+\guide{sec:writes}{Lists and iteration bounds for Lemma~\ref*{lem:major}}
 \endgroup
 \newpage
 
@@ -604,7 +605,7 @@ We give size bounds for a particular way of writing down the
 construction. They apply to all the data kept for later use,
 including formula costs. No bound on the running time of a
 decision oracle, or on the values of the free real constants
-in an analytic solution, will be used. For $t\ge 2^{20}$ put
+in an analytic solution, will be used. For integers $t\ge 2^{20}$ put
 \begin{equation}\label{eq:levels}
  L_0(t)=2^{(t+1)^4},\qquad L_{i+1}(t)=L_i^{\circ t}(t).
 \end{equation}
@@ -645,7 +646,9 @@ with the maximum index as its charge. Unused calls may be
 skipped. In particular a list of length determined by an
 earlier output may be much longer than the size at row
 entry. Its preparation and its traversal are distinct
-entries in the row.
+entries in the row. The list on p.~\pageref{sec:looplist}
+identifies the earlier call that stores the bound for
+each bracket.
 
 \paragraph{Writing lists and formulas.}
 Here are detailed limits on the one operation common to all the
@@ -926,13 +929,15 @@ gives a Boolean sign formula for either quantifier.
 \scrow{Cost}{W W}{3}
 \end{operations}
 
-For \textsf{Variable} the four calls perform the following
-constructions.
+The input to \textsf{Variable} uses expanded integer
+polynomials. Its four calls are as follows.
 \begin{enumerate}
 \item Write the degree patterns, guards, truncated inputs,
 end signs, products $g,v$ and locators. There are at most
 $(t+2)^t$ patterns, two locators and $3^t$ products per
-pattern. Store the degrees. The locator degrees are
+pattern. Skip a degree pattern if a required leading
+coefficient is identically zero. Store the degrees.
+The locator degrees are
 at most $t^2$ and $\deg v\le2t^2$.
 \item Write the companion matrices, the cutoff $2\deg p+\deg v\le4t^2$
 and the powers through it
@@ -940,7 +945,9 @@ and the powers through it
 traces for $vT^{a+b}$ with $0\le a,b<\deg p$, and the
 characteristic coefficients by sums of principal minors.
 Write the numerator and denominator tests and collect
-all the resulting sign polynomials.
+all the resulting sign polynomials. Include the degree
+guards and the constant and leading coefficients for the
+end signs, also when both locators are omitted.
 \item For each word in $\{-1,0,1\}$ on this \emph{new} list
 write the sign variations, signatures and counts. For a
 variation use pairs of positions with only zeros between
@@ -1017,7 +1024,8 @@ In \textsf{Cost} write the syntax tree with distinct bound
 variables and the identifications, strict-sign tests and
 projections of \S\ref{sec:compiler}. For each occurrence
 use its path and an index in the lists of variables or
-arguments. Write arithmetic gates in tree order for
+arguments. For several outputs use a forest of trees and
+include the root label in each index. Write arithmetic gates in tree order for
 formal degrees, leaf levels and the format and degree
 rules of \S\ref{sec:compiler}. Additions and maxima use
 partial sums and pairwise maxima. Evaluation needs no tests
@@ -2496,14 +2504,13 @@ For real integrals use the graph and the convergence locus.
 Use the particular descriptions specified below. Their costs need
 only bound the costs of the graphs. In particular the use of
 $A_T$ does not require minimizing over descriptions.
-\begin{equation}\label{eq:K}
-             A_T=N+2+s(T) \ \le\ K(N)=L_{64}(2^{20}+N).
-\end{equation}
-
 \begin{lemma}\label{lem:major}
-For the stated input convention the construction can be made
-with $A_T\le L_{24}(2^{20}+N)$. In particular
-\eqref{eq:K} holds also for finite diagrams of variable length.
+For any template of size at most $N$, including a supplied
+finite diagram of variable length, there are descriptions
+as above with
+\begin{equation}\label{eq:K}
+             A_T=N+2+s(T) \ \le\ K(N)=L_{24}(2^{20}+N).
+\end{equation}
 \end{lemma}
 
 \begin{proof}
@@ -2927,7 +2934,9 @@ maximal minors, their degree-$L$ monomial multiples
 and the coefficient matrix. Solve for $X_0^L$,
 dehomogenize and form the adjugate sum. Multiply by
 the parameter derivative columns to obtain all lifts.
-Store the selected full row minor.
+Store the selected full row minor. The generic linear
+combinations used in the Koszul argument to prove
+spanning are never computed.
 
 In \textsf{Connection} prepare both cutoff problems.
 For \textsf{Image} write the equations of
@@ -2940,7 +2949,8 @@ same selected monomials to the second image.
 Write the coefficient of $\eta$ at the first cutoff and
 the Lie derivatives at the second, including
 $\partial_{s_j} f$. Solve on that list for $a,A_j$.
-Multiply the initial minor, pivot numerators and
+Multiply the initial
+minor, the selected nonzero pivot numerators and the
 denominators required in these calculations into $h$.
 Each matrix uses coefficient comparison over stored
 monomial ranges. No step iterates until a cohomology
@@ -3006,12 +3016,13 @@ convergence locus. Sum the costs and the cell budgets
 
 To start \textsf{Template} at $t=2^{20}+N$, count
 the input by the binary convention of \S\ref{sec:size}
-for the first call only. Convert it to records.
+for the first call only. Convert it to records, storing
+$N$ itself even if it exceeds the actual input length.
 Each of at most $N$ nodes has at most $N$ child addresses
 and its integer entries have magnitude at most $2^N+N$.
-Including declarations, digits and lists of roots, a
+Including $N$, declarations, digits and lists of roots, a
 bound for this conversion, with the padding, is
-$2^{20}+16(N+1)^4(2^N+N+1)\le L_0(t)$.
+$2^{20}+N+1+16(N+1)^4(2^N+N+1)\le L_0(t)$.
 Thus this first call, shown as \texttt{W}, even has
 index zero from binary to internal size. The second
 \texttt{W} expands the arithmetic and graph syntax. Use \textsf{Pair} or \textsf{Diagram} as
@@ -3036,6 +3047,50 @@ gives $2+13+9=24$. The index is independent of
 dimensions, subdivision lengths and the number
 of coefficients. Since the size charges the magnitude
 of the last integer, this proves the lemma.
+
+A second calculation separates the number of compositions
+from the depth of iteration. Assign a pair
+$(h,c)$ by the following rules, where $h$ counts nested
+brackets. The rule for a row uses the pairs of its calls,
+including any brackets.
+\[
+\begin{array}{c|c}
+ \text{Operation} & (h,c)\\\hline
+ \texttt{W}&(0,1)\\
+ {[X]} & (h_X+1,2)\\
+ X_1\cdots X_m & (\max_i h_{X_i},\ \sum_i c_{X_i})
+\end{array}
+\]
+Every count $c$ is less than $2^{20}$. Indeed, expand calls in
+each row until reaching \texttt{W} or a bracket. There are
+at most five row expansions along any such path and at most
+nine calls per row, so $c\le 2\cdot9^5$. The exact maxima
+over the tables are $h=9$ and $c=99$. In particular
+\[
+\begin{array}{c|rrrr}
+ &\textsf{Pair}&\textsf{Diagram}&\textsf{Assemble}&\textsf{Template}\\\hline
+ h&4&9&8&9\\
+ c&52&34&10&99
+\end{array}
+\]
+
+Suppose a writing call has index at most $q$.
+The size after an operation with pair $(h,c)$ is at most
+$L_{q+h}^{\circ c}(t)$. For a row this follows by
+monotonicity and addition of the iteration counts.
+For a bracket on a body with pair $(h,c)$ put $i=q+h$.
+There are at most $t$ iterations at bracket entry, and
+$c\le t$, so $ct\le t^2\le L_0(t)\le L_{i+1}(t)$. Hence
+\[
+ L_i^{\circ(ct)}(t)
+ \le L_i^{\circ(t+L_{i+1}(t))}(t)
+ = L_{i+1}^{\circ2}(t).
+\]
+This proves the claim by induction, with no change to the
+order of calls. In particular, even a writing bound of
+index $14$ would suffice since $L_{23}^{\circ99}(t)\le L_{24}(t)$.
+The construction uses $q=2$. We use \eqref{eq:K} throughout and make no
+claim of optimality.
 \end{proof}
 
 \subsection{Degree before and after rescaling}\label{sec:format}
@@ -5343,9 +5398,9 @@ $\Sigma$ and the final union involve $D$. This proves
 \eqref{eq:rawK} by the calculation in \S\ref{sec:ledger}.
 
 \clearpage
-\section{Lists written in the proof of Lemma~\ref{lem:major}}\label{sec:writes}
+\section{Lists and iteration bounds for Lemma~\ref{lem:major}}\label{sec:writes}
 
-This appendix gives the contents of the \texttt{W} calls in
+We first list the contents of the \texttt{W} calls in
 the tables of \S\S\ref{sec:prtools} and~\ref{sec:ledger}.
 Read across each line in order, skipping calls to other
 procedures in the corresponding table. A vertical bar
@@ -5427,6 +5482,55 @@ are included in the last stages of each item.
 \writes{Density}{chart guards, value tests, derivatives, minors, density sums, real parts and imaginary parts, defaults \ws integral templates}
 \writes{Assemble}{simplex list \ws integral list \ws weighted sums, defaults, basis pairings, cell restrictions, coordinate order \ws cell budgets, cost sum}
 \writes{Template}{binary conversion \ws arithmetic and graph syntax \ws final integer}
+\endgroup
+
+\newpage
+\subsection*{Bounds on the iterations}\label{sec:looplist}
+
+Number the calls in each row from left to right, beginning at
+one. The arrow $p\to q$ identifies a bound stored by call $p$
+for the loop at call $q$. For a list, use its length. For
+example, in \textsf{Triangulate} the second call records the
+dimensions used in both passes. In \textsf{Node} the first
+call, \textsf{Prepare}, computes a fresh subdivision bound
+from the current maps. The following list covers all $47$
+brackets. A traversal can stop early or be empty.
+
+\medskip
+\begingroup
+\small\raggedright\setlength{\parskip}{3pt}
+\newcommand{\ranges}[2]{\par\noindent\hangindent=6.35em
+  \makebox[6.35em][l]{\color{ink}\sffamily\bfseries #1}#2\par}
+\newcommand{\stepbound}[4]{\textcolor{accent}{$(#1\to#2)$}\enspace#4}
+\ranges{Elim}{\stepbound{1}{2}{Variable}{prenex variables}}
+\ranges{Sample}{\stepbound{1}{2}{Elim}{nonemptiness and coordinate queries}}
+\ranges{Cells}{\stepbound{1}{2}{Project}{coordinates} \quad \stepbound{3}{4}{Elim}{sign prefixes} \quad \stepbound{5}{6}{Elim}{order and cardinality queries}}
+\ranges{Test}{\stepbound{1}{2}{Elim}{queries}}
+\ranges{Down}{\stepbound{1}{2}{Lower}{current parts}}
+\ranges{Up}{\stepbound{1}{2}{Raise}{current parts}}
+\ranges{Coordinates}{\stepbound{1}{2}{Coordinate}{slot coordinates}}
+\ranges{Triangulate}{\stepbound{2}{3}{Down}{fiber dimensions down} \quad \stepbound{2}{5}{Up}{fiber dimensions up}}
+\ranges{Basis}{\stepbound{1}{2}{Linear}{boundary matrices} \quad \stepbound{3}{4}{Linear}{basis extension matrices}}
+\ranges{Models}{\stepbound{3}{4}{Basis}{node or pair models}}
+\ranges{Subdivide}{\stepbound{1}{2}{Cone}{simplex dimensions through $j$}}
+\ranges{Order}{\stepbound{2}{3}{Cone}{simplex dimensions through $j$}}
+\ranges{Node}{\stepbound{1}{2}{Subdivide}{$4(j+1)A$ (zero for $j=0$)}}
+\ranges{Descend}{\stepbound{1}{2}{Node}{node cycles of the current column}}
+\ranges{Reduce}{\stepbound{1}{2}{Descend}{columns down} \quad \stepbound{1}{3}{Ascend}{columns up}}
+\ranges{Build}{\stepbound{2}{3}{Reduce}{basis boundaries} \quad \stepbound{4}{5}{Linear}{connecting matrices} \quad \stepbound{6}{7}{Linear}{splitting problems}}
+\ranges{Fiber}{\stepbound{3}{4}{Build}{columns up} \quad \stepbound{3}{6}{Move}{columns down}}
+\ranges{Diagram}{\stepbound{4}{5}{Triangulate}{node and map graphs} \quad \stepbound{6}{8}{Fiber}{common slot cells}}
+\ranges{Gcd}{\stepbound{1}{2}{Divide}{$1+\deg f$} \quad \stepbound{5}{6}{Divide}{coefficients of the squarefree part}}
+\ranges{Cluster}{\stepbound{1}{2}{Module}{affine division problems}}
+\ranges{Round}{\stepbound{1}{2}{Cluster}{charts active at round entry}}
+\ranges{Ramify}{\stepbound{1}{2}{Round}{$B+2$}}
+\ranges{Alter}{\stepbound{1}{2}{Discriminant}{ambient dimension} \quad \stepbound{3}{4}{Ramify}{stored nonconstant levels}}
+\ranges{Hull}{\stepbound{1}{2}{Words}{$r-1$} \quad \stepbound{7}{8}{Module}{cleared gauge systems}}
+\ranges{Cover}{\stepbound{7}{8}{Sample}{sample problems on occupied cubes}}
+\ranges{Solution}{\stepbound{1}{2}{Alter}{patches} \quad \stepbound{3}{4}{Hull}{charts} \quad \stepbound{3}{5}{Rules}{charts} \quad \stepbound{6}{7}{Sector}{sectors of sampled discs}}
+\ranges{Connection}{\stepbound{2}{3}{Image}{two cutoff problems} \quad \stepbound{6}{7}{Linear}{form and derivative reductions}}
+\ranges{Integral}{\stepbound{3}{4}{Region}{strict sign regions with guards}}
+\ranges{Assemble}{\stepbound{1}{2}{Density}{simplex occurrences} \quad \stepbound{3}{4}{Integral}{integral templates} \quad \stepbound{5}{6}{Cost}{cost formulas}}
 \endgroup
 
 \clearpage

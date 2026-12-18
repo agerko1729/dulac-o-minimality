@@ -92,14 +92,16 @@ def test_arithmetic():
         assert hierarchy_capped(i,1,1<<90)==(1<<16)
     assert hierarchy_capped(0,2,1<<90)==2**81
     assert hierarchy_capped(1,2,1<<90)==1<<90
-    assert hierarchy_capped(64,2**20+2,2**1024)==2**1024
+    assert hierarchy_capped(24,2**20+2,2**1024)==2**1024
     assert affine(1,2,3,1,1,20,2,7)==(26873856,72,8,1)
-    assert formula(6,2,2,1)==('L[64](1048582)','(L[64](1048582)+3)*(L[64](1048582)+4)**(1000**5)',2)
+    assert formula(6,2,2,1)==('L[24](1048582)','(L[24](1048582)+3)*(L[24](1048582)+4)**(1000**5)',2)
+    assert formula(*affine(1,2,3,1,1,20,2,7))[0]=='L[24](27922432)'
     assert example(5)==(259,50)
     from period_bounds import quantified
     for a,b,r in [(0,0,0),(1,1,0),(1,1,9),(2,3,100000)]:
         N=a+b+2
         f,raw,h,d=quantified(N,3,a,b,r)
+        assert f=='L[24](%d)'%(2**20+N) and raw.count(f)==2
         assert raw.endswith("**(1000**%d)"%(a+b+r+2))
         assert h=="max(%s,%d)"%(f,a+b+r) and d==3
         if not r:assert formula(N,d,a,b)==(f,raw,d)
@@ -118,4 +120,3 @@ if __name__=="__main__":
     test_cover()
     test_lattice()
     test_arithmetic()
-
