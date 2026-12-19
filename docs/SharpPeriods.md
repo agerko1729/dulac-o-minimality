@@ -82,13 +82,51 @@ Each entry of $L$ has degree at most $\ell+1+B$.
    at most a factor of four. The final equations have zero curvature
    and an exact rational map back to the original system.
 
-The degree bound controls polynomial equations with real coefficients.
-It gives no arithmetic height estimate. The proof uses moment reduction
-directly. It does not identify the resulting system with a Gauss–Manin
-connection, establish regular singularities or bound the weighted
-graph over the entire admissible locus. These are separate from
-flatness. For general period pairings the bounded passage from
-the original geometric data to tables of integrals is also needed.
+## Equations over the integers
+
+The stronger theorem
+[`Height.bounded_volume`](../papers/sharp-periods/formal/PeriodHeight/Theorem.lean)
+supplies the same certificate, including flatness and the integral
+identity, with **integer** coefficients. Put $r$ equal to the number
+of monomials of degree at most $k$ in $m$ variables. The common
+denominator and equation entries have degree at most $4^r(1+2qr)$.
+The output degree is at most $\ell+1+4^r(1+2qr)$.
+
+For $m,d,\ell\le N$ and $d>0$, the number of parameters, the number
+of states, the degrees and the absolute values of **all** the
+integer coefficients are at most
+
+$$
+L_0^{\circ 17}(2^{20}+N)\le K(N),\qquad L_0(t)=2^{(t+1)^4}.
+$$
+
+The input parameter values may be arbitrary reals. Here $N$ bounds
+the three sizes of the weighted family. The estimate concerns the
+equations in its full coefficient space.
+
+* The [universal matrix](../papers/sharp-periods/formal/PeriodHeight/Columns.lean)
+  $M$ acts on individual monomial fields and label rates. Its Gram
+  determinant is nonzero at a point of full row rank. The polynomial
+  right inverse up to that determinant is $M^t\operatorname{adj}(MM^t)$.
+* [A derivative weighted by its numerator](../papers/sharp-periods/formal/PeriodHeight/Numerator.lean)
+  and [one monomial shift](../papers/sharp-periods/formal/PeriodHeight/Shift.lean)
+  give every derivative directly in the truncation. A factor of two
+  clears the halves in the divergence law.
+* [`Height.integer_reduction`](../papers/sharp-periods/formal/PeriodHeight/Reduction.lean)
+  works for arbitrary systems with integer polynomial data of total
+  degree at most $a$ and sum of absolute coefficients at most $b$
+  per entry. The reduced system and recovery matrix have coefficient
+  sums at most $(16+r+a+b)^{7^r}$, with $r$ the number of states.
+  The [comparison with $K(N)$](../papers/sharp-periods/formal/PeriodHeight/Majorant.lean)
+  also includes the moving row and its product with the recovery matrix.
+
+## Remaining geometric steps
+
+The proofs use moment reduction directly. They do not identify
+the resulting system with a Gauss–Manin connection, establish
+regular singularities or bound the weighted graph over the entire
+admissible locus. For general period pairings the bounded passage
+from the original geometric data to tables of integrals is also needed.
 
 ## Verification
 
@@ -105,12 +143,12 @@ python scripts/check_extensions.py sharp-periods --replay
 [Export checksum](periods-export.sha256)
 
 On 19 December 2026, using Lean 4.35.0 on Windows, the audit of the
-129 companion modules checked 158 targets and 2,907 supplementary
-declarations, 71,943 including dependencies. The new modules were
+152 companion modules checked 181 targets and 3,195 supplementary
+declarations, 72,770 including dependencies. The new modules were
 built directly in import order with `autoImplicit=false` and
 `warningAsError=true`. Only `propext`, `Classical.choice` and
 `Quot.sound` were allowed. Lean's default kernel, `lean4lean`
-and Nanoda all accepted the same 589,469,506-byte export. The checks
+and Nanoda all accepted the same 599,303,360-byte export. The checks
 certify the stated propositions and their dependencies. Matching the
 formal definitions and hypotheses to the manuscript requires separate
 mathematical review.

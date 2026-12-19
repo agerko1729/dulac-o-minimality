@@ -20,6 +20,7 @@ gives the scope of each construction and the checks on the combined export.
 | Polynomial integrals on the line and a reduction of general semialgebraic integrals to weighted volumes | [PeriodVolumes](PeriodVolumes/README.md) |
 | Differentiation of actual inverse square root moments and vanishing of vertical relations | [PeriodTransport](PeriodTransport/README.md) |
 | Generic polynomial lifts, finite systems, elimination of curvature and recovery of the weighted volumes | [Differential equations and degree bounds](../../../docs/SharpPeriods.md#flat-equations-for-weighted-volumes) |
+| Integer flat equations with elementary bounds on variable counts, degrees and absolute coefficients | [BoundedClaims](PeriodHeight/Theorem.lean) · [Arithmetic estimates](../../../docs/SharpPeriods.md#equations-over-the-integers) |
 
 ## Polydisc and Legendre languages
 

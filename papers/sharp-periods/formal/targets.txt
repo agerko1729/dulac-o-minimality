@@ -156,3 +156,26 @@ SharpPeriods.Flat.Volume.dv_moment
 SharpPeriods.Flat.Volume.degree
 SharpPeriods.Flat.Volume.solution
 SharpPeriods.Flat.Volume.push_value
+SharpPeriods.Height.bounded_volume SharpPeriods.Height.BoundedClaims
+SharpPeriods.Height.integer_volume SharpPeriods.Height.Claims
+SharpPeriods.Height.integer_reduction SharpPeriods.Height.Reduction
+SharpPeriods.Height.Bound.coefficient
+SharpPeriods.Height.Bound.derivative
+SharpPeriods.Height.Entries.det
+SharpPeriods.Height.Entries.adjugate
+SharpPeriods.Height.divider_ne
+SharpPeriods.Height.nonzero
+SharpPeriods.Height.table_good
+SharpPeriods.Height.lift_equation
+SharpPeriods.Height.den_good
+SharpPeriods.Height.weighted_derivative
+SharpPeriods.Height.row_derivative
+SharpPeriods.Height.moment_row
+SharpPeriods.Height.coefficients_product
+SharpPeriods.Height.output
+SharpPeriods.Height.source
+SharpPeriods.Height.Scale.constraint
+SharpPeriods.Height.Scale.step
+SharpPeriods.Height.Scale.reduce
+SharpPeriods.Height.estimates
+SharpPeriods.Height.majorant

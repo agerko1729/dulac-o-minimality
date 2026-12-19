@@ -106,8 +106,9 @@ with a supplied primitive, and polynomial integrals on the real line.
 They also cover sharp cell decomposition, quantified branch domains
 and the index-zero obstruction for cylindrical partitions. For general
 semialgebraic integrals, Lean reduces the graph cost to a weighted
-family and constructs [flat linear differential equations](docs/SharpPeriods.md)
-for the actual integrals on a dense open locus. The global bound from
+family and constructs [flat linear differential equations over the integers](docs/SharpPeriods.md#equations-over-the-integers)
+for that family on a dense open locus. The degrees and coefficient
+sizes in the equations have elementary bounds. The global bound from
 arbitrary period data required by Theorem 1.1 remains open.
 
 ## Builds, sources and licenses
