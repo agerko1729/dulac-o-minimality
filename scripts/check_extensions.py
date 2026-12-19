@@ -14,7 +14,7 @@ ENTRIES = {
     "speissegger": "Extensions",
     "kneser": "KneserComparison",
     "periods": "SharpPeriods",
-    "sharp-periods": "PeriodFiltration",
+    "sharp-periods": "PeriodResults",
     "sharp-ln": "PfaffianCharge",
     "pfaffian": "SharpPfaffian",
 }

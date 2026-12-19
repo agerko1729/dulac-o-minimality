@@ -10,6 +10,19 @@ algebraic periods remains outside the formalization.
 
 ## What to check first
 
+[`PeriodResults`](PeriodResults.lean) imports every result in this
+supplement. The [verification record](../../../docs/SharpPeriods.md)
+gives the scope of each construction and the checks on the combined export.
+
+| Additional result | Proof guide |
+| --- | --- |
+| Quantified domains, transported zero-forms and exact relative one-forms | [PeriodDomains](PeriodDomains/README.md) |
+| Polynomial integrals on the line and a reduction of general semialgebraic integrals to weighted volumes | [PeriodVolumes](PeriodVolumes/README.md) |
+| Differentiation of actual inverse square root moments and vanishing of vertical relations | [PeriodTransport](PeriodTransport/README.md) |
+| Generic polynomial lifts, finite systems, elimination of curvature and recovery of the weighted volumes | [Differential equations and degree bounds](../../../docs/SharpPeriods.md#flat-equations-for-weighted-volumes) |
+
+## Polydisc and Legendre languages
+
 The root library [SharpPeriods](../../../SharpPeriods.lean) uses Mathlib.
 This directory adds the results that use the root SharpLN library.
 The two joint theorems in [`PeriodFiltration`](PeriodFiltration.lean)
@@ -149,9 +162,10 @@ partitions from a cylindrical sign refinement.
 The Lean proofs do not establish the general passage from algebraic
 families, de Rham forms and transported cycles to bounded cellwise
 presentations. In particular, they do not establish the
-[upper bound on the construction budget](../paper.tex#L2539), the
-general quantified-domain construction, or the required generator
-bound for the period reduct of Theorem 1.1. The
+[upper bound on the construction budget](../paper.tex#L2539) or the
+required generator bound for the period reduct of Theorem 1.1. The
+[quantified-domain proof](PeriodDomains/README.md) applies once the
+basis evaluations on the slot cells have the requisite bounds. The
 [arithmetic checks](../checks/) do not supply these geometric proofs.
 
 ## Rebuild and replay

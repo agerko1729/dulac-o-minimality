@@ -17,7 +17,7 @@ The linked statements specify the hypotheses and scope of each proof.
 | [Correspondence maps and almost regular germs](papers/speissegger/speissegger-arxiv.pdf) | [Guide](papers/speissegger/README.md) | [Original checks](papers/speissegger/verification.txt) · [Joint stratification, progression and semialgebraic sections](papers/speissegger/formal/ExtensionsQuestion.lean) |
 | [Kneser’s tetration](papers/kneser/paper.pdf) | [Guide](papers/kneser/README.md) | [Main theorem](papers/kneser/lean/PROOF.md) · [Comparison with the original construction](papers/kneser/formal/README.md) |
 | [Log-Noetherian and Pfaffian structures](papers/sharp-ln/paper.pdf) | [Guide](papers/sharp-ln/README.md) | [Pfaffian Theorem 1.1](docs/SharpPfaffian.md) · [LN-exponential Theorem 1.2](docs/SharpLN.md) |
-| [Algebraic period functions](papers/sharp-periods/paper.pdf) | [Guide](papers/sharp-periods/README.md) | [Polydisc expressions, Legendre periods and the partition lower bound](papers/sharp-periods/formal/README.md) |
+| [Algebraic period functions](papers/sharp-periods/paper.pdf) | [Guide](papers/sharp-periods/README.md) | [Verified period families, integral reductions and flat equations](papers/sharp-periods/formal/README.md) |
 
 ## Dulac maps and first returns
 
@@ -101,11 +101,14 @@ the differential form, the coefficient map and the branch domain.
 The optimal graph bound remains open.
 
 **Lean verification is partial.** The [period proofs](papers/sharp-periods/formal/README.md)
-give sharp cell decomposition for polydisc expressions, Legendre ovals
-and semialgebraic Legendre families in their respective languages. They
-also give the index-zero obstruction for cylindrical partitions. The
-general reduction of algebraic period data to these expressions remains
-unproved.
+cover Legendre periods, transported zero-forms, exact relative one-forms
+with a supplied primitive, and polynomial integrals on the real line.
+They also cover sharp cell decomposition, quantified branch domains
+and the index-zero obstruction for cylindrical partitions. For general
+semialgebraic integrals, Lean reduces the graph cost to a weighted
+family and constructs [flat linear differential equations](docs/SharpPeriods.md)
+for the actual integrals on a dense open locus. The global bound from
+arbitrary period data required by Theorem 1.1 remains open.
 
 ## Builds, sources and licenses
 

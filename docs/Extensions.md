@@ -13,7 +13,7 @@ and their verification records intact.
 | Kneser, §9 | Identification of the translated logarithmic cells, normalized Abel coordinate and inverse with the released function | [Identification](../papers/kneser/formal/KneserHistoryQuestion.lean) · [Proof guide](../papers/kneser/formal/README.md) |
 | LN and Pfaffian structures, Theorem 1.1 | Sharp cell decomposition and component bounds for analytic Pfaffian extensions with simultaneous original charges | [OriginalClaims](../SharpPfaffian/Pfaffian/Original.lean) · [Proof guide and verification](SharpPfaffian.md) |
 | LN and Pfaffian structures, §11.6 | Scalar intersection bound from the full rule graph and failure of a uniform bound from a fixed local restriction | [Charged intersections](../papers/sharp-ln/formal/ChargedCrossings.lean) · [ChargeObstruction](../papers/sharp-ln/formal/PfaffianCharge.lean) |
-| Algebraic periods, §§2 and 4 | Sharpness and cell decomposition for polydisc expressions and Legendre families, explicit integral and graph bound, and a lower bound for cylindrical partitions | [Boxes.Claims and CellClaims](../papers/sharp-periods/formal/PeriodFiltration.lean) · [Proof guide](../papers/sharp-periods/formal/README.md) |
+| Algebraic periods, §§2, 4 and 5 | Special period families, quantified domains, sharp cell decomposition, integral reductions and flat equations for weighted volumes | [Entry](../papers/sharp-periods/formal/PeriodResults.lean) · [Proof guide](../papers/sharp-periods/formal/README.md) · [Verification](SharpPeriods.md) |
 
 **Theorem 1.1 of the period paper remains open in Lean.** The missing
 part is the reduction of general period data to analytic expressions
@@ -61,8 +61,11 @@ stops the command. Omit `--replay` to skip the export and kernel replay.
 
 ## Initial verification at `dd852f7`
 
-The [Pfaffian audit](SharpPfaffian.md#verification) records the
-subsequent check of Theorem 1.1.
+The [Pfaffian audit](SharpPfaffian.md#verification) and the
+[period audit](SharpPeriods.md#verification) record the subsequent checks.
+The `sharp-periods` entry in the original checksum list below applies to
+the smaller export at `dd852f7`. Use the
+[current period checksum](periods-export.sha256) for the expanded target list.
 
 The check on Windows used Lean 4.35.0 and the root dependencies at
 `8627cd3`. The root `SharpPeriods` and Kneser commands above ran through
