@@ -491,3 +491,42 @@ SharpPeriods.Bridge.log_bound
 SharpPeriods.Bridge.volumes_verified SharpPeriods.Bridge.VolumeClaims
 SharpPeriods.Bridge.integrals_verified SharpPeriods.Bridge.IntegralClaims
 SharpPeriods.Triangulating.sharp_verified SharpPeriods.Triangulating.SharpClaims
+SharpPeriods.Alteration.Gaps.bounded_atlas
+SharpPeriods.Alteration.Gaps.verified SharpPeriods.Alteration.Gaps.Claims
+SharpPeriods.Hermann.model_within
+SharpPeriods.Hermann.window_pr
+SharpPeriods.Alteration.Projective.Window.local_bounded
+SharpPeriods.Alteration.Projective.Window.shaped
+SharpPeriods.Packing.shaped_of_nil
+SharpPeriods.Packing.projective_of_nil
+SharpPeriods.Counts.upper_mono
+SharpPeriods.Counts.upper_pr
+SharpPeriods.Counts.model_weighted
+SharpPeriods.Counts.model_full
+SharpPeriods.Counts.model_integral
+SharpPeriods.Counts.volume_configuration
+SharpPeriods.Counts.scale_integral
+SharpPeriods.Counts.verified SharpPeriods.Counts.Claims
+SharpPeriods.Logic.Says.at_scale
+SharpPeriods.Logic.logarithmic_eq
+SharpPeriods.Witness.formula
+SharpPeriods.Witness.effective_cover
+SharpPeriods.Witness.scale_verified
+SharpPeriods.Witness.integrals_verified
+SharpPeriods.Witness.period_integrals
+SharpPeriods.Witness.weighted_verified
+SharpPeriods.Witness.verified SharpPeriods.Witness.Claims
+SharpPeriods.Templates.verified SharpPeriods.Templates.Claims
+SharpPeriods.Templates.tree_verified SharpPeriods.Templates.TreeClaims
+SharpPeriods.Stokes.simplex_stokes
+SharpPeriods.Stokes.tame_kernel
+SharpPeriods.Stokes.tame_represents
+SharpPeriods.Stokes.integration_pairing
+SharpPeriods.Stokes.periods_verified SharpPeriods.Stokes.Claims
+SharpPeriods.Stokes.sharp_verified SharpPeriods.Stokes.SharpClaims
+SharpPeriods.Elementary.hardt_verified SharpPeriods.Elementary.HardtClaims
+SharpPeriods.Elementary.guarded_models
+SharpPeriods.Elementary.slot_models
+SharpPeriods.Elementary.bound
+SharpPeriods.Elementary.price
+SharpPeriods.Elementary.verified SharpPeriods.Elementary.Claims

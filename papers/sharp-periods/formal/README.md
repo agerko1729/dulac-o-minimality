@@ -15,6 +15,8 @@ supplement. The [verification record](../../../docs/SharpPeriods.md)
 gives the scope of each construction and the checks on the combined export.
 
 | Additional result | Proof guide |
+| The numerical bounds for integral graphs, convergence and zero sets | [Witness.verified](PeriodWitness/Theorem.lean) · [Templates.tree_verified](PeriodTemplates/Tree.lean) |
+| The numerical bounds for transported periods from closed relative forms | [Stokes.sharp_verified](PeriodIntegration.lean) · [Stokes on singular chains](PeriodStokes/README.md) · [Elementary Hardt bound](PeriodElementary/README.md) |
 | A common uniform bound for semialgebraic integral graphs and absolute convergence in arbitrary dimension | [IntegralClaims](PeriodIntegral.lean) |
 | A sharp filtration for embedded pairs with compatible transported integration pairings | [SharpClaims](PeriodPairing.lean) · [Uniform Hardt triviality](PeriodTriangulation/README.md) |
 | Regular singularities and quasi-unipotence from arithmetic nilpotence | [Transverse equations](PeriodKatz/README.md) · [Specialization and rationality](PeriodSplit/README.md) |
@@ -168,14 +170,12 @@ the required common partition and gives no lower bound on optimal
 period graph costs. `partition_exists` supplies finite compatible
 partitions from a cylindrical sign refinement.
 
-The Lean proofs do not establish the general passage from algebraic
-families, de Rham forms and transported cycles to bounded cellwise
-presentations. In particular, they do not establish the
-[upper bound on the construction budget](../paper.tex#L2539) or the
-required generator bound for the period reduct of Theorem 1.1. The
-[quantified-domain proof](PeriodDomains/README.md) applies once the
-basis evaluations on the slot cells have the requisite bounds. The
-[arithmetic checks](../checks/) do not supply these geometric proofs.
+The [numerical proof](../../../docs/SharpPeriods.md#the-explicit-bound)
+supplies the manuscript’s graph bounds for semialgebraic integrals and
+for relative pairings with bounded ambient coefficient graphs.
+Deriving those costs from the original algebraic charts and diagrams,
+and identifying the period reduct in Theorem 1.1, remain open.
+The proof uses its own iteration counts for the bound on graph costs.
 
 ## Rebuild and replay
 

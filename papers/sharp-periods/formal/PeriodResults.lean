@@ -22,6 +22,15 @@ public import PeriodTriangulation
 public import PeriodPacking
 public import PeriodIntegral
 public import PeriodPairing
+public import PeriodCounts
+public import PeriodLogic
+public import PeriodWitness
+public import PeriodGaps
+public import PeriodGauges
+public import PeriodTemplates
+public import PeriodStokes
+public import PeriodElementary
+public import PeriodIntegration
 
 /-!
 # Lean results for the algebraic periods manuscript

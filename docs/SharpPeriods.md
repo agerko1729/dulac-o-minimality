@@ -6,9 +6,10 @@ remains open for general algebraic periods. All names below are relative to
 also covers the polydisc and Legendre languages and the lower bound on
 cylindrical partitions.
 
-Lean proves a [uniform graph bound for semialgebraic integrals](#semialgebraic-integrals-in-arbitrary-dimension)
+Lean proves an [explicit graph bound for semialgebraic integrals](#semialgebraic-integrals-in-arbitrary-dimension)
 and a [common sharp filtration for transported pairings](#transported-integration-pairings).
-The remaining steps concern the numerical bound and the geometric inputs.
+Both proofs reach the paper’s $K(N)$ on the inputs described below.
+The remaining steps concern algebraic presentations and the exact period reduct.
 
 ## Examples and reductions
 
@@ -221,39 +222,72 @@ of the actual local monodromy and yield a logarithmic cover of the
 whole principal open. Horizontality of the moments, graph closure and
 the volume reduction finish the integral proof.
 
+### The explicit bound
+
+Write $U_j(N)=L_0^{\circ j}(2^{20}+N)$. The previous existence
+argument can now be made effective.
+
+1. [Integer polynomial root gaps](../papers/sharp-periods/formal/PeriodGaps.lean)
+   bound the projection and lifting charts. A
+   [Hermann bound](../papers/sharp-periods/formal/PeriodGauges/WindowBound.lean)
+   bounds the rational gauge degrees. The
+   [combined count](../papers/sharp-periods/formal/PeriodCounts.lean)
+   places the discrete data within $U_{100}(N)$.
+2. [The cover condition](../papers/sharp-periods/formal/PeriodWitness/Formula.lean)
+   is a real sign formula with one free scale. Its quantified variables
+   include the coefficients of the local charts and gauges. The
+   [integer cutoff](../papers/sharp-periods/formal/PeriodLogic/Cutoff.lean)
+   replaces the compactness witness and gives a scale within $U_{119}(N)$.
+3. [`Witness.verified`](../papers/sharp-periods/formal/PeriodWitness/Theorem.lean)
+   gives $U_{223}$ for the dense weighted graph, $U_{225}$ on the
+   full admissible locus and $U_{252}$ for general integral graphs
+   and absolute convergence, with the variable and test caps above.
+4. [`Templates.tree_verified`](../papers/sharp-periods/formal/PeriodTemplates/Tree.lean)
+   takes a syntax-tree description of the integrand graph and an
+   independently charged parameter-and-slot relation. For the integral
+   graph and convergence locus it gives the paper’s $K(N)$, the
+   analytic degree $(K(N)+3)(D+K(N)+2)^{1000^{b+a+2}}$ and degree $D$
+   in one effective sharp filtration of the integral language.
+   [`Templates.verified`](../papers/sharp-periods/formal/PeriodTemplates/Theorem.lean)
+   also gives the smaller $U_{255}$ and allows quantified cuts.
+   The sharp filtration supplies effective cell decomposition and
+   polynomial bounds for the connected components of zero sets.
+
 ## Transported integration pairings
 
-[Triangulating.sharp_verified](../papers/sharp-periods/formal/PeriodPairing.lean)
-applies to relative pairings on embedded semialgebraic pairs with tame
-simplex densities. It requires agreement of the pairing with integration
-on those chains and transport of the chosen class along paths.
-It constructs a common sharp filtration and bounds graph degrees in
-$\Psi$ by $(A+3)(D+A+2)^{1000^{b+a+r+2}}$, where $A$ depends only
-on geometric size and $r$ counts temporary quantified coordinates.
-For unquantified cuts the graph charge in the new filtration has
-the original degree $D$.
+[`Stokes.sharp_verified`](../papers/sharp-periods/formal/PeriodIntegration.lean)
+proves the numerical period bounds with either $K(N)$ or $U_{498}(N)$.
+Here $N$ bounds the dimension, ambient arity and sign descriptions of
+the embedded pair, the validity guard and the coefficient graphs.
+Both results allow flat classes and path-independent scalar branches.
 
-The [Hardt triviality and triangulation proofs](../papers/sharp-periods/formal/PeriodTriangulation/README.md)
-supply the compatible triangulations used in the
-[cycle comparison](../papers/sharp-periods/formal/PeriodCycles/README.md).
-They allow unbounded fibers, simultaneous distinguished subsets and
-empty fibers. Triangulation and spanning data are no longer required
-as inputs to the embedded-pair theorem.
+* For [`Stokes.Given`](../papers/sharp-periods/formal/PeriodStokes/Periods.lean)
+  the input consists of ambient forms locally $C^1$ along the pertinent
+  loci. The relative differential identities are tested on analytic
+  germs there. [Stokes’ theorem](../papers/sharp-periods/formal/PeriodStokes/README.md)
+  and comparison of tame and ordinary relative singular homology
+  construct the unique integration pairing.
+* For [`Triangulating.Embedded`](../papers/sharp-periods/formal/PeriodTriangulation/Input.lean)
+  a specified pairing must agree with the integrals on tame chains.
+  This version needs continuity along the fibers and does not require
+  ambient differentiability of the forms.
+
+[Quantitative Hardt triviality](../papers/sharp-periods/formal/PeriodElementary/README.md)
+supplies simultaneous triangulations, even for unbounded or empty
+fibers. The [cycle comparison](../papers/sharp-periods/formal/PeriodCycles/README.md)
+uses finite representatives with unrestricted complex coefficients.
+The graph degree in $\Psi$ is at most $(A+3)(D+A+2)^{1000^{b+a+r+2}}$,
+where $A$ is the chosen format and $r$ counts quantified coordinates.
+The degree in the sharp filtration is $D$.
 
 ## Remaining steps
 
-The uniform scale above is chosen by compactness. It does not yet give
-the paper's prescribed numerical $K(N)$. The
-[packing theorem](../papers/sharp-periods/formal/PeriodPacking/README.md)
-bounds the cost given uniform sizes and inverse estimates.
-[Integer quantifier elimination](../papers/sharp-periods/formal/PeriodElimination/Uncounted.lean)
-gives a cutoff for a formula in one free real coordinate using ten
-iterations of $L_0$. Applying these estimates to the entire family
-of logarithmic charts is a separate step.
-
-The general period theorem also requires deriving the integration
-pairing and the complexity of the embedded data from the original
-algebraic pairs, de Rham forms and diagrams.
+The direct period theorem above charges ambient coefficient graphs.
+The manuscript starts from lists of chart maps and de Rham forms or a
+finite diagram with a cocycle. Deriving the same size bounds from those
+inputs and identifying the sharp language with the algebraic period
+reduct are still open. In particular, the result for semialgebraic
+integrals uses the language generated by those integrals.
 
 ## Verification
 
@@ -270,12 +304,12 @@ python scripts/check_extensions.py sharp-periods --replay
 [Export checksum](periods-export.sha256)
 
 On 19 December 2026, using Lean 4.35.0 on Windows, the audit of the
-578 companion modules checked 493 targets and 14,302 supplementary
-declarations, 109,352 including dependencies. The new modules were
+710 companion modules checked 532 targets and 16,850 supplementary
+declarations, 112,990 including dependencies. The new modules were
 built directly in import order with `autoImplicit=false` and
 `warningAsError=true`. Only `propext`, `Classical.choice` and
 `Quot.sound` were allowed. Lean's default kernel, `lean4lean`
-and Nanoda all accepted the same 970,158,492-byte export. The checks
+and Nanoda all accepted the same 1,017,560,388-byte export. The checks
 certify the stated propositions and their dependencies. Matching the
 formal definitions and hypotheses to the manuscript requires separate
 mathematical review.

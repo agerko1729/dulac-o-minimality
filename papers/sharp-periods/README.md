@@ -6,7 +6,7 @@ This research draft addresses [Dmitry Novikov’s question about periods](https:
 
 The [Lean supplement](formal/README.md) proves sharp cell decomposition in the polydisc and Legendre languages, a stronger bound in Proposition 2.3 and the cylindrical partition lower bound. It proves graph and zero bounds for transported zero-forms and exact relative one-forms with a supplied primitive, as well as a uniform sharp bound for integrals of univariate polynomials over quantified semialgebraic families.
 
-The [verification record](../../docs/SharpPeriods.md) gives the latest results and open steps. Lean proves uniform graph bounds for semialgebraic integrals in any dimension and for the universal weighted volume over its full admissible coefficient locus. The proof deduces regular singularities and rational exponents from nilpotence modulo primes. A uniform triangulation of semialgebraic families gives a common sharp filtration for transported pairings that agree with integration on tame simplices. The numerical bound and the construction from general algebraic period data in Theorem 1.1 remain open.
+The [verification record](../../docs/SharpPeriods.md) gives the exact hypotheses. Lean proves the numerical format and degree bounds of Theorem 1.1 for semialgebraic integrals and their absolute-convergence loci in arbitrary dimension. It constructs the integration pairing on ordinary relative homology by Stokes’ theorem and proves the numerical bounds for transported periods from ambient coefficient graphs. Deriving the bounds from algebraic chart and diagram descriptions and identifying the algebraic period reduct remain open.
 
 ## Reading the paper
 
