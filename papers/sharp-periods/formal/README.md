@@ -11,7 +11,7 @@ algebraic periods remains outside the formalization.
 ## What to check first
 
 The root library [SharpPeriods](../../../SharpPeriods.lean) uses Mathlib.
-This directory adds the results that use the separate SharpLN proof.
+This directory adds the results that use the root SharpLN library.
 The two joint theorems in [`PeriodFiltration`](PeriodFiltration.lean)
 take no hypotheses. `SharpPeriods.Boxes.verified` proves `Boxes.Claims`,
 and `SharpPeriods.Boxes.cells_verified` proves `Boxes.CellClaims`.
@@ -36,7 +36,7 @@ of coefficients for the bound $(D+2)^{e(F)}$.
 
 `Boxes.Claims` additionally gives **one ambient LN-exponential filtration**
 retaining all three types of costs. Its
-[`SharpFiltration` fields](https://github.com/agerko1729/o-minimality/blob/fda4407556d02f19a08ecd7e69783d25ca8f55a1/SharpLN/SharpStatement.lean)
+[`SharpFiltration` fields](../../../SharpLN/SharpStatement.lean)
 include effective sharp cylindrical cell decomposition.
 
 ## Decomposition inside each language
@@ -112,7 +112,7 @@ derivative rules. [`Tuple.test_cost`](PeriodTests.lean) enforces equality
 of all output coordinates with one quadratic sum of squares.
 
 [`regraded_filtration`](PeriodFiltration.lean) applies the
-[SharpLN theorem](https://github.com/agerko1729/o-minimality/blob/fda4407556d02f19a08ecd7e69783d25ca8f55a1/SharpLN/MainTheorem.lean)
+[SharpLN theorem](../../../SharpLN/MainTheorem.lean)
 and changes the degree scale by $(3D)^{q(F)}$, with
 $q(F)=4(F+3)(1000^{F+2}+2)$. Degree zero stays zero. Superadditivity
 allows a single change of scale for the entire expression, including
@@ -165,11 +165,8 @@ python scripts/check_extensions.py periods --replay
 python scripts/check_extensions.py sharp-periods --replay
 ~~~
 
-The second command requires Git commit
-`fda4407556d02f19a08ecd7e69783d25ca8f55a1`. If necessary, fetch it with
-`git fetch origin fda4407556d02f19a08ecd7e69783d25ca8f55a1`.
-The [script](../../../scripts/check_extensions.py) reads and checks
-the SharpLN sources from that revision without switching branches.
+The [script](../../../scripts/check_extensions.py) builds the second
+group against the SharpLN sources in the same checkout.
 The [audit](../../../scripts/AuditAdditions.lean) checks module coverage,
 the target declarations and transitive axiom dependencies. The replay
 checks the [root targets](../../../docs/period-targets.txt) and

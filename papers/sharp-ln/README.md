@@ -2,7 +2,7 @@
 
 [Read the manuscript (PDF)](paper.pdf) · [Standalone LaTeX](paper.tex) · [Adversarial review](REVIEW.md) · [Example checks](checks/)
 
-This AI-assisted research draft, dated 18 December 2026, has received no independent peer review. The [pinned Lean proof from PR #2](https://github.com/agerko1729/o-minimality/blob/fda4407556d02f19a08ecd7e69783d25ca8f55a1/docs/SharpLN.md) proves Theorem 1.2 and Corollary 1.3. **Theorem 1.1 for the general Pfaffian extension remains outside Lean.** No human byline has been assigned.
+This AI-assisted research draft, dated 18 December 2026, has received no independent peer review. The [SharpLN library](../../docs/SharpLN.md) proves Theorem 1.2 and Corollary 1.3. **Theorem 1.1 for the general Pfaffian extension remains outside Lean.** No human byline has been assigned.
 
 ## Scalar equations in Lean
 

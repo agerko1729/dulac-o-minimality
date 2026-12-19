@@ -75,7 +75,7 @@ mathematical and formal contributions and the use of OpenAI Codex.
 
 OpenAI Codex developed the [supplementary Lean proofs and checks](docs/Extensions.md)
 using the papers and earlier formalizations in this repository. The sharp
-filtration results build on the [SharpLN proof and its source notes](https://github.com/agerko1729/o-minimality/blob/fda4407556d02f19a08ecd7e69783d25ca8f55a1/docs/SharpLN.md).
+filtration results build on the [SharpLN proof and its source notes](docs/SharpLN.md).
 The [Kneser comparison](papers/kneser/formal/README.md) uses the geometric
 coordinate from the separate proof project.
 
@@ -85,3 +85,7 @@ coordinate from the separate proof project.
 - [Apache 2.0](Wilkie/LICENSE) covers `Wilkie/` and `Wilkie.lean`.
 - [Apache 2.0](papers/kneser/lean/LICENSE) covers the separate proof project under `papers/kneser/lean/`.
 - External packages retain their own licenses. The software licenses do not grant a license to the paper or to other cited publications.
+
+## Log-Noetherian exponential project
+
+The separate [research draft](papers/sharp-ln/README.md) and [Lean development](docs/SharpLN.md) are AI-assisted. The latter builds on Mathlib and uses Binyamini's LN presentation formats and the sharp rules of Binyamini, Novikov and Zak. The [proof guide](docs/SharpLN.md#sources) cites mathematical sources and records which claims remain open. [SharpLNAudit.lean](SharpLNAudit.lean) adapts the private-dependency traversal in [Audit.lean](Audit.lean), originating in Alex Gerko's [Hilbert16 audit](https://github.com/agerko1729/hilbert-16-uniform/blob/b415e7ba0ec3fc30b65fb2a4bc1564c7a0f9f2b2/scripts/Audit.lean) under 0BSD.

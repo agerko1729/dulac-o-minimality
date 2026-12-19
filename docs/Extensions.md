@@ -18,7 +18,8 @@ and their verification records intact.
 Theorem 1.1 for general triangular Pfaffian extensions. For Theorem 1.1
 of the period paper, the reduction of general period data to expressions
 with the specified complexity remains to be proved. The LN-exponential
-theorem used in both supplements is a [previously completed proof](https://github.com/agerko1729/o-minimality/blob/fda4407556d02f19a08ecd7e69783d25ca8f55a1/docs/SharpLN.md).
+theorem used in both supplements is the
+[SharpLN result](SharpLN.md) included in the root Lake project.
 
 ## Rebuild and replay
 
@@ -30,27 +31,18 @@ The first build may take substantial time and disk space.
 lake exe cache get
 lake build
 lake env lean Audit.lean
-python scripts/check_extensions.py periods --replay
-python scripts/check_extensions.py kneser --replay
-python scripts/check_extensions.py speissegger --replay
+lake env lean SharpLNAudit.lean
+python scripts/check_extensions.py all --replay
 ```
 
-For the two groups that use SharpLN, the Git object below must be present.
-If necessary, fetch it from this repository's remote. No branch switch or
-merge is needed.
-
-```sh
-git fetch origin fda4407556d02f19a08ecd7e69783d25ca8f55a1
-python scripts/check_extensions.py sharp-ln --replay
-python scripts/check_extensions.py sharp-periods --replay
-```
+To check just one group, replace `all` with `periods`, `kneser`,
+`speissegger`, `sharp-ln` or `sharp-periods`.
 
 The [build script](../scripts/check_extensions.py) generates group-specific
 Lake configurations in `.lake/`. It extracts the Speissegger sources
-from the checked archive and the SharpLN sources from the exact Git
-revision. It compares the extracted Lean files byte for byte on reuse.
-The root Dulac and Wilkie sources, toolchain and dependency manifest
-match the versions used by both source projects.
+from the checked archive and compares the extracted Lean files byte for
+byte on reuse. SharpLN is available in the checkout. Its original sources
+were merged from `fda4407` and use the root toolchain and dependency manifest.
 
 Each command builds the entry module and runs the
 [dependency audit](../scripts/AuditAdditions.lean). The audit requires

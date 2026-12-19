@@ -11,8 +11,9 @@ lake build
 lake env lean Audit.lean
 ```
 
-The default build now also includes `SharpPeriods`. The audit above and
-the release record below concern `DulacOmin` and `Wilkie`. See the
+The default build also includes `SharpLN` and `SharpPeriods`. Run
+`lake env lean SharpLNAudit.lean` for the [LN-exponential proof](SharpLN.md).
+The audit above and the release record below concern `DulacOmin` and `Wilkie`. See the
 [supplementary checks](Extensions.md) for the period audit and the other
 proofs, including the new analytic proof of Theorem 8.2.
 

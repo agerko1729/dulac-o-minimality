@@ -1,18 +1,14 @@
 """Build and audit the additional Lean results. Run with Python 3.11 or later."""
 import argparse
 import hashlib
-import io
 import json
 import os
 from pathlib import Path
-import re
 import subprocess
 import sys
-import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = Path(".lake")
-SHARP_REV = "fda4407556d02f19a08ecd7e69783d25ca8f55a1"
 SPEISSEGGER_SHA = "25651a1e1de1d5f90e4c414c114883da68eda1642846e8b1b6352adf052b6971"
 ENTRIES = {
     "speissegger": "Extensions",
@@ -43,24 +39,6 @@ def speissegger(anc):
     return dest / "lean"
 
 
-def sharp_ln():
-    # Read the exact proof revision without switching branches or updating the manifest.
-    cmd = ["git", "archive", "--format=zip", SHARP_REV, "SharpLN.lean", "SharpLN"]
-    try:
-        raw = subprocess.check_output(cmd)
-    except subprocess.CalledProcessError:
-        raise SystemExit(f"Missing SharpLN revision. Run git fetch origin {SHARP_REV}.")
-    dest = CACHE / "sharp"
-    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
-        files = {n: archive.read(n) for n in archive.namelist() if n.endswith(".lean")}
-        if not files or not all(re.fullmatch(r"SharpLN(?:/[\w]+)*\.lean", n) for n in files):
-            raise SystemExit("Unexpected SharpLN archive layout")
-        if not dest.exists():
-            archive.extractall(dest, files)
-    check_sources(dest, files)
-    return dest
-
-
 def library(name, src, roots, strict=True):
     # Ancillary files have flat module names. Give Lake their exact roots.
     flags = "leanOptions = { autoImplicit = false, warningAsError = true }\n" if strict else ""
@@ -85,8 +63,6 @@ def setup(group):
     elif group == "kneser":
         for name in ("Short", "AbelFormalization"):
             config += library(name, paper / "lean", [name], strict=False)
-    elif group in ("sharp-ln", "sharp-periods"):
-        config += library("SharpLN", sharp_ln(), ["SharpLN"], strict=False)
     config += flat("Supplement", src)
     cfg = CACHE / f"{group}.toml"
     cfg.write_text(config, encoding="utf-8")
@@ -140,9 +116,10 @@ def check(group, replay):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("group", choices=ENTRIES)
+    parser.add_argument("group", choices=[*ENTRIES, "all"])
     parser.add_argument("--replay", action="store_true", help="Export targets and run leanchecker")
     args = parser.parse_args()
     os.chdir(ROOT)
     CACHE.mkdir(exist_ok=True)
-    check(args.group, args.replay)
+    for group in (ENTRIES if args.group == "all" else [args.group]):
+        check(group, args.replay)

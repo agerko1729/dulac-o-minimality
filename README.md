@@ -7,12 +7,16 @@ complexity of a defining formula bound the number of connected components?
 
 ## Papers and proof status
 
+The first three papers have Lean proofs of their main statements. The two
+sharp o-minimality papers have partial coverage. The linked statements
+specify the hypotheses and the scope of each result.
+
 | Paper (PDF) | Manuscript on GitHub | Lean verification |
 | --- | --- | --- |
 | [Dulac maps and first returns](papers/dulac/paper.pdf) | [Guide](papers/dulac/README.md) | [Theorems 1.1 and 1.2](docs/Verification.md) · [Theorem 8.2 without resolution](papers/speissegger/formal/SaddleCheck.lean) |
 | [Correspondence maps and almost regular germs](papers/speissegger/speissegger-arxiv.pdf) | [Guide](papers/speissegger/README.md) | [Original checks](papers/speissegger/verification.txt) · [Joint stratification, progression and semialgebraic sections](papers/speissegger/formal/ExtensionsQuestion.lean) |
 | [Kneser’s tetration](papers/kneser/paper.pdf) | [Guide](papers/kneser/README.md) | [Main theorem](papers/kneser/lean/PROOF.md) · [Comparison with the original construction](papers/kneser/formal/README.md) |
-| [Log-Noetherian and Pfaffian structures](papers/sharp-ln/paper.pdf) | [Guide](papers/sharp-ln/README.md) | [Theorem 1.2 on the pinned proof branch](https://github.com/agerko1729/o-minimality/blob/fda4407556d02f19a08ecd7e69783d25ca8f55a1/docs/SharpLN.md) · [§11.6 cost obstruction](papers/sharp-ln/formal/PfaffianCharge.lean) |
+| [Log-Noetherian and Pfaffian structures](papers/sharp-ln/paper.pdf) | [Guide](papers/sharp-ln/README.md) | [LN-exponential Theorem 1.2](docs/SharpLN.md) · [Scalar Pfaffian bounds](papers/sharp-ln/README.md#scalar-equations-in-lean) |
 | [Algebraic period functions](papers/sharp-periods/paper.pdf) | [Guide](papers/sharp-periods/README.md) | [Polydisc expressions, Legendre periods and the partition lower bound](papers/sharp-periods/formal/README.md) |
 
 ## Dulac maps and first returns
@@ -69,7 +73,7 @@ connects the normalized logarithmic construction in §9 to this function.
 
 ## Sharp o-minimality for log-Noetherian and Pfaffian structures
 
-[PDF](papers/sharp-ln/paper.pdf) · [LaTeX](papers/sharp-ln/paper.tex) · [Review and examples](papers/sharp-ln/README.md) · [LN proof branch](https://github.com/agerko1729/o-minimality/pull/2)
+[PDF](papers/sharp-ln/paper.pdf) · [LaTeX](papers/sharp-ln/paper.tex) · [Review and examples](papers/sharp-ln/README.md) · [LN proof and audit](docs/SharpLN.md)
 
 This draft proposes effective sharp o-minimality and cell decomposition for
 log-Noetherian functions with unrestricted exponential and for the Pfaffian
@@ -77,7 +81,7 @@ extensions specified in the paper. At fixed format $F$, the proposed bound
 on the number of connected components is polynomial in the degree $D$,
 with a primitive recursive exponent depending on $F$.
 
-The pinned SharpLN revision proves **Theorem 1.2** for LN graphs and
+The [SharpLN library](SharpLN/MainTheorem.lean) proves **Theorem 1.2** for LN graphs and
 exponentiation. The [scalar results](papers/sharp-ln/README.md#scalar-equations-in-lean)
 bound intersections with polynomial graphs from the cost of the rule.
 Charging only a local restriction cannot uniformly bound the full rule
@@ -103,8 +107,8 @@ unproved.
 
 ## Builds, sources and licenses
 
-The [root Lake project](docs/Verification.md) builds the original Dulac
-and the independent Legendre and partition proofs. The
+The [root Lake project](docs/Verification.md) builds the Dulac,
+LN-exponential, Legendre and partition proofs. The
 [supplementary checks](docs/Extensions.md) build and audit the additional
 results for each paper.
 [Kneser’s proof](papers/kneser/README.md#rebuild-and-verify) and
