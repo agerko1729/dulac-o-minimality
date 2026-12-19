@@ -6,7 +6,7 @@ for Legendre ovals have Lean proofs. The bounds cover Legendre families
 with arbitrarily many real parameters and semialgebraic branch restrictions.
 Each of the three languages admits effective sharp cell decomposition
 with its own definable cells. [Theorem 1.1](../paper.tex#L100) for general
-algebraic periods remains outside the formalization.
+algebraic periods is partially formalized.
 
 ## What to check first
 
@@ -15,7 +15,10 @@ supplement. The [verification record](../../../docs/SharpPeriods.md)
 gives the scope of each construction and the checks on the combined export.
 
 | Additional result | Proof guide |
-| --- | --- |
+| A common uniform bound for semialgebraic integral graphs and absolute convergence in arbitrary dimension | [IntegralClaims](PeriodIntegral.lean) |
+| A sharp filtration for embedded pairs with compatible transported integration pairings | [SharpClaims](PeriodPairing.lean) · [Uniform Hardt triviality](PeriodTriangulation/README.md) |
+| Regular singularities and quasi-unipotence from arithmetic nilpotence | [Transverse equations](PeriodKatz/README.md) · [Specialization and rationality](PeriodSplit/README.md) |
+| Quantitative disc covering and elimination over integer polynomials | [Disc estimates](PeriodPacking/README.md) · [Eventual signs](PeriodElimination/Uncounted.lean) |
 | Quantified domains, transported zero-forms and exact relative one-forms | [PeriodDomains](PeriodDomains/README.md) |
 | Polynomial integrals on the line and a reduction of general semialgebraic integrals to weighted volumes | [PeriodVolumes](PeriodVolumes/README.md) |
 | Differentiation of actual inverse square root moments and vanishing of vertical relations | [PeriodTransport](PeriodTransport/README.md) |

@@ -15,6 +15,13 @@ public import PeriodDlog
 public import PeriodRoots
 public import PeriodGKZ
 public import PeriodNil
+public import PeriodElimination
+public import PeriodSplit
+public import PeriodKatz
+public import PeriodTriangulation
+public import PeriodPacking
+public import PeriodIntegral
+public import PeriodPairing
 
 /-!
 # Lean results for the algebraic periods manuscript

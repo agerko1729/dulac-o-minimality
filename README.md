@@ -17,7 +17,7 @@ The linked statements specify the hypotheses and scope of each proof.
 | [Correspondence maps and almost regular germs](papers/speissegger/speissegger-arxiv.pdf) | [Guide](papers/speissegger/README.md) | [Original checks](papers/speissegger/verification.txt) · [Joint stratification, progression and semialgebraic sections](papers/speissegger/formal/ExtensionsQuestion.lean) |
 | [Kneser’s tetration](papers/kneser/paper.pdf) | [Guide](papers/kneser/README.md) | [Main theorem](papers/kneser/lean/PROOF.md) · [Comparison with the original construction](papers/kneser/formal/README.md) |
 | [Log-Noetherian and Pfaffian structures](papers/sharp-ln/paper.pdf) | [Guide](papers/sharp-ln/README.md) | [Pfaffian Theorem 1.1](docs/SharpPfaffian.md) · [LN-exponential Theorem 1.2](docs/SharpLN.md) |
-| [Algebraic period functions](papers/sharp-periods/paper.pdf) | [Guide](papers/sharp-periods/README.md) | [Verified period families, integral reductions and flat equations](papers/sharp-periods/formal/README.md) |
+| [Algebraic period functions](papers/sharp-periods/paper.pdf) | [Guide](papers/sharp-periods/README.md) | [Uniform integral graphs and transported period families](papers/sharp-periods/formal/README.md) |
 
 ## Dulac maps and first returns
 
@@ -104,12 +104,12 @@ The optimal graph bound remains open.
 cover Legendre periods, transported zero-forms, exact relative one-forms
 with a supplied primitive, and polynomial integrals on the real line.
 They also cover sharp cell decomposition, quantified branch domains
-and the index-zero obstruction for cylindrical partitions. Lean also
-proves a [global graph theorem for one-variable weighted volumes](docs/SharpPeriods.md#a-full-one-variable-graph-theorem).
-In arbitrary dimension it constructs bounded integer equations for
-the actual integrals and proves [arithmetic nilpotence](docs/SharpPeriods.md#scaling-exchange-and-arithmetic-nilpotence).
-The bound from arbitrary algebraic period data in Theorem 1.1
-remains open.
+and the index-zero obstruction for cylindrical partitions.
+In arbitrary dimension, Lean proves a [uniform graph bound for
+semialgebraic integrals](docs/SharpPeriods.md#semialgebraic-integrals-in-arbitrary-dimension)
+and a [common sharp filtration for transported integration pairings](docs/SharpPeriods.md#transported-integration-pairings).
+The numerical bound and passage from general algebraic data
+in Theorem 1.1 remain open.
 
 ## Builds, sources and licenses
 

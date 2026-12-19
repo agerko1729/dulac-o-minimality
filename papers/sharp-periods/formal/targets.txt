@@ -389,3 +389,105 @@ SharpPeriods.Nil.uniform_of_gkz
 SharpPeriods.Nil.of_gkz
 SharpPeriods.Nil.verified SharpPeriods.Nil.Claims
 SharpPeriods.Bridge.arithmetic_volume SharpPeriods.Bridge.ArithmeticClaims
+SharpPeriods.Split.generic_open
+SharpPeriods.Split.covers
+SharpPeriods.Split.lift_specializations
+SharpPeriods.Split.specialize
+SharpPeriods.Split.specialize_large
+SharpPeriods.Split.Fixed.restrict
+SharpPeriods.Split.Local.pull
+SharpPeriods.Split.Local.push
+SharpPeriods.Split.Local.algebraic
+SharpPeriods.Split.common
+SharpPeriods.Split.fixed_nat
+SharpPeriods.Split.PrimeImage.card
+SharpPeriods.Split.twins
+SharpPeriods.Split.Pair.avoid
+SharpPeriods.Split.Pair.unique
+SharpPeriods.Split.Pair.count
+SharpPeriods.Split.upper
+SharpPeriods.Split.Pair.reciprocal_le
+SharpPeriods.Split.impossible
+SharpPeriods.Split.rank_one
+SharpPeriods.Split.Local.rational
+SharpPeriods.Split.rational
+SharpPeriods.Split.verified SharpPeriods.Split.Claims
+SharpPeriods.Packing.RawChart.GoodLift.mono
+SharpPeriods.Packing.RawChart.Window.Shape.mono
+SharpPeriods.Packing.RawChart.Window.pack_scale
+SharpPeriods.Packing.RawChart.Window.covers
+SharpPeriods.Packing.RawChart.pack
+SharpPeriods.Packing.RawChart.Small.degrees
+SharpPeriods.Packing.RawChart.Small.mono
+SharpPeriods.Packing.RawChart.model_window
+SharpPeriods.Packing.Estimates.mono
+SharpPeriods.Packing.CoversBy.toCover
+SharpPeriods.Packing.estimates_eventually
+SharpPeriods.Packing.compact_covers
+SharpPeriods.Packing.CoeffBound.mass
+SharpPeriods.Packing.Estimates.profile
+SharpPeriods.Packing.packed
+SharpPeriods.Packing.family
+SharpPeriods.Packing.profileRate_pr
+SharpPeriods.Packing.rate_pr
+SharpPeriods.Packing.profileRate_mono
+SharpPeriods.Packing.rate_mono
+SharpPeriods.Packing.source_bound
+SharpPeriods.Packing.sources_bound
+SharpPeriods.Packing.projective_covers
+SharpPeriods.Packing.projective
+SharpPeriods.Packing.verified SharpPeriods.Packing.Claims
+SharpPeriods.Triangulating.hardt_verified SharpPeriods.Triangulating.HardtClaims
+SharpPeriods.Triangulating.triangulations_verified SharpPeriods.Triangulating.PairClaims
+SharpPeriods.Triangulating.periods_verified SharpPeriods.Triangulating.Claims
+SharpPeriods.Triangulating.Minima.continuous_select
+SharpPeriods.Triangulating.Tower.captures
+SharpPeriods.Triangulating.Tower.table_unique
+SharpPeriods.Triangulating.Tower.Model.graph
+SharpPeriods.Triangulating.Directions.along_coeff
+SharpPeriods.Triangulating.Directions.exists_direction
+SharpPeriods.Triangulating.Axis.choose_good
+SharpPeriods.Triangulating.Sheet.exists_valid
+SharpPeriods.Triangulating.Sheet.active_root
+SharpPeriods.Triangulating.Sheet.substitute
+SharpPeriods.Triangulating.Sheet.Pattern.sign
+SharpPeriods.Triangulating.Heights.injective
+SharpPeriods.Triangulating.Heights.projection_bijective
+SharpPeriods.Triangulating.Levels.ConstantTies.aligned
+SharpPeriods.Triangulating.Levels.stack_band
+SharpPeriods.Triangulating.support_low
+SharpPeriods.Triangulating.Extension.computes
+SharpPeriods.Triangulating.Extension.respects
+SharpPeriods.Triangulating.atlas
+SharpPeriods.Triangulating.atlas_sets
+SharpPeriods.Triangulating.packed_low
+SharpPeriods.Triangulating.Trivialization.location_continuous
+SharpPeriods.Triangulating.Trivialization.triangulation_joint
+SharpPeriods.Triangulating.Trivialization.graph
+SharpPeriods.Triangulating.hardt
+SharpPeriods.Triangulating.models
+SharpPeriods.Triangulating.geometry_cap
+SharpPeriods.Triangulating.Regular.restrict
+SharpPeriods.Triangulating.Embedded.triangulated
+SharpPeriods.Triangulating.Embedded.price
+SharpPeriods.Triangulating.periods
+SharpPeriods.Elimination.build
+SharpPeriods.Elimination.tail
+SharpPeriods.Elimination.witness
+SharpPeriods.Elimination.threshold_le
+SharpPeriods.Elimination.Small.tail
+SharpPeriods.Elimination.Small.eventually
+SharpPeriods.AlgebraicChart.Affine.Disc.Projection.fuchs_bound
+SharpPeriods.AlgebraicChart.Affine.Model.quasi_of_nil
+SharpPeriods.AlgebraicChart.Affine.Model.circles_of_nil
+SharpPeriods.AlgebraicChart.Affine.Dominant.cut
+SharpPeriods.Alteration.Projective.Window.dominates
+SharpPeriods.Alteration.Projective.Atlas.fuchs_of_nil
+SharpPeriods.Alteration.Projective.Atlas.tame_of_nil
+SharpPeriods.Horizontal.Principal.cover_of_nil
+SharpPeriods.Horizontal.Principal.graph_of_nil
+SharpPeriods.Bridge.log_estimate
+SharpPeriods.Bridge.log_bound
+SharpPeriods.Bridge.volumes_verified SharpPeriods.Bridge.VolumeClaims
+SharpPeriods.Bridge.integrals_verified SharpPeriods.Bridge.IntegralClaims
+SharpPeriods.Triangulating.sharp_verified SharpPeriods.Triangulating.SharpClaims

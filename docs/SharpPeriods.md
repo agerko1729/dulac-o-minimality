@@ -6,7 +6,11 @@ remains open for general algebraic periods. All names below are relative to
 also covers the polydisc and Legendre languages and the lower bound on
 cylindrical partitions.
 
-## Which families have graph bounds?
+Lean proves a [uniform graph bound for semialgebraic integrals](#semialgebraic-integrals-in-arbitrary-dimension)
+and a [common sharp filtration for transported pairings](#transported-integration-pairings).
+The remaining steps concern the numerical bound and the geometric inputs.
+
+## Examples and reductions
 
 * [`Boxes.zero_periods_verified`](../papers/sharp-periods/formal/PeriodDomains/ZeroTheorem.lean)
   covers closed zero-form pairings with transported point cycles.
@@ -190,28 +194,66 @@ no numerical upper bound on those two integers.
    include degree drops, multiple roots and zero labels. This last
    step works in arbitrary fiber dimension.
 
-## Geometry of period branches
+## Semialgebraic integrals in arbitrary dimension
 
-The [cycle proofs](../papers/sharp-periods/formal/PeriodCycles/README.md)
-compare finite simplicial chains with relative singular homology,
-integrate actual simplex densities, and assemble a transported
-pairing using a supplied compatible triangulation. They also give
-unconditional polynomial special cases. The general graph bound uses
-a compatible integration pairing and a bound on the weighted family.
+[Bridge.integrals_verified](../papers/sharp-periods/formal/PeriodIntegral.lean)
+proves that a single monotone function bounds both the format and degree
+in $\Psi$ of the absolute-convergence locus and the graph of the integral
+there. The argument allows unbounded fibers and alternating quantifiers.
+Its inputs are the maximum number of simultaneous real variables and
+bounds on the number and degree of the distinct sign tests for the
+integrand graph. Coefficients of those tests are arbitrary reals.
+
+[Bridge.volumes_verified](../papers/sharp-periods/formal/PeriodIntegral.lean)
+also gives a graph bound on the **whole** admissible coefficient locus
+for the universal weighted family in any dimension and any positive
+degree cap. Both results are unconditional. This proof chooses a finite
+scale for each system and takes maxima over bounded triples of sizes.
+It establishes existence and uniformity of the bound.
+
+The [arithmetic proof of regularity](../papers/sharp-periods/formal/PeriodKatz/README.md)
+transports nilpotence to the transverse Euler derivation. It rules out
+positive pole slopes and proves a Fuchs relation of order at most the
+rank with rational indicial roots. The
+[specialization and rationality argument](../papers/sharp-periods/formal/PeriodSplit/README.md)
+uses reduction at large primes. These results imply quasi-unipotence
+of the actual local monodromy and yield a logarithmic cover of the
+whole principal open. Horizontality of the moments, graph closure and
+the volume reduction finish the integral proof.
+
+## Transported integration pairings
+
+[Triangulating.sharp_verified](../papers/sharp-periods/formal/PeriodPairing.lean)
+applies to relative pairings on embedded semialgebraic pairs with tame
+simplex densities. It requires agreement of the pairing with integration
+on those chains and transport of the chosen class along paths.
+It constructs a common sharp filtration and bounds graph degrees in
+$\Psi$ by $(A+3)(D+A+2)^{1000^{b+a+r+2}}$, where $A$ depends only
+on geometric size and $r$ counts temporary quantified coordinates.
+For unquantified cuts the graph charge in the new filtration has
+the original degree $D$.
+
+The [Hardt triviality and triangulation proofs](../papers/sharp-periods/formal/PeriodTriangulation/README.md)
+supply the compatible triangulations used in the
+[cycle comparison](../papers/sharp-periods/formal/PeriodCycles/README.md).
+They allow unbounded fibers, simultaneous distinguished subsets and
+empty fibers. Triangulation and spanning data are no longer required
+as inputs to the embedded-pair theorem.
 
 ## Remaining steps
 
-For higher-dimensional weighted volumes the
-[analytic graph theorem](../papers/sharp-periods/formal/PeriodGeometry/README.md)
-requires a regular logarithmic model along the boundary. The
-arithmetic theorem above does not yet deduce that model, or an
-effective bound for all its charts. The reduction to
-[semialgebraic integral graphs](../papers/sharp-periods/formal/PeriodBridge/Theorem.lean)
-is conditional on this quantitative input.
+The uniform scale above is chosen by compactness. It does not yet give
+the paper's prescribed numerical $K(N)$. The
+[packing theorem](../papers/sharp-periods/formal/PeriodPacking/README.md)
+bounds the cost given uniform sizes and inverse estimates.
+[Integer quantifier elimination](../papers/sharp-periods/formal/PeriodElimination/Uncounted.lean)
+gives a cutoff for a formula in one free real coordinate using ten
+iterations of $L_0$. Applying these estimates to the entire family
+of logarithmic charts is a separate step.
 
-For the full period theorem we also need the uniform passage from
-the original pairs, forms, diagrams and branch restrictions to the
-data of the cycle theorem, including the stated $K(N)$.
+The general period theorem also requires deriving the integration
+pairing and the complexity of the embedded data from the original
+algebraic pairs, de Rham forms and diagrams.
 
 ## Verification
 
@@ -228,12 +270,12 @@ python scripts/check_extensions.py sharp-periods --replay
 [Export checksum](periods-export.sha256)
 
 On 19 December 2026, using Lean 4.35.0 on Windows, the audit of the
-502 companion modules checked 391 targets and 12,360 supplementary
-declarations, 97,746 including dependencies. The new modules were
+578 companion modules checked 493 targets and 14,302 supplementary
+declarations, 109,352 including dependencies. The new modules were
 built directly in import order with `autoImplicit=false` and
 `warningAsError=true`. Only `propext`, `Classical.choice` and
 `Quot.sound` were allowed. Lean's default kernel, `lean4lean`
-and Nanoda all accepted the same 835,969,425-byte export. The checks
+and Nanoda all accepted the same 970,158,492-byte export. The checks
 certify the stated propositions and their dependencies. Matching the
 formal definitions and hypotheses to the manuscript requires separate
 mathematical review.
