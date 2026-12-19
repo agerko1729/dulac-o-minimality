@@ -9,11 +9,11 @@ complexity of a defining formula bound the number of connected components?
 
 | Paper (PDF) | Manuscript on GitHub | Lean verification |
 | --- | --- | --- |
-| [Dulac maps and first returns](papers/dulac/paper.pdf) | [`main`](papers/dulac/README.md) | [Theorems 1.1 and 1.2 verified](docs/Verification.md) |
-| [Correspondence maps and almost regular germs](papers/speissegger/speissegger-arxiv.pdf) | [`main`](papers/speissegger/README.md) | [Lean verification and scope](papers/speissegger/main.tex#L3246) · [Check results](papers/speissegger/verification.txt) |
-| [Kneser’s tetration](papers/kneser/paper.pdf) | [`main`](papers/kneser/README.md) | [Main theorem verified](papers/kneser/lean/PROOF.md) |
-| [Log-Noetherian and Pfaffian structures](papers/sharp-ln/paper.pdf) | [`main`](papers/sharp-ln/README.md) | [Partial proofs in draft PR #2](https://github.com/agerko1729/o-minimality/pull/2) |
-| [Algebraic period functions](papers/sharp-periods/paper.pdf) | [`main`](papers/sharp-periods/README.md) | No Lean proof · [Computational checks](papers/sharp-periods/checks/) |
+| [Dulac maps and first returns](papers/dulac/paper.pdf) | [Guide](papers/dulac/README.md) | [Theorems 1.1 and 1.2](docs/Verification.md) · [Theorem 8.2 without resolution](papers/speissegger/formal/SaddleCheck.lean) |
+| [Correspondence maps and almost regular germs](papers/speissegger/speissegger-arxiv.pdf) | [Guide](papers/speissegger/README.md) | [Original checks](papers/speissegger/verification.txt) · [Joint stratification, progression and semialgebraic sections](papers/speissegger/formal/ExtensionsQuestion.lean) |
+| [Kneser’s tetration](papers/kneser/paper.pdf) | [Guide](papers/kneser/README.md) | [Main theorem](papers/kneser/lean/PROOF.md) · [Comparison with the original construction](papers/kneser/formal/README.md) |
+| [Log-Noetherian and Pfaffian structures](papers/sharp-ln/paper.pdf) | [Guide](papers/sharp-ln/README.md) | [Theorem 1.2 on the pinned proof branch](https://github.com/agerko1729/o-minimality/blob/fda4407556d02f19a08ecd7e69783d25ca8f55a1/docs/SharpLN.md) · [§11.6 cost obstruction](papers/sharp-ln/formal/PfaffianCharge.lean) |
+| [Algebraic period functions](papers/sharp-periods/paper.pdf) | [Guide](papers/sharp-periods/README.md) | [Polydisc expressions, Legendre periods and the partition lower bound](papers/sharp-periods/formal/README.md) |
 
 ## Dulac maps and first returns
 
@@ -26,8 +26,9 @@ fixed degree the same expansion defines regular first returns to connected
 definable sets and detects which periodic orbits are limit cycles.
 
 **Lean verifies Theorems 1.1 and 1.2**, answering two questions of Dmitry
-Novikov. The extension to general analytic topological saddles in Theorem 8.2
-assumes a proper planar resolution in Lean.
+Novikov. A [supplementary proof](papers/speissegger/formal/AnalyticSaddle.lean)
+of Theorem 8.2 handles analytic topological saddles directly from an orbital
+chart, in the same expansion. It needs no planar resolution.
 
 ## Correspondence maps and almost regular germs
 
@@ -47,10 +48,11 @@ joint definability.
 
 [Appendix B (pp. 38–41)](papers/speissegger/speissegger-arxiv.pdf#page=38)
 and the [review](papers/speissegger/REVIEW.md) explain the scope of the
-Lean proofs. They cover the Puiseux reduction and the stratification of
-a single field. For polynomial families they give section sets definable
-in the pure ordered real field. The uniform stratification argument and
-the Tarski–Seidenberg step are given in prose.
+archived Lean proofs. The [supplement](docs/Extensions.md) proves
+uniform stratification, joint progression on the sphere and real
+Tarski–Seidenberg. For scalar ODEs, one jointly definable equation
+describes local passages and is analytic in the endpoints. The polynomial
+sections are semialgebraic jointly in the coefficients and section coordinates.
 
 ## Kneser’s tetration
 
@@ -61,13 +63,13 @@ with restricted analytic functions and unrestricted exponentiation preserves
 o-minimality. The proof adapts an argument of Artem Chernikov.
 
 **Lean verifies existence, uniqueness and o-minimality** for the function
-specified by the geometry of Kneser’s region. Section 9 of the paper proves
-that this function agrees with Kneser’s 1950 construction. That comparison
-is outside the formal proof.
+specified by the geometry of Kneser’s region. The
+[supplementary identification](papers/kneser/formal/KneserHistoryQuestion.lean)
+connects the normalized logarithmic construction in §9 to this function.
 
 ## Sharp o-minimality for log-Noetherian and Pfaffian structures
 
-[PDF](papers/sharp-ln/paper.pdf) · [LaTeX](papers/sharp-ln/paper.tex) · [Review and examples](papers/sharp-ln/README.md) · [Partial Lean proofs](https://github.com/agerko1729/o-minimality/pull/2)
+[PDF](papers/sharp-ln/paper.pdf) · [LaTeX](papers/sharp-ln/paper.tex) · [Review and examples](papers/sharp-ln/README.md) · [LN proof branch](https://github.com/agerko1729/o-minimality/pull/2)
 
 This draft proposes effective sharp o-minimality and cell decomposition for
 log-Noetherian functions with unrestricted exponential and for the Pfaffian
@@ -75,9 +77,12 @@ extensions specified in the paper. At fixed format $F$, the proposed bound
 on the number of connected components is polynomial in the degree $D$,
 with a primitive recursive exponent depending on $F$.
 
-**Lean verification is partial.** The proofs in PR #2 cover special cases
-and show how a bound on regular zeros in ordinary polydiscs would extend
-to annuli. Neither main theorem has a Lean proof.
+The pinned SharpLN revision proves **Theorem 1.2** for LN graphs and
+exponentiation. The [scalar results](papers/sharp-ln/README.md#scalar-equations-in-lean)
+bound intersections with polynomial graphs from the cost of the rule.
+Charging only a local restriction cannot uniformly bound the full rule
+or the solution, even on fixed domains. **The general Pfaffian extension
+in Theorem 1.1 remains unproved in Lean.**
 
 ## Sharp o-minimality for algebraic periods
 
@@ -89,11 +94,19 @@ The proposed graph bounds are explicit in the equations of the family,
 the differential form, the coefficient map and the branch domain.
 The optimal graph bound remains open.
 
-**There is no Lean proof.** The scripts check the numerical bounds and examples.
+**Lean verification is partial.** The [period proofs](papers/sharp-periods/formal/README.md)
+give sharp cell decomposition for polydisc expressions, Legendre ovals
+and semialgebraic Legendre families in their respective languages. They
+also give the index-zero obstruction for cylindrical partitions. The
+general reduction of algebraic period data to these expressions remains
+unproved.
 
 ## Builds, sources and licenses
 
-The [root Lake project](docs/Verification.md) checks the Dulac results.
+The [root Lake project](docs/Verification.md) builds the original Dulac
+and the independent Legendre and partition proofs. The
+[supplementary checks](docs/Extensions.md) build and audit the additional
+results for each paper.
 [Kneser’s proof](papers/kneser/README.md#rebuild-and-verify) and
 [the proofs of Speissegger’s conjectures](papers/speissegger/anc/README.txt)
 have separate builds.

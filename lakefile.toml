@@ -1,6 +1,6 @@
 name = "dulac_ominimality"
 version = "1.0.0"
-defaultTargets = ["DulacOmin"]
+defaultTargets = ["DulacOmin", "SharpPeriods"]
 
 [[require]]
 name = "hilbert16"
@@ -12,3 +12,7 @@ name = "Wilkie"
 
 [[lean_lib]]
 name = "DulacOmin"
+
+[[lean_lib]]
+name = "SharpPeriods"
+leanOptions = { autoImplicit = false, warningAsError = true }

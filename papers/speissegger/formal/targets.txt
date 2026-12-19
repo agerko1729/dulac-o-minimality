@@ -1,0 +1,19 @@
+DulacOmin.analytic_charts DulacOmin.AnalyticChartClaims
+DulacOmin.analytic_topological_saddle
+DulacOmin.analytic_saddle_passage
+DulacOmin.analytic_saddle_transition
+Speissegger.COne.chart_domains
+Speissegger.Orders.Semialgebraic.project
+Speissegger.Orders.Semialgebraic.projection
+Speissegger.Orders.defined_iff_semialgebraic
+Speissegger.AlgebraicSections.polynomial_iff_semialgebraic
+Speissegger.AlgebraicSections.chart_section_semialgebraic
+Speissegger.Strata.outgoing Speissegger.Strata.OutgoingClaims
+Speissegger.Strata.enters_of_cluster
+Speissegger.Strata.Family.planar Speissegger.Strata.Family.PlanarClaims
+Speissegger.Strata.Family.spherical Speissegger.Strata.Family.SphereClaims
+Speissegger.Strata.Family.outgoing_smooth
+Speissegger.Strata.Family.joint
+Speissegger.Windows.verified
+Speissegger.Extensions.common Speissegger.Extensions.Common
+Speissegger.Extensions.verified Speissegger.Extensions.Claims

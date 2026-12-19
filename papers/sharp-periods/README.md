@@ -2,7 +2,9 @@
 
 [Read the paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Review and verification record](REVIEW.md)
 
-This research draft addresses [Dmitry Novikov’s question about periods](https://ims.nus.edu.sg/wp-content/uploads/2025/11/2025_6-Model-Theory-Scientific-Report-v2.pdf#page=44). It proposes an effectively sharp filtration for the real field expanded by **single-valued algebraic period branches on semialgebraic domains**. The period paper has had internal AI reviews and example checks. It has no formal verification or external peer review.
+This research draft addresses [Dmitry Novikov’s question about periods](https://ims.nus.edu.sg/wp-content/uploads/2025/11/2025_6-Model-Theory-Scientific-Report-v2.pdf#page=44). It proposes an effectively sharp filtration for the real field expanded by **single-valued algebraic period branches on semialgebraic domains**. The period paper has had internal AI reviews and example checks. External peer review is pending.
+
+The [Lean supplement](formal/README.md) proves sharp cell decomposition in the polydisc and Legendre languages, a stronger bound in Proposition 2.3 and the cylindrical partition lower bound. Theorem 1.1 for general algebraic periods remains outside Lean.
 
 ## Reading the paper
 

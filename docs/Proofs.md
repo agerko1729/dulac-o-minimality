@@ -102,7 +102,7 @@ or o-minimality assumption in the result.
 | §6 | [The cone inequality and the two passages](../DulacOmin/Cone.lean) and [the affine frame at the reference point](../DulacOmin/FamiliesFrame.lean). |
 | §7 | [`first_returns`, `periodic_orbits` and `limit_cycle_bound`](../DulacOmin/Theorems.lean). See [the Jordan connector](../DulacOmin/ReturnSeparation.lean), [isolation of a whole orbit](../DulacOmin/ReturnCycles.lean) and [counting representatives](../DulacOmin/CycleBound.lean). |
 | §8.1 | [`index_domains`](../DulacOmin/Theorems.lean), [index additivity](../DulacOmin/IndexAdditivity.lean), [the chord estimate](../DulacOmin/IndexSign.lean) and [odd winding](../DulacOmin/IndexParity.lean). |
-| §8.2 | [`polynomial_saddle_transition` and `analytic_saddle_transition_of_resolution`](../DulacOmin/Theorems.lean). See the scope below. |
+| §8.2 | [Original polynomial and conditional analytic proofs](../DulacOmin/Theorems.lean) · [Analytic proof without resolution](../papers/speissegger/formal/AnalyticSaddle.lean) |
 | §1 examples | [`LinearSaddle.realizes`](../DulacOmin/LinearSaddle.lean), [`SaddleNode.realizes`](../DulacOmin/SaddleNode.lean), [`Unfolding.first_domain` and `Unfolding.exponential`](../DulacOmin/Unfolding.lean), [`Focus.first` and `Focus.unrestricted_not_definable`](../DulacOmin/Focus.lean). |
 
 The linear saddle example constructs a sector and sections and obtains
@@ -131,7 +131,7 @@ ends in an open complement. For index it compares lifted angles of
 chords and field directions. Appendix A.5 explains these changes.
 
 **Analytic topological saddles.** The written proof of Theorem 8.2
-invokes planar resolution. Lean takes
+invokes planar resolution. The original root proof takes
 [`Resolution.NormalResolution`](../DulacOmin/ResolutionNormal.lean)
 as input at a singularity centered at zero. This requires a local
 proper covering by analytic projection charts, a smooth or
@@ -143,6 +143,12 @@ obtains a finite bound on the chart passages and constructs a physical
 [first hit](../DulacOmin/ResolutionSector.lean). It does **not**
 construct the blow-ups or prove the analytic resolution theorem.
 The polynomial topological-saddle proof dispenses with this input.
+
+The [supplement](Extensions.md) proves both analytic conclusions at
+any centre in the orbital chart. It uses definability of monotone
+passages and the crossing bound from the chart. The
+[closed statement](../papers/speissegger/formal/SaddleCheck.lean)
+spells out the original transition and first-hit conclusions.
 
 The [verification record](Verification.md) describes what was checked.
 The [credits](../CREDITS.md) distinguish earlier developments, adaptations

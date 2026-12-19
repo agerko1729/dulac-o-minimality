@@ -23,7 +23,11 @@ This is an AI-assisted research manuscript with a blank byline. The review recor
 | Separate rectangle theorem | [PuiseuxStandaloneQuestion](anc/PuiseuxStandaloneQuestion.lean) | [PuiseuxStandalone](anc/PuiseuxStandalone.lean) |
 | Polynomial sections | [AlgebraicQuestion](anc/AlgebraicQuestion.lean) | [AlgebraicProof](anc/AlgebraicProof.lean) |
 | Stratification of one analytic field | [StrataQuestion](anc/StrataQuestion.lean) | [StrataProof](anc/StrataProof.lean) |
+| Uniform choice and progression | [UniformQuestion](formal/UniformQuestion.lean) · [JointQuestion](formal/JointQuestion.lean) | [UniformProof](formal/UniformProof.lean) · [JointProgression](formal/JointProgression.lean) |
+| Unique outgoing cell | [OutgoingQuestion](formal/OutgoingQuestion.lean) | [Analytic](formal/Outgoing.lean) · [Smooth family](formal/OutgoingSmooth.lean) |
+| Joint local equations for scalar equations | [WindowsQuestion](formal/WindowsQuestion.lean) | [WindowsProof](formal/WindowsProof.lean) |
+| Semialgebraic sections in the simultaneous expansion | [ExtensionsQuestion](formal/ExtensionsQuestion.lean) | [Extensions](formal/Extensions.lean) |
 
-The [short Cartesian statement](anc/TwoConjectures.lean) can be read without the proofs. [AppendixClaims](anc/AppendixClaims.lean) includes the polycycle examples. Appendix B distinguishes fixed-field constructions, family results and deductions in the text. The interpretation of pure ordered-field formulas as semialgebraic uses Tarski–Seidenberg outside Lean.
+The [short Cartesian statement](anc/TwoConjectures.lean) can be read without the proofs. [AppendixClaims](anc/AppendixClaims.lean) includes the polycycle examples. Appendix B records the scope of the submission. The [later proofs and checks](../../docs/Extensions.md) include Tarski–Seidenberg and the uniform choice argument.
 
 This is a separate Lean project pinned to version 4.35.0 and earlier dependency revisions. Building the repository root alone does not check this paper. The [source archive](anc/lean-sources.json) restores 544 project files and records. [The replay script](anc/check_methods.py) compares 39 closed types and checks 105 targets. [Six negative controls](anc/check_method_controls.py) test statement identity. The submission ZIP contains one TeX manuscript and the ancillary sources. The review and the record of the build are separate.

@@ -1,0 +1,30 @@
+SharpPeriods.Boxes.verified SharpPeriods.Boxes.Claims
+SharpPeriods.Boxes.cells_verified SharpPeriods.Boxes.CellClaims
+SharpPeriods.Boxes.sharp_reducts
+SharpPeriods.Boxes.sharp_of_presentations
+SharpPeriods.Reduct.sharp
+SharpPeriods.Reduct.Sharp.cells_in
+SharpPeriods.Reduct.Selection.sharp_cells
+SharpPeriods.Reduct.Selection.ordered_walls
+SharpPeriods.Reduct.select_cost
+SharpPeriods.Reduct.trivial_cost
+SharpPeriods.Boxes.proposition_2_1
+SharpPeriods.Boxes.legendre_effective
+SharpPeriods.Boxes.legendre_o_minimal
+SharpPeriods.Boxes.families_effective
+SharpPeriods.Boxes.legendre_filtration
+SharpPeriods.Boxes.ambient_filtration
+SharpPeriods.Boxes.regraded_filtration
+SharpPeriods.Boxes.sharp_psi
+SharpPeriods.Boxes.effective_of_presentations
+SharpPeriods.Boxes.ovalFamily_cost
+SharpPeriods.Boxes.assembly
+SharpPeriods.Boxes.degree_budget
+SharpPeriods.Boxes.degree_transfer
+SharpPeriods.Boxes.regrade_cells
+SharpPeriods.Boxes.Tuple.presentation
+SharpPeriods.Boxes.Tuple.test_cost
+SharpPeriods.Boxes.transfer
+SharpPeriods.Boxes.legendre_cost
+SharpPeriods.Language.definable_iff
+SharpPeriods.partition_exists

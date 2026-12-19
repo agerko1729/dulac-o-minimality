@@ -11,6 +11,11 @@ lake build
 lake env lean Audit.lean
 ```
 
+The default build now also includes `SharpPeriods`. The audit above and
+the release record below concern `DulacOmin` and `Wilkie`. See the
+[supplementary checks](Extensions.md) for the period audit and the other
+proofs, including the new analytic proof of Theorem 8.2.
+
 The cache command supplies Mathlib build products. Allow time and disk
 space to build the Hilbert16 dependency. Its [own verification
 record](https://github.com/agerko1729/hilbert-16-uniform/blob/b415e7ba0ec3fc30b65fb2a4bc1564c7a0f9f2b2/docs/Verification.md)
@@ -96,8 +101,8 @@ project declaration.
 
 A kernel replay checks the exported proofs against their types.
 Correspondence with a mathematical statement depends on the
-definitions in those types. In particular, the analytic extension in
-Theorem 8.2 takes a proper resolution as input, even though its proof
+definitions in those types. In particular, the original analytic extension in
+this release takes a proper resolution as input, even though its proof
 uses only standard axioms. This premise appears in the theorem
 statement. It is absent from the two main theorems and the polynomial
 topological-saddle theorem.

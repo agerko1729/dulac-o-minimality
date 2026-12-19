@@ -1,0 +1,12 @@
+SharpPeriods.nodeFiber_ncard
+SharpPeriods.iterate_fiber
+SharpPeriods.partition_lower_bound
+SharpPeriods.index_zero_obstruction
+SharpPeriods.Legendre.oval_eq
+SharpPeriods.Legendre.picard_fuchs
+SharpPeriods.Legendre.KC_ode
+SharpPeriods.Legendre.reflection
+SharpPeriods.Legendre.charts
+SharpPeriods.Legendre.EulerChain.levelEight
+SharpPeriods.Legendre.graph_cost
+SharpPeriods.Legendre.proposition_2_3

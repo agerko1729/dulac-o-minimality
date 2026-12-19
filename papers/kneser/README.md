@@ -11,6 +11,11 @@
 * **Historical identity.** Section 9 proves that this construction gives Kneser's 1950 coordinate $\Psi$ after adding 2. In his normalization $\Psi(1)=2$ and $T_K(t)=\Psi^{-1}(t+2)$. The comparison of the two uniformizations is on paper.
 * **Lean.** [KneserChallenge.verified](lean/CrossCheck/ChallengeProof.lean) proves the [separately defined statement](lean/CrossCheck/Challenge.lean) with no external mathematical hypotheses. It uses [Short.Kneser.realization](lean/Short.lean). Lean proves existence and uniqueness for the geometric specification and covers both the partial graph and the total function set to zero off its domain. Section 10 details the differences from the paper.
 
+The [supplementary proof](formal/README.md) identifies the normalized
+construction of §9 with the geometric function, including the boundary
+values and the inverse on its stated domain. Its checks are separate
+from the original release below.
+
 ## Rebuild and verify
 
 This is a separate Lake project. The root build does not include it. Use Git, Python 3.9+ and [Lean 4.35.0](lean/lean-toolchain) with the [pinned packages](lean/lake-manifest.json). Verification uses `leanexport`, `leanchecker`, `lean4lean` and `nanoda_bin`. Start in a fresh checkout without inherited `LEAN_PATH` or `LEAN_SRC_PATH`.

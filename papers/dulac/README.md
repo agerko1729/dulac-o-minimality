@@ -27,10 +27,12 @@ complement theorem or a passage theorem. Appendix A and the
 expansion. Each suffices for the main theorems. Whether they define exactly
 the same sets is open.
 
-For a general analytic topological saddle, **Theorem 8.2 assumes a proper
-planar resolution in Lean**. Lean derives the invariance and local dynamical
-properties needed after resolution. The polynomial case and both main
-theorems need no such hypothesis.
+For general analytic topological saddles, the original proof of Theorem 8.2
+takes a proper planar resolution as input. The
+[supplementary proof](../speissegger/formal/AnalyticSaddle.lean) removes
+that premise, using the orbital chart and the later Speissegger results.
+It applies at an arbitrary centre and gives actual first hits in the same
+expansion. Run the [Speissegger check](../../docs/Extensions.md) for this proof.
 
 ## Check the proofs
 
