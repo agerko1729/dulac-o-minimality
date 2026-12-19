@@ -21,6 +21,11 @@ gives the scope of each construction and the checks on the combined export.
 | Differentiation of actual inverse square root moments and vanishing of vertical relations | [PeriodTransport](PeriodTransport/README.md) |
 | Generic polynomial lifts, finite systems, elimination of curvature and recovery of the weighted volumes | [Differential equations and degree bounds](../../../docs/SharpPeriods.md#flat-equations-for-weighted-volumes) |
 | Integer flat equations with elementary bounds on variable counts, degrees and absolute coefficients | [BoundedClaims](PeriodHeight/Theorem.lean) · [Arithmetic estimates](../../../docs/SharpPeriods.md#equations-over-the-integers) |
+| Euler identities, quadratic exchanges and nilpotence modulo primes | [GKZ equations](PeriodGKZ/Theorem.lean) · [Arithmetic model](PeriodNil/README.md) · [Joint theorem](PeriodBridge/Arithmetic.lean) |
+| A graph bound over the full admissible coefficient locus in one variable | [Root equations](PeriodRoots/Theorem.lean) · [Flat logarithmic systems](PeriodDlog/Family.lean) |
+| Projective alterations with bounded orders and polynomial chart data | [Alterations](PeriodAlteration/README.md) |
+| Graph bounds from regular singular equations and logarithmic lattices | [Boundary criteria](PeriodGeometry/README.md) · [Integral reduction](PeriodBridge/Theorem.lean) |
+| Simplicial and relative singular comparison, transport and polynomial pairings | [Cycle proofs](PeriodCycles/README.md) |
 
 ## Polydisc and Legendre languages
 

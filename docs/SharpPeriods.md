@@ -120,13 +120,98 @@ equations in its full coefficient space.
   The [comparison with $K(N)$](../papers/sharp-periods/formal/PeriodHeight/Majorant.lean)
   also includes the moving row and its product with the recovery matrix.
 
-## Remaining geometric steps
+## Scaling, exchange and arithmetic nilpotence
 
-The proofs use moment reduction directly. They do not identify
-the resulting system with a Gauss–Manin connection, establish
-regular singularities or bound the weighted graph over the entire
-admissible locus. For general period pairings the bounded passage
-from the original geometric data to tables of integrals is also needed.
+[GKZ.bounded_volume](../papers/sharp-periods/formal/PeriodGKZ/Theorem.lean)
+strengthens the integer result. In the following formulas $u$ is the
+moment with numerator $x^\beta$. Write $s_{j,a}$ for the coefficient
+of $x^a$ in label $j$, including the roof as a label. On the generic
+locus the true moments satisfy
+
+$$
+\begin{aligned}
+\sum_a s_{j,a}\,\partial_{j,a}u &= -u/2,\\
+\sum_{j,a} a_i s_{j,a}\,\partial_{j,a}u &= -(\beta_i+1)u,\\
+\partial_{j,a}\partial_{k,b}u &= \partial_{j,c}\partial_{k,e}u
+  &&(a+b=c+e).
+\end{aligned}
+$$
+
+The [exchange proof](../papers/sharp-periods/formal/PeriodGKZ/Exchange.lean)
+passes each derivative's monomial factor into the numerator. It
+justifies interchange of the derivatives even when the new numerator
+exceeds the state cutoff. [Elimination](../papers/sharp-periods/formal/PeriodGKZ/Iteration.lean)
+enforces the identities on the system itself as
+[polynomial equalities](../papers/sharp-periods/formal/PeriodGKZ/Laws.lean).
+Deleted states have Euler weight zero. The improved denominator and
+matrix degree bound is $3^r(1+2qr)$. Replace $7^r$ by $6^r$ in the
+coefficient estimate for the reduction. The same 17 iterations of
+$L_0$ still bound the full integer data.
+
+[Bridge.arithmetic_volume](../papers/sharp-periods/formal/PeriodBridge/Arithmetic.lean)
+puts three properties on **one system** for the volume.
+
+* The retained moments extend to complex horizontal germs on the
+  admissible part of the principal open. The scalar output is real
+  analytic there. [Compact graph estimates](../papers/sharp-periods/formal/PeriodBridge/Compact.lean)
+  are uniform in the solution and the output row of bounded degree.
+* Its complexification has a [finitely generated differential ring](../papers/sharp-periods/formal/PeriodNil/README.md)
+  in which the coordinate $p$-curvatures are nilpotent modulo each
+  odd prime $p$. For each coordinate one exponent works for all such
+  primes and all rows. The exponent is existential.
+* A [projective alteration](../papers/sharp-periods/formal/PeriodAlteration/README.md)
+  covers the principal open, including approaches to infinity.
+  Primitive recursive functions bound the number of charts, dimensions,
+  orders, polynomial degrees and coefficient norms.
+
+## A full one-variable graph theorem
+
+[Roots.full_verified](../papers/sharp-periods/formal/PeriodRoots/Theorem.lean)
+bounds the Ψ graph of the universal weighted integral for **every**
+admissible univariate coefficient tuple. For each degree and label
+count the proof gives one format and one degree. This result gives
+no numerical upper bound on those two integers.
+
+1. [Flat logarithmic systems](../papers/sharp-periods/formal/PeriodDlog/Family.lean)
+   with constant Hermitian residues on a full-rank affine hyperplane
+   arrangement have uniform graph bounds for horizontal solutions.
+   Order the absolute values of homogeneous linear forms and use
+   ratios of successive forms in compact charts. The residues along
+   the coordinate planes remain Hermitian. Solutions are used only
+   on the regular locus.
+2. The [moving-root equations](../papers/sharp-periods/formal/PeriodRoots/Flow.lean)
+   are of this type. Differentiating the actual integrals and translating
+   the integration variable with one root cancels an apparent double
+   pole. [Interpolation](../papers/sharp-periods/formal/PeriodRoots/Interpolation.lean)
+   recovers the original numerator.
+3. [Polynomial charts](../papers/sharp-periods/formal/PeriodRoots/Charts.lean)
+   cover all generic real inputs, including pairs of nonreal conjugate
+   roots. [Continuity and graph closure](../papers/sharp-periods/formal/PeriodBridge/Closure.lean)
+   include degree drops, multiple roots and zero labels. This last
+   step works in arbitrary fiber dimension.
+
+## Geometry of period branches
+
+The [cycle proofs](../papers/sharp-periods/formal/PeriodCycles/README.md)
+compare finite simplicial chains with relative singular homology,
+integrate actual simplex densities, and assemble a transported
+pairing using a supplied compatible triangulation. They also give
+unconditional polynomial special cases. The general graph bound uses
+a compatible integration pairing and a bound on the weighted family.
+
+## Remaining steps
+
+For higher-dimensional weighted volumes the
+[analytic graph theorem](../papers/sharp-periods/formal/PeriodGeometry/README.md)
+requires a regular logarithmic model along the boundary. The
+arithmetic theorem above does not yet deduce that model, or an
+effective bound for all its charts. The reduction to
+[semialgebraic integral graphs](../papers/sharp-periods/formal/PeriodBridge/Theorem.lean)
+is conditional on this quantitative input.
+
+For the full period theorem we also need the uniform passage from
+the original pairs, forms, diagrams and branch restrictions to the
+data of the cycle theorem, including the stated $K(N)$.
 
 ## Verification
 
@@ -143,12 +228,12 @@ python scripts/check_extensions.py sharp-periods --replay
 [Export checksum](periods-export.sha256)
 
 On 19 December 2026, using Lean 4.35.0 on Windows, the audit of the
-152 companion modules checked 181 targets and 3,195 supplementary
-declarations, 72,770 including dependencies. The new modules were
+502 companion modules checked 391 targets and 12,360 supplementary
+declarations, 97,746 including dependencies. The new modules were
 built directly in import order with `autoImplicit=false` and
 `warningAsError=true`. Only `propext`, `Classical.choice` and
 `Quot.sound` were allowed. Lean's default kernel, `lean4lean`
-and Nanoda all accepted the same 599,303,360-byte export. The checks
+and Nanoda all accepted the same 835,969,425-byte export. The checks
 certify the stated propositions and their dependencies. Matching the
 formal definitions and hypotheses to the manuscript requires separate
 mathematical review.

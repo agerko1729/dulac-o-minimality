@@ -104,12 +104,12 @@ The optimal graph bound remains open.
 cover Legendre periods, transported zero-forms, exact relative one-forms
 with a supplied primitive, and polynomial integrals on the real line.
 They also cover sharp cell decomposition, quantified branch domains
-and the index-zero obstruction for cylindrical partitions. For general
-semialgebraic integrals, Lean reduces the graph cost to a weighted
-family and constructs [flat linear differential equations over the integers](docs/SharpPeriods.md#equations-over-the-integers)
-for that family on a dense open locus. The degrees and coefficient
-sizes in the equations have elementary bounds. The global bound from
-arbitrary period data required by Theorem 1.1 remains open.
+and the index-zero obstruction for cylindrical partitions. Lean also
+proves a [global graph theorem for one-variable weighted volumes](docs/SharpPeriods.md#a-full-one-variable-graph-theorem).
+In arbitrary dimension it constructs bounded integer equations for
+the actual integrals and proves [arithmetic nilpotence](docs/SharpPeriods.md#scaling-exchange-and-arithmetic-nilpotence).
+The bound from arbitrary algebraic period data in Theorem 1.1
+remains open.
 
 ## Builds, sources and licenses
 
