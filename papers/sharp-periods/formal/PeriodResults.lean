@@ -31,6 +31,17 @@ public import PeriodTemplates
 public import PeriodStokes
 public import PeriodElementary
 public import PeriodIntegration
+public import PeriodFilling
+public import PeriodForms
+public import PeriodIntrinsic
+public import PeriodConverse
+public import PeriodDiagram
+public import PeriodDiagramAtlas
+public import PeriodSphere
+public import PeriodCyclic
+public import PeriodCommon
+public import PeriodRealized
+public import PeriodDiagramHomology
 
 /-!
 # Lean results for the algebraic periods manuscript

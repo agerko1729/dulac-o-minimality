@@ -17,7 +17,7 @@ The linked statements specify the hypotheses and scope of each proof.
 | [Correspondence maps and almost regular germs](papers/speissegger/speissegger-arxiv.pdf) | [Guide](papers/speissegger/README.md) | [Original checks](papers/speissegger/verification.txt) · [Joint stratification, progression and semialgebraic sections](papers/speissegger/formal/ExtensionsQuestion.lean) |
 | [Kneser’s tetration](papers/kneser/paper.pdf) | [Guide](papers/kneser/README.md) | [Main theorem](papers/kneser/lean/PROOF.md) · [Comparison with the original construction](papers/kneser/formal/README.md) |
 | [Log-Noetherian and Pfaffian structures](papers/sharp-ln/paper.pdf) | [Guide](papers/sharp-ln/README.md) | [Pfaffian Theorem 1.1](docs/SharpPfaffian.md) · [LN-exponential Theorem 1.2](docs/SharpLN.md) |
-| [Algebraic period functions](papers/sharp-periods/paper.pdf) | [Guide](papers/sharp-periods/README.md) | [Explicit integral bounds and relative periods](papers/sharp-periods/formal/README.md) |
+| [Algebraic period functions](papers/sharp-periods/paper.pdf) | [Guide](papers/sharp-periods/README.md) | [Graph bounds for direct and diagram periods](papers/sharp-periods/formal/README.md) |
 
 ## Dulac maps and first returns
 
@@ -100,17 +100,14 @@ The proposed graph bounds are explicit in the equations of the family,
 the differential form, the coefficient map and the branch domain.
 The optimal graph bound remains open.
 
-**Lean verification is partial.** The [period proofs](papers/sharp-periods/formal/README.md)
-cover Legendre periods, transported zero-forms, exact relative one-forms
-with a supplied primitive, and polynomial integrals on the real line.
-They also cover sharp cell decomposition, quantified branch domains
-and the index-zero obstruction for cylindrical partitions.
-Lean now gives the manuscript’s numerical format and degree bounds for
-[semialgebraic integrals in arbitrary dimension](docs/SharpPeriods.md#semialgebraic-integrals-in-arbitrary-dimension)
-and [transported relative periods](docs/SharpPeriods.md#transported-integration-pairings)
-specified by ambient forms. The remaining gaps concern the passage
-from algebraic charts and diagrams and the identification of the
-period reduct.
+**Lean proves the quantitative bounds for all three presentations.**
+[The checked statement](docs/SharpPeriods.md#realized-periods)
+gives one sharp filtration for direct periods in local charts,
+supplied finite diagrams and absolutely convergent semialgebraic
+integrals. Explicit smooth projective periods alone generate this
+language. The remaining gap is the extension to arbitrary algebraic
+Gauss–Manin strata, including singular families with no supplied
+presentation.
 
 ## Builds, sources and licenses
 

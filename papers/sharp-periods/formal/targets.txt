@@ -530,3 +530,45 @@ SharpPeriods.Elementary.slot_models
 SharpPeriods.Elementary.bound
 SharpPeriods.Elementary.price
 SharpPeriods.Elementary.verified SharpPeriods.Elementary.Claims
+SharpPeriods.Filling.filling_verified SharpPeriods.Filling.Claims
+SharpPeriods.Filling.bounded_fillers
+SharpPeriods.Filling.fiber_fillers
+SharpPeriods.Forms.verified SharpPeriods.Forms.Claims
+SharpPeriods.Forms.lists_verified SharpPeriods.Forms.ListClaims
+SharpPeriods.Intrinsic.verified SharpPeriods.Intrinsic.Claims
+SharpPeriods.Intrinsic.input_verified SharpPeriods.Intrinsic.InputClaims
+SharpPeriods.Intrinsic.branches_verified SharpPeriods.Intrinsic.BranchClaims
+SharpPeriods.Intrinsic.ListChart.value_eq
+SharpPeriods.Intrinsic.Sections.evaluates
+SharpPeriods.Intrinsic.Sections.canonical
+SharpPeriods.Converse.verified SharpPeriods.Converse.Claims
+SharpPeriods.Converse.assemble
+SharpPeriods.Converse.same_sets
+SharpPeriods.Diagram.verified SharpPeriods.Diagram.Claims
+SharpPeriods.Diagram.Charted.verified SharpPeriods.Diagram.Charted.Claims
+SharpPeriods.Diagram.Charted.Given.price
+SharpPeriods.Diagram.Charted.Presented.price_format
+SharpPeriods.Diagram.Charted.Sections.existence
+SharpPeriods.Diagram.Charted.Scheme.valid_grouped
+SharpPeriods.Sphere.algebraic_verified SharpPeriods.Sphere.AlgebraicClaims
+SharpPeriods.Sphere.period_verified SharpPeriods.Sphere.PeriodClaims
+SharpPeriods.Sphere.verified SharpPeriods.Sphere.Claims
+SharpPeriods.Sphere.period_language
+SharpPeriods.Cyclic.verified SharpPeriods.Cyclic.Claims
+SharpPeriods.Cyclic.complex_verified SharpPeriods.Cyclic.ComplexClaims
+SharpPeriods.Cyclic.Data.certified
+SharpPeriods.Cyclic.complex_language
+SharpPeriods.Cyclic.complex_between
+SharpPeriods.Common.verified SharpPeriods.Common.Claims
+SharpPeriods.Common.affine_verified SharpPeriods.Common.AffineClaims
+SharpPeriods.Common.Scope.conclusion
+SharpPeriods.Common.scope_iff
+SharpPeriods.Common.DiagramBounds.unquantified
+SharpPeriods.Realized.verified SharpPeriods.Realized.Claims
+SharpPeriods.Realized.estimates
+SharpPeriods.Realized.intermediate
+SharpPeriods.Realized.same_sets
+SharpPeriods.Realized.scope_iff
+SharpPeriods.Diagram.homology_verified
+SharpPeriods.Diagram.Geometry.tensor_pairing
+SharpPeriods.Diagram.Geometry.agrees_iff

@@ -15,6 +15,11 @@ supplement. The [verification record](../../../docs/SharpPeriods.md)
 gives the scope of each construction and the checks on the combined export.
 
 | Additional result | Proof guide |
+| --- | --- |
+| One sharp filtration with the stated bounds for all three presentations and integrals | [Realized.verified](PeriodRealized.lean) · [Scope and estimates](PeriodRealized/README.md) |
+| Two classes of smooth absolute periods that generate the parameter integral language | [Projective periods](PeriodCyclic.lean) · [Affine periods](PeriodSphere.lean) · [Converse.verified](PeriodConverse/Language.lean) |
+| Absolute and relative forms given in local coordinates | [Coordinate and coefficient graphs](PeriodIntrinsic/README.md) · [Rational forms](PeriodForms/README.md) |
+| Cocycle pairings on finite diagrams | [Diagram.Charted.verified](PeriodDiagramAtlas.lean) · [Total homology](PeriodDiagram.lean) · [Bounded fillings](PeriodFilling.lean) |
 | The numerical bounds for integral graphs, convergence and zero sets | [Witness.verified](PeriodWitness/Theorem.lean) · [Templates.tree_verified](PeriodTemplates/Tree.lean) |
 | The numerical bounds for transported periods from closed relative forms | [Stokes.sharp_verified](PeriodIntegration.lean) · [Stokes on singular chains](PeriodStokes/README.md) · [Elementary Hardt bound](PeriodElementary/README.md) |
 | A common uniform bound for semialgebraic integral graphs and absolute convergence in arbitrary dimension | [IntegralClaims](PeriodIntegral.lean) |
@@ -170,12 +175,10 @@ the required common partition and gives no lower bound on optimal
 period graph costs. `partition_exists` supplies finite compatible
 partitions from a cylindrical sign refinement.
 
-The [numerical proof](../../../docs/SharpPeriods.md#the-explicit-bound)
-supplies the manuscript’s graph bounds for semialgebraic integrals and
-for relative pairings with bounded ambient coefficient graphs.
-Deriving those costs from the original algebraic charts and diagrams,
-and identifying the period reduct in Theorem 1.1, remain open.
-The proof uses its own iteration counts for the bound on graph costs.
+The [simultaneous theorem](../../../docs/SharpPeriods.md#realized-periods)
+supplies the numerical bounds for the three types of period input
+and semialgebraic integrals. The remaining step is identification
+with the unrestricted algebraic period language in Theorem 1.1.
 
 ## Rebuild and replay
 
