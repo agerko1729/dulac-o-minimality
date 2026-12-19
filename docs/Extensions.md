@@ -11,15 +11,14 @@ and their verification records intact.
 | Dulac, Theorem 8.2 | Definability of prescribed transitions and actual sector first hits without the resolution hypothesis | [AnalyticChartClaims](../papers/speissegger/formal/SaddleCheck.lean) |
 | Correspondence maps, Appendix B | Uniform strata, outgoing cells, joint progression, local endpoint equations and semialgebraic polynomial sections | [Extensions.Claims](../papers/speissegger/formal/ExtensionsQuestion.lean) |
 | Kneser, §9 | Identification of the translated logarithmic cells, normalized Abel coordinate and inverse with the released function | [Identification](../papers/kneser/formal/KneserHistoryQuestion.lean) · [Proof guide](../papers/kneser/formal/README.md) |
+| LN and Pfaffian structures, Theorem 1.1 | Sharp cell decomposition and component bounds for analytic Pfaffian extensions with simultaneous original charges | [OriginalClaims](../SharpPfaffian/Pfaffian/Original.lean) · [Proof guide and verification](SharpPfaffian.md) |
 | LN and Pfaffian structures, §11.6 | Scalar intersection bound from the full rule graph and failure of a uniform bound from a fixed local restriction | [Charged intersections](../papers/sharp-ln/formal/ChargedCrossings.lean) · [ChargeObstruction](../papers/sharp-ln/formal/PfaffianCharge.lean) |
 | Algebraic periods, §§2 and 4 | Sharpness and cell decomposition for polydisc expressions and Legendre families, explicit integral and graph bound, and a lower bound for cylindrical partitions | [Boxes.Claims and CellClaims](../papers/sharp-periods/formal/PeriodFiltration.lean) · [Proof guide](../papers/sharp-periods/formal/README.md) |
 
-**Two main theorems remain outside Lean.** The scalar bounds do not give
-Theorem 1.1 for general triangular Pfaffian extensions. For Theorem 1.1
-of the period paper, the reduction of general period data to expressions
-with the specified complexity remains to be proved. The LN-exponential
-theorem used in both supplements is the
-[SharpLN result](SharpLN.md) included in the root Lake project.
+**Theorem 1.1 of the period paper remains open in Lean.** The missing
+part is the reduction of general period data to analytic expressions
+with the specified complexity. The Pfaffian and period proofs both
+use the [LN-exponential theorem](SharpLN.md) in the root Lake project.
 
 ## Rebuild and replay
 
@@ -36,7 +35,7 @@ python scripts/check_extensions.py all --replay
 ```
 
 To check just one group, replace `all` with `periods`, `kneser`,
-`speissegger`, `sharp-ln` or `sharp-periods`.
+`speissegger`, `sharp-ln`, `sharp-periods` or `pfaffian`.
 
 The [build script](../scripts/check_extensions.py) generates group-specific
 Lake configurations in `.lake/`. It extracts the Speissegger sources
@@ -60,7 +59,10 @@ contains all requested proof bodies and only allowed axioms, then
 invokes `leanchecker --from-export`. A failing build, audit or replay
 stops the command. Omit `--replay` to skip the export and kernel replay.
 
-## Verification record
+## Initial verification at `dd852f7`
+
+The [Pfaffian audit](SharpPfaffian.md#verification) records the
+subsequent check of Theorem 1.1.
 
 The check on Windows used Lean 4.35.0 and the root dependencies at
 `8627cd3`. The root `SharpPeriods` and Kneser commands above ran through

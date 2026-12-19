@@ -2,7 +2,7 @@
 
 [Main theorems](../SharpLN/MainTheorem.lean) · [Filtration fields](../SharpLN/SharpStatement.lean) · [Independent statement checks](../SharpLNAudit.lean) · [Manuscript](../papers/sharp-ln/paper.pdf) · [Review](../papers/sharp-ln/REVIEW.md)
 
-**Start with `sharp_ln_exp_original`.** It has no hypotheses. It proves effective sharp o-minimality and sharp cylindrical cell decomposition for the first-order expansion of the real field by real log-Noetherian graphs and unrestricted exponentiation. The formulation includes real parameters. The proof takes a different route from the manuscript in several places, described below. It is independent of the Pfaffian conventions (147)–(148). The Pfaffian theorem and the full Conjecture 4 are outside this Lean development.
+**Start with `sharp_ln_exp_original`.** It has no hypotheses. It proves effective sharp o-minimality and sharp cylindrical cell decomposition for the first-order expansion of the real field by real log-Noetherian graphs and unrestricted exponentiation. The formulation includes real parameters. The proof takes a different route from the manuscript in several places, described below. It is independent of the Pfaffian conventions (147)–(148). The separate [SharpPfaffian development](SharpPfaffian.md) proves Theorem 1.1 on the paper's reading of those conventions.
 
 ## The statement
 

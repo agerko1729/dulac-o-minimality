@@ -11,7 +11,8 @@ def main (args : List String) : IO Unit := do
   initSearchPath (← findSysroot)
   let env ← importModules #[{ module := entry.toName }] {} (level := .private)
   let roots ← IO.mkRef #[entry.toName]
-  let prefixName := if src == "SharpPeriods" then `SharpPeriods else Name.anonymous
+  let prefixName := if (System.FilePath.mk src).fileName == some entry then
+    entry.toName else Name.anonymous
   forEachModuleInDir (System.FilePath.mk src) fun m => do
     roots.modify (·.push (prefixName ++ m))
   let modules ← roots.get

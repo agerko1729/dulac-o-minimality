@@ -7,16 +7,16 @@ complexity of a defining formula bound the number of connected components?
 
 ## Papers and proof status
 
-The first three papers have Lean proofs of their main statements. The two
-sharp o-minimality papers have partial coverage. The linked statements
-specify the hypotheses and the scope of each result.
+Four of the five papers have Lean proofs of their main statements.
+The general theorem on algebraic periods is still open in Lean.
+The linked statements specify the hypotheses and scope of each proof.
 
 | Paper (PDF) | Manuscript on GitHub | Lean verification |
 | --- | --- | --- |
 | [Dulac maps and first returns](papers/dulac/paper.pdf) | [Guide](papers/dulac/README.md) | [Theorems 1.1 and 1.2](docs/Verification.md) · [Theorem 8.2 without resolution](papers/speissegger/formal/SaddleCheck.lean) |
 | [Correspondence maps and almost regular germs](papers/speissegger/speissegger-arxiv.pdf) | [Guide](papers/speissegger/README.md) | [Original checks](papers/speissegger/verification.txt) · [Joint stratification, progression and semialgebraic sections](papers/speissegger/formal/ExtensionsQuestion.lean) |
 | [Kneser’s tetration](papers/kneser/paper.pdf) | [Guide](papers/kneser/README.md) | [Main theorem](papers/kneser/lean/PROOF.md) · [Comparison with the original construction](papers/kneser/formal/README.md) |
-| [Log-Noetherian and Pfaffian structures](papers/sharp-ln/paper.pdf) | [Guide](papers/sharp-ln/README.md) | [LN-exponential Theorem 1.2](docs/SharpLN.md) · [Scalar Pfaffian bounds](papers/sharp-ln/README.md#scalar-equations-in-lean) |
+| [Log-Noetherian and Pfaffian structures](papers/sharp-ln/paper.pdf) | [Guide](papers/sharp-ln/README.md) | [Pfaffian Theorem 1.1](docs/SharpPfaffian.md) · [LN-exponential Theorem 1.2](docs/SharpLN.md) |
 | [Algebraic period functions](papers/sharp-periods/paper.pdf) | [Guide](papers/sharp-periods/README.md) | [Polydisc expressions, Legendre periods and the partition lower bound](papers/sharp-periods/formal/README.md) |
 
 ## Dulac maps and first returns
@@ -75,18 +75,20 @@ connects the normalized logarithmic construction in §9 to this function.
 
 [PDF](papers/sharp-ln/paper.pdf) · [LaTeX](papers/sharp-ln/paper.tex) · [Review and examples](papers/sharp-ln/README.md) · [LN proof and audit](docs/SharpLN.md)
 
-This draft proposes effective sharp o-minimality and cell decomposition for
-log-Noetherian functions with unrestricted exponential and for the Pfaffian
-extensions specified in the paper. At fixed format $F$, the proposed bound
-on the number of connected components is polynomial in the degree $D$,
-with a primitive recursive exponent depending on $F$.
+The [SharpPfaffian proof](docs/SharpPfaffian.md) establishes **Theorem 1.1**
+for the analytic Pfaffian extension of the LN structure. The derivative
+rules use only the indicated prefixes and need be defined only at the
+attained arguments. A single filtration has sharp cylindrical cell
+decomposition and a component bound $(D+2)^{e(F)}$. The exponent is
+primitive recursive in the format. Original LN graphs receive their
+degree-one charges. A family of Pfaffian presentations receives the same
+charges under the paper's common cost bound.
 
-The [SharpLN library](SharpLN/MainTheorem.lean) proves **Theorem 1.2** for LN graphs and
-exponentiation. The [scalar results](papers/sharp-ln/README.md#scalar-equations-in-lean)
-bound intersections with polynomial graphs from the cost of the rule.
-Charging only a local restriction cannot uniformly bound the full rule
-or the solution, even on fixed domains. **The general Pfaffian extension
-in Theorem 1.1 remains unproved in Lean.**
+The [SharpLN proof](SharpLN/MainTheorem.lean) establishes **Theorem 1.2**
+for LN graphs with unrestricted exponentiation. The
+[scalar example](papers/sharp-ln/README.md#scalar-equations-in-lean)
+shows why a charge on just a small restriction of each derivative rule
+cannot give a uniform bound for an entire family.
 
 ## Sharp o-minimality for algebraic periods
 

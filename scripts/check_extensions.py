@@ -16,6 +16,7 @@ ENTRIES = {
     "periods": "SharpPeriods",
     "sharp-periods": "PeriodFiltration",
     "sharp-ln": "PfaffianCharge",
+    "pfaffian": "SharpPfaffian",
 }
 
 
@@ -47,10 +48,14 @@ def library(name, src, roots, strict=True):
 
 
 def flat(name, src):
-    return library(name, src, sorted(p.stem for p in src.glob("*.lean")))
+    # PeriodLanguage is already registered in the root configuration.
+    roots = {p.stem for p in src.glob("*.lean")} - {"PeriodLanguage"}
+    return library(name, src, sorted(roots))
 
 
 def setup(group):
+    if group == "pfaffian":
+        return ["lake"], Path("SharpPfaffian"), Path("docs/pfaffian-targets.txt")
     if group == "periods":
         return ["lake"], Path("SharpPeriods"), Path("docs/period-targets.txt")
     paper = Path("papers") / group

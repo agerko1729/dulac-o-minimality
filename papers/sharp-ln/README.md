@@ -2,7 +2,16 @@
 
 [Read the manuscript (PDF)](paper.pdf) · [Standalone LaTeX](paper.tex) · [Adversarial review](REVIEW.md) · [Example checks](checks/)
 
-This AI-assisted research draft, dated 18 December 2026, has received no independent peer review. The [SharpLN library](../../docs/SharpLN.md) proves Theorem 1.2 and Corollary 1.3. **Theorem 1.1 for the general Pfaffian extension remains outside Lean.** No human byline has been assigned.
+This AI-assisted research draft, dated 18 December 2026, has received no independent peer review. No human byline has been assigned.
+
+**Lean proves both main theorems.** Start with the
+[Theorem 1.1 statement](../../SharpPfaffian/Pfaffian/Original.lean)
+and [proof guide](../../docs/SharpPfaffian.md) for analytic Pfaffian
+chains on open LN cells. The same result holds for any choice of
+supported graphs on open definable domains. The proof separates
+sharpness of the structure from the common comparison needed to charge
+a chosen family by its original formats. The [SharpLN library](../../docs/SharpLN.md)
+proves Theorem 1.2 and Corollary 1.3.
 
 ## Scalar equations in Lean
 

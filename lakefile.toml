@@ -1,6 +1,6 @@
 name = "dulac_ominimality"
 version = "1.0.0"
-defaultTargets = ["DulacOmin", "SharpLN", "SharpPeriods"]
+defaultTargets = ["DulacOmin", "SharpLN", "SharpPeriods", "SharpPfaffian"]
 
 [[require]]
 name = "hilbert16"
@@ -18,4 +18,13 @@ name = "SharpLN"
 
 [[lean_lib]]
 name = "SharpPeriods"
+leanOptions = { autoImplicit = false, warningAsError = true }
+
+[[lean_lib]]
+name = "PeriodLanguage"
+srcDir = "papers/sharp-periods/formal"
+leanOptions = { autoImplicit = false, warningAsError = true }
+
+[[lean_lib]]
+name = "SharpPfaffian"
 leanOptions = { autoImplicit = false, warningAsError = true }
